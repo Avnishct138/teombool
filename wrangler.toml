@@ -23,7 +23,8 @@ directory = "public"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
-run_worker_first = ["/", "/index.html"]
+# /jit runs the Worker first so the language switcher can be injected into it.
+run_worker_first = ["/", "/index.html", "/jit"]
 
 # ── KV: share records + owner address ────────────────────────────────────
 [[kv_namespaces]]

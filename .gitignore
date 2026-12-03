@@ -1,5 +1,9 @@
 node_modules/
-src/generated/
+src/generated/*
+# The AGNi assistant panel assets are a preserved build artifact: the panel and
+# client sources live in another working copy, so the generated file is kept
+# in the repo so a fresh deploy still has it.
+!src/generated/assistant-assets.js
 dist/
 .wrangler/
 .dev.vars

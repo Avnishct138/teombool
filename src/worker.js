@@ -8,11 +8,33 @@
  *   /hi/teombool/api/*  → share / owner / user-id API (KV backed)
  *   /s/:id              → short share link (address gated across IP changes)
  *
+ * Plus the AGNi Development Assistant (added 2026-11):
+ *
+ *   /hi/agni, /hi/agni/lab → original pages + assistant panel injected
+ *   /api/agni/assistant/*  → assistant API (chat, challenge, approve, assets)
+ *
  * Everything else is delegated untouched to the original worker.
  */
 import orig from './original-teom.mjs';
 import APP_HTML from './generated/app-html.js';
 import GATE_HTML from './generated/gate-html.js';
+import {
+  handleAssistantChallenge,
+  handleAssistantChat,
+  handleAssistantApprove,
+  handleAssistantTools,
+  handleAssistantIndex,
+} from './agni/routes.mjs';
+import { withAssistant, assistantAsset, ASSISTANT_API_BASE } from './agni/inject.mjs';
+import {
+  isEnglishPath,
+  englishRedirectFor,
+  englishSourceFor,
+  addHindiSwitcher,
+  hasEnglishCounterpart,
+  toEnglish,
+} from './i18n/english.mjs';
+import { UKB_STUDY_GUIDE_EN } from './i18n/en/ukb-study-guide.mjs';
 
 const APP_BASE = '/hi/teombool';
 const API_BASE = '/hi/teombool/api';
@@ -239,13 +261,106 @@ async function handleShortLink(req, env, url) {
   });
 }
 
-/* ── main router ────────────────────────────────────────── */
+const AGNI_PAGES = new Set(['/hi/agni', '/hi/agni/', '/hi/agni/lab', '/hi/agni/lab/']);
+
+async function handleAssistantApi(request, env, path, url) {
+  const route = path.slice(ASSISTANT_API_BASE.length) || '/';
+  if (route === '/' || route === '') return handleAssistantIndex(request);
+  if (route === '/challenge' || route === '/challenge/') return handleAssistantChallenge(request, env);
+  if (route === '/chat' || route === '/chat/') return handleAssistantChat(request, env);
+  if (route === '/approve' || route === '/approve/') return handleAssistantApprove(request, env);
+  if (route === '/tools' || route === '/tools/') return handleAssistantTools(request);
+  if (route === '/client.js' || route === '/client.js/') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+    }
+    return assistantAsset('js', { translate: url.searchParams.get('lang') === 'en' });
+  }
+  if (route === '/client.css' || route === '/client.css/') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+    }
+    return assistantAsset('css');
+  }
+  return new Response(JSON.stringify({ error: 'not_found' }), {
+    status: 404,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
+/* ── language switcher ─────────────────────────────────────────────── */
+
+/**
+ * Add the language dropdown to a Hindi page that has an English counterpart.
+ * Pages without a counterpart (community pages, share links, APIs) stay clean.
+ */
+async function withLanguageSwitcher(response, path) {
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('text/html')) return response;
+  const target = path.replace(/\/+$/, '') || '/';
+  if (!hasEnglishCounterpart(target)) return response; // no English counterpart
+  const html = await response.text();
+  const headers = new Headers(response.headers);
+  headers.set('cache-control', 'no-store');
+  return new Response(addHindiSwitcher(html, target), { status: response.status, headers });
+}
+
+/* ── English pages ──────────────────────────────────────────────────── */
+
+async function handleEnglish(request, env, ctx, path, url) {
+  const redirect = englishRedirectFor(path);
+  if (redirect) return Response.redirect(redirect, 302);
+
+  const norm = path.replace(/\/+$/, '') || '/';
+
+  // The Uttarakhand Board guide is textbook content: its English version is a
+  // short English study map that points at the official books.
+  if (norm === '/en/uttarakhand-board/class-9/study-guide') {
+    const body = toEnglish(UKB_STUDY_GUIDE_EN, {
+      enPath: norm,
+      hiPath: '/hi/uttarakhand-board/class-9/study-guide',
+      translate: false,
+    });
+    return html(body, 200, { 'cache-control': 'no-store' });
+  }
+
+  const source = englishSourceFor(norm);
+  if (!source) return null;
+
+  // Te'o bool is served by this shim, not by the original worker.
+  if (source === APP_BASE) {
+    const ip = clientIp(request);
+    const gate = await ownerAllows(env, request, ip);
+    if (!gate.ok) {
+      const state = { mode: 'owner-gate', title: "Te'o bool" };
+      return html(GATE_HTML.replace('/*__STATE__*/', JSON.stringify(state)), 403);
+    }
+    const body = toEnglish(APP_HTML, { enPath: norm, hiPath: source });
+    return html(body, 200, { 'x-tmb-app': '1', 'cache-control': 'no-store' });
+  }
+
+  const target = new URL(source, url).toString();
+  const upstream = await orig.fetch(new Request(target, request), env, ctx);
+  const panel = AGNI_PAGES.has(source) ? withAssistant(upstream) : upstream;
+  const contentType = panel.headers.get('content-type') || '';
+  if (!contentType.includes('text/html')) return panel;
+
+  const headers = new Headers(panel.headers);
+  headers.set('cache-control', 'no-store');
+  const body = toEnglish(await panel.text(), { enPath: norm, hiPath: source });
+  return new Response(body, { status: panel.status, headers });
+}
+
+/* ── main router ────────────────────────────────────────────────────── */
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     try {
+      if (path.startsWith(ASSISTANT_API_BASE)) {
+        return await handleAssistantApi(request, env, path, url);
+      }
       if (path.startsWith('/s/') && request.method === 'GET') {
         return await handleShortLink(request, env, url);
       }
@@ -259,12 +374,31 @@ export default {
           const state = { mode: 'owner-gate', title: "Te'o bool" };
           return html(GATE_HTML.replace('/*__STATE__*/', JSON.stringify(state)), 403);
         }
-        return html(APP_HTML, 200, { 'x-tmb-app': '1' });
+        return html(addHindiSwitcher(APP_HTML, path), 200, { 'x-tmb-app': '1' });
       }
     } catch (err) {
       return json({ ok: false, error: 'server_error', detail: String(err && err.message || err) }, 500);
     }
 
-    return orig.fetch(request, env, ctx);
+    // English versions of the pages (/en/...) — Hindi page + translation + switcher.
+    if (isEnglishPath(path) && (request.method === 'GET' || request.method === 'HEAD')) {
+      const english = await handleEnglish(request, env, ctx, path, url);
+      if (english) return english;
+    }
+
+    // AGNi pages: keep the original Worker's markup, add the assistant panel.
+    if (AGNI_PAGES.has(path) && (request.method === 'GET' || request.method === 'HEAD')) {
+      const upstream = await orig.fetch(request, env, ctx);
+      return withLanguageSwitcher(withAssistant(upstream), path);
+    }
+
+    let response = await orig.fetch(request, env, ctx);
+    // /jit is a static asset; if the original Worker does not serve it, fall
+    // back to the assets binding (html_handling maps /jit to jit.html).
+    if (!response.ok && env.ASSETS && (path === '/jit' || path === '/jit/')) {
+      const assetUrl = new URL('/jit.html', url).toString();
+      response = await env.ASSETS.fetch(new Request(assetUrl, request));
+    }
+    return withLanguageSwitcher(response, path);
   },
 };

@@ -25,6 +25,11 @@ Live: **https://teom.avnishchandrathapliyal.workers.dev/hi/teombool**
 | `build-standalone.mjs` | Writes `dist/te-o-bool.html` — the app as one portable file you can open straight from disk. |
 | `scripts/fetch-original-assets.mjs` | Re-downloads the original static assets into `public/` — and strips the nav block the Worker injects at request time (see the gotcha below). |
 | `scripts/test-nav-injection.mjs` | Regression test: the homepage must show each nav chip exactly once. |
+| `src/i18n/` | The language layer: language registry, translation engine, the 🌐 dropdown and the `/en/...` routes. |
+| `src/agni/` | The AGNi Development Assistant (chat, tools, proposals) that is injected into the AGNi pages. |
+| `src/generated/assistant-assets.js` | The assistant panel markup, CSS and client script (a preserved build artifact). |
+| `docs/I18N.md` | How the `/en` layer works and how to add another language. |
+| `scripts/test-i18n.mjs` | Regression test for the language layer. |
 
 ## Routes added
 
@@ -40,6 +45,26 @@ GET  /s/:id                      → short share link → share page or पत�
 ```
 
 Every other route is delegated untouched to `src/original-teom.mjs`.
+
+## Languages
+
+Every page that has a translation carries a **🌐 भाषा / 🌐 Language** dropdown (bottom-right).
+The Hindi pages stay exactly where they are — `/hi/...` is not replaced, English is *added*:
+
+```
+GET  /en                          → English home page
+GET  /en/agni                     → English AGNi page (with the assistant panel)
+GET  /en/agni/lab                 → English AGNi Lab
+GET  /en/ncert                    → English NCERT index (chapter links → official English PDFs)
+GET  /en/jit                      → English JIT page
+GET  /en/earthday                 → English Earth Day page
+GET  /en/earthday-3d              → English 3D Earth page
+GET  /en/teombool                 → English Te'o bool app
+GET  /en/uttarakhand-board/class-9/study-guide → English Uttarakhand Board guide
+GET  /en/ncert/class-9/...        → 302 to the official NCERT English PDF
+```
+
+Pages that were already in English (`/web-os`) get no switcher. See `docs/I18N.md`.
 
 ## The पता (address) model
 
