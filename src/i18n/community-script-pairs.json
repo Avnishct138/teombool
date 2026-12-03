@@ -1,0 +1,474 @@
+[
+ [
+  "🌐 स्थान अज्ञात",
+  "🌐 Location unknown"
+ ],
+ [
+  "समय उपलब्ध नहीं",
+  "Time unavailable"
+ ],
+ [
+  "अपलोड:",
+  "Upload:"
+ ],
+ [
+  "अनुरोध पूरा नहीं हुआ।",
+  "The request did not complete."
+ ],
+ [
+  "Cloudflare मानव-जांच अभी load नहीं हुई। Internet जाँचकर फिर कोशिश करें।",
+  "The Cloudflare human check did not load. Check the internet and try again."
+ ],
+ [
+  "Cloudflare मानव-जांच configured नहीं है; यह सुरक्षित कार्रवाई अभी उपलब्ध नहीं है।",
+  "The Cloudflare human check is not configured; this protected action is not available yet."
+ ],
+ [
+  "इस सुरक्षित अनुरोध के लिए Cloudflare मानव-जांच चल रही है।",
+  "A Cloudflare human check is running for this protected request."
+ ],
+ [
+  "Cloudflare जाँच शुरू नहीं हुई; फिर कोशिश करें।",
+  "The Cloudflare check did not start; try again."
+ ],
+ [
+  "मानव-जांच पूरी; सुरक्षित अनुरोध भेजा जा रहा है।",
+  "Human check done; sending the protected request."
+ ],
+ [
+  "मानव-जांच expire हुई; अगली कोशिश में नया token बनेगा।",
+  "The human check expired; a new token is created on the next try."
+ ],
+ [
+  "मानव-जांच expire हुई; फिर कोशिश करें।",
+  "The human check expired; try again."
+ ],
+ [
+  "मानव-जांच समय पर पूरी नहीं हुई; फिर कोशिश करें।",
+  "The human check did not finish in time; try again."
+ ],
+ [
+  "मानव-जांच में समस्या आई; Internet जाँचकर फिर कोशिश करें।",
+  "There was a problem with the human check; check the internet and try again."
+ ],
+ [
+  "Cloudflare मानव-जांच पूरी नहीं हुई; फिर कोशिश करें।",
+  "The Cloudflare human check did not finish; try again."
+ ],
+ [
+  "Recovery code copy हुआ—इसे सुरक्षित जगह रखें।",
+  "Recovery code copied — keep it somewhere safe."
+ ],
+ [
+  "Copy नहीं हुआ; code को manually सुरक्षित लिख लें।",
+  "Copy failed; write the code down somewhere safe by hand."
+ ],
+ [
+  "ठीक है। Recovery code फिर नहीं दिखेगा; passkey से sign in करके जरूरत पड़ने पर नया code बनाएं।",
+  "All right. The recovery code will not be shown again; sign in with your passkey and create a new code when you need one."
+ ],
+ [
+  "पूरी नहीं हुई: prompt बंद हुआ, समय निकला, या browser/device ने passkey नहीं दी। Android पर screen lock/passkey service चालू रखें और Chrome जैसे updated full browser में फिर कोशिश करें।",
+  "It did not complete: the prompt was closed, the time ran out, or the browser/device did not return a passkey. Keep screen lock/passkey service on for Android and try again in an updated full browser such as Chrome."
+ ],
+ [
+  "Browser ने",
+  "The browser"
+ ],
+ [
+  "इस device पर passkey या screen-lock verification उपलब्ध नहीं लगती। Device की passkey/lock-screen setting जाँचें या समर्थित browser/device आज़माएँ।",
+  "Passkey or screen-lock verification does not seem to be available on this device. Check the device passkey/lock-screen setting or try a supported browser/device."
+ ],
+ [
+  "पूरी नहीं हुई; फिर कोशिश करें।",
+  "It did not complete; try again."
+ ],
+ [
+  "इस browser में passkey/WebAuthn उपलब्ध नहीं है। Android पर updated Chrome या दूसरा समर्थित browser खोलें।",
+  "Passkey/WebAuthn is not available in this browser. Open an updated Chrome or another supported browser on Android."
+ ],
+ [
+  "विकल्प तैयार हैं। Passkey prompt खोलने के लिए नीचे नया tap करें।",
+  "The options are ready. Tap below again to open the passkey prompt."
+ ],
+ [
+  "Sign-up तैयार नहीं हुआ।",
+  "Sign-up could not be prepared."
+ ],
+ [
+  "Passkey options expire हो सकते हैं; नाम फिर जाँचें।",
+  "Passkey options can expire; check the name again."
+ ],
+ [
+  "Passkey नहीं बनी। फिर से कोशिश करें।",
+  "The passkey was not created. Try again."
+ ],
+ [
+  "Passkey बन गई। अब खाता बनाएं; Cloudflare check अंतिम अनुरोध से ठीक पहले चलेगा।",
+  "Passkey created. Now create the account; the Cloudflare check runs just before the final request."
+ ],
+ [
+  "Passkey बनाना",
+  "Creating the passkey"
+ ],
+ [
+  "Sign-up फिर से शुरू करें।",
+  "Start sign-up again."
+ ],
+ [
+  "दूसरा display name चुनकर passkey का नया प्रयास शुरू करें।",
+  "Choose another display name and start a new passkey attempt."
+ ],
+ [
+  "खाता नहीं बन सका; सुरक्षित रूप से फिर कोशिश करें।",
+  "The account could not be created; try again safely."
+ ],
+ [
+  "Sign-in तैयार नहीं हुआ।",
+  "Sign-in could not be prepared."
+ ],
+ [
+  "Passkey options expire हो सकते हैं; sign-in फिर शुरू करें।",
+  "Passkey options can expire; start sign-in again."
+ ],
+ [
+  "Passkey sign-in पूरा नहीं हुआ। फिर कोशिश करें।",
+  "Passkey sign-in did not complete. Try again."
+ ],
+ [
+  "Passkey जाँची गई। अब अंतिम sign-in अनुरोध पर एक Cloudflare check होगा।",
+  "Passkey checked. Now there will be a Cloudflare check on the final sign-in request."
+ ],
+ [
+  "Sign-in फिर से शुरू करें।",
+  "Start sign-in again."
+ ],
+ [
+  "आप सुरक्षित रूप से sign in हो गए।",
+  "You are signed in safely."
+ ],
+ [
+  "फिर display name डालकर sign-in शुरू करें।",
+  "Enter the display name again and start sign-in."
+ ],
+ [
+  "Sign-in असफल हुआ; नया Cloudflare check लेकर फिर कोशिश करें।",
+  "Sign-in failed; try again with a new Cloudflare check."
+ ],
+ [
+  "इस browser में passkey/WebAuthn उपलब्ध नहीं है।",
+  "Passkey/WebAuthn is not available in this browser."
+ ],
+ [
+  "Recovery code जाँचा गया। नई passkey बनाने के लिए नीचे अलग tap करें।",
+  "Recovery code checked. Tap below separately to create a new passkey."
+ ],
+ [
+  "Recovery शुरू नहीं हो सका।",
+  "Recovery could not be started."
+ ],
+ [
+  "Recovery options expire हो सकते हैं; recovery फिर शुरू करें।",
+  "Recovery options can expire; start recovery again."
+ ],
+ [
+  "नई passkey नहीं बनी। फिर कोशिश करें।",
+  "The new passkey was not created. Try again."
+ ],
+ [
+  "नई passkey बन गई। अब अंतिम recovery अनुरोध से पहले एक नया Cloudflare check होगा।",
+  "New passkey created. Now there will be a new Cloudflare check before the final recovery request."
+ ],
+ [
+  "नई passkey बनाना",
+  "Creating the new passkey"
+ ],
+ [
+  "Recovery फिर से शुरू करें।",
+  "Start recovery again."
+ ],
+ [
+  "Recovery पूरा हुआ — नया code सुरक्षित रखें",
+  "Recovery complete — keep the new code safe"
+ ],
+ [
+  "Recovery code फिर डालकर नया प्रयास शुरू करें।",
+  "Enter the recovery code again and start a new attempt."
+ ],
+ [
+  "Recovery पूरा नहीं हुआ; नया Cloudflare check लेकर फिर कोशिश करें।",
+  "Recovery did not complete; try again with a new Cloudflare check."
+ ],
+ [
+  "आप sign out हो गए।",
+  "You are signed out."
+ ],
+ [
+  "Category बन गई:",
+  "Category created:"
+ ],
+ [
+  "Category नहीं बनी।",
+  "The category was not created."
+ ],
+ [
+  "अभी कोई category नहीं है। ऊपर से अपनी पहली category बनाएं।",
+  "There is no category yet. Create your first one above."
+ ],
+ [
+  "नमस्ते,",
+  "Hello,"
+ ],
+ [
+  "— आपके drafts केवल आपको दिखते हैं।",
+  "— only you can see your drafts."
+ ],
+ [
+  "अभी कोई page नहीं है। नया private draft बनाएं।",
+  "There is no page yet. Create a new private draft."
+ ],
+ [
+  "Admin-approved और प्रकाशित",
+  "Admin-approved and published"
+ ],
+ [
+  "रिपोर्ट के बाद छिपा",
+  "Hidden after a report"
+ ],
+ [
+  "Admin review की प्रतीक्षा · अभी private",
+  "Waiting for admin review · still private"
+ ],
+ [
+  "बदलाव के लिए लौटाया · अभी private",
+  "Returned for changes · still private"
+ ],
+ [
+  "निजी draft",
+  "Private draft"
+ ],
+ [
+  "खोलें",
+  "Open"
+ ],
+ [
+  "प्रकाशित पेज खोलें",
+  "Open the published page"
+ ],
+ [
+  "Gallery से हटाएं",
+  "Remove from the gallery"
+ ],
+ [
+  "Page gallery से हटा दिया गया; आपका private draft बना रहेगा।",
+  "The page was removed from the gallery; your private draft stays."
+ ],
+ [
+  "रिपोर्ट के बाद hidden · edit करके फिर review भेजें",
+  "Hidden after a report · edit it and send it for review again"
+ ],
+ [
+  "यह page और उसका draft स्थायी रूप से हटेगा। जारी रखें?",
+  "This page and its draft will be deleted permanently. Continue?"
+ ],
+ [
+  "Page स्थायी रूप से हटा दिया गया।",
+  "The page was deleted permanently."
+ ],
+ [
+  "अभी कोई administrator-approved page नहीं है। आपका draft admin की approval मिलने तक निजी रहेगा।",
+  "There is no administrator-approved page yet. Your draft stays private until the admin approves it."
+ ],
+ [
+  "बनाया:",
+  "created:"
+ ],
+ [
+  "का अलग, sandboxed preview",
+  "of a separate, sandboxed preview"
+ ],
+ [
+  "पेज अलग tab में खोलें",
+  "Open the page in a separate tab"
+ ],
+ [
+  "Like करने के लिए पहले sign in करें।",
+  "Sign in first to like."
+ ],
+ [
+  "अभी कोई टिप्पणी नहीं है।",
+  "There is no comment yet."
+ ],
+ [
+  "अपनी टिप्पणी हटाएं",
+  "Delete your comment"
+ ],
+ [
+  "टिप्पणी",
+  "Comment"
+ ],
+ [
+  "अधिकतम 500 अक्षर",
+  "At most 500 characters"
+ ],
+ [
+  "टिप्पणी भेजें",
+  "Send the comment"
+ ],
+ [
+  "टिप्पणी प्रकाशित हुई।",
+  "The comment was published."
+ ],
+ [
+  "टिप्पणी करने के लिए sign in करें।",
+  "Sign in to comment."
+ ],
+ [
+  "टिप्पणियाँ लोड नहीं हुईं।",
+  "The comments did not load."
+ ],
+ [
+  "Category चुनें",
+  "Choose a category"
+ ],
+ [
+  "पहले category चुनें।",
+  "Choose a category first."
+ ],
+ [
+  "Page category से हटाया गया।",
+  "The page was removed from the category."
+ ],
+ [
+  "में save हुआ।",
+  "was saved in."
+ ],
+ [
+  "Save के लिए पहले account panel में अपनी category बनाएं।",
+  "To save, create your category in the account panel first."
+ ],
+ [
+  "रिपोर्ट का कारण",
+  "Reason for the report"
+ ],
+ [
+  "असुरक्षित सामग्री",
+  "Unsafe content"
+ ],
+ [
+  "स्पैम",
+  "Spam"
+ ],
+ [
+  "अधिकार समस्या",
+  "Rights issue"
+ ],
+ [
+  "अन्य",
+  "Other"
+ ],
+ [
+  "पाँच अलग, 24 घंटे से पुराने खातों की report के बाद page छिप गया; owner उसे edit करके फिर admin review भेज सकता है।",
+  "The page was hidden after a report from five different accounts older than 24 hours; the owner can edit it and send it for admin review again."
+ ],
+ [
+  "Report सुरक्षित रूप से दर्ज हुई; दोहराने की ज़रूरत नहीं।",
+  "The report was recorded safely; no need to repeat it."
+ ],
+ [
+  "Like, comment, save और report के लिए sign in करें।",
+  "Sign in to like, comment, save and report."
+ ],
+ [
+  "Gallery अभी लोड नहीं हो सका।",
+  "The gallery could not be loaded."
+ ],
+ [
+  "फ़ाइल का नाम या extension स्वीकार नहीं है।",
+  "The file name or extension is not accepted."
+ ],
+ [
+  "फ़ाइल तय",
+  "The file is fixed"
+ ],
+ [
+  "KB सीमा से बड़ी है।",
+  "and is larger than the KB limit."
+ ],
+ [
+  "UTF-8 में फ़ाइल तय सीमा से बड़ी है।",
+  "The fixed file in UTF-8 is larger than the limit."
+ ],
+ [
+  "चुनी गई ·",
+  "selected ·"
+ ],
+ [
+  "साफ़ किया हुआ private draft सुरक्षित हुआ। Preview जाँचें; बदलाव के बाद यह फिर draft ही रहेगा।",
+  "The cleaned-up private draft is safe. Check the preview; after the changes it stays a draft."
+ ],
+ [
+  "Draft save नहीं हुआ।",
+  "The draft was not saved."
+ ],
+ [
+  "पहले draft save करें।",
+  "Save the draft first."
+ ],
+ [
+  "पहले draft save करें, preview देखें और review की पुष्टि करें।",
+  "Save the draft first, look at the preview and confirm the review."
+ ],
+ [
+  "Review अनुरोध भेजा गया। Administrator की approval तक आपका page निजी रहेगा।",
+  "The review request was sent. Your page stays private until the administrator approves it."
+ ],
+ [
+  "Page publish नहीं हुआ।",
+  "The page was not published."
+ ],
+ [
+  "इस browser में passkey उपलब्ध नहीं है।",
+  "A passkey is not available in this browser."
+ ],
+ [
+  "Passkey confirmation तैयार नहीं हुई।",
+  "The passkey confirmation could not be prepared."
+ ],
+ [
+  "Passkey options expire हो सकते हैं; प्रक्रिया फिर शुरू करें।",
+  "Passkey options can expire; start the process again."
+ ],
+ [
+  "Passkey confirmation पूरी नहीं हुई।",
+  "The passkey confirmation did not complete."
+ ],
+ [
+  "Passkey जाँची गई। नया recovery code बनाने से पहले एक Cloudflare check होगा।",
+  "Passkey checked. There will be a Cloudflare check before the new recovery code is created."
+ ],
+ [
+  "पहले recovery-code बदलना शुरू करें।",
+  "Start changing the recovery code first."
+ ],
+ [
+  "नया recovery code सुरक्षित रखें",
+  "Keep the new recovery code safe"
+ ],
+ [
+  "पुराना recovery code अब अमान्य है।",
+  "The old recovery code is not valid any more."
+ ],
+ [
+  "प्रक्रिया फिर शुरू करें।",
+  "Start the process again."
+ ],
+ [
+  "Code नहीं बदला; नया Cloudflare check लेकर फिर कोशिश करें।",
+  "The code was not changed; try again with a new Cloudflare check."
+ ],
+ [
+  "Cloudflare मानव-जांच configured नहीं है; खाता और upload actions बंद हैं।",
+  "The Cloudflare human check is not configured; account and upload actions are off."
+ ]
+]

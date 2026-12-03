@@ -1,0 +1,3254 @@
+[
+ [
+  "Te'oM v1.0 — 1-bit मॉडल अनुसंधान प्रोटोटाइप",
+  "Te’oM v1.0 — 1-bit model research prototype"
+ ],
+ [
+  "परिचय",
+  "Introduction"
+ ],
+ [
+  "सत्यापन",
+  "Validation"
+ ],
+ [
+  "फ़ाइलें",
+  "Files"
+ ],
+ [
+  "सीमाएँ",
+  "Limits"
+ ],
+ [
+  "पृथ्वी",
+  "Earth"
+ ],
+ [
+  "NCERT अध्ययन",
+  "NCERT Study"
+ ],
+ [
+  "उत्तराखंड बोर्ड · कक्षा 9",
+  "Uttarakhand Board · Class 9"
+ ],
+ [
+  "शोध प्रोटोटाइप · Technical Electric Operation Model",
+  "Research prototype · Technical Electric Operation Model"
+ ],
+ [
+  "कम संसाधनों वाले हार्डवेयर के लिए 1-bit मॉडल का प्रयोग",
+  "Using 1-bit models on low-resource hardware"
+ ],
+ [
+  "Te'oM v1.0 में Python मॉडल इंजन, Arduino/C++ उदाहरण और synthetic data पर चलाए गए सत्यापन परिणाम एक साथ रखे गए हैं। यह प्रयोगात्मक परियोजना है—तैयार औद्योगिक प्रणाली नहीं।",
+  "Te’oM v1.0 brings together the Python model engine, Arduino/C++ samples and validation results run on synthetic data. This is an experimental project — not a production-ready industrial system."
+ ],
+ [
+  "Python मॉडल इंजन",
+  "Python model engine"
+ ],
+ [
+  "Arduino / C++ नमूने",
+  "Arduino / C++ samples"
+ ],
+ [
+  "Synthetic-data रिपोर्ट",
+  "Synthetic-data report"
+ ],
+ [
+  "Te'o bool — स्पष्टता का सार खोलें →",
+  "Te’o bool — open the essence of clarity →"
+ ],
+ [
+  "सत्यापन की सीमा:",
+  "Limit of validation:"
+ ],
+ [
+  "यहाँ दिखाए गए सभी परिणाम जानबूझकर अलग किए जा सकने वाले synthetic data पर आधारित हैं। वे वास्तविक औद्योगिक प्रदर्शन का प्रमाण नहीं हैं। किसी भौतिक Arduino बोर्ड पर परीक्षण नहीं किया गया है।",
+  "All results shown here are based on deliberately separable synthetic data. They are not proof of real industrial performance. Nothing was tested on a physical Arduino board."
+ ],
+ [
+  "JIT — ज्ञान से निर्माण तक",
+  "JIT — from knowledge to manufacture"
+ ],
+ [
+  "JIT — Just in Time. स्थानीय ज्ञान, ऊर्जा, विनिर्माण और बाज़ार को जोड़ने वाला प्रस्तावित, ऑडिट-आधारित blueprint।",
+  "JIT — Just in Time. A proposed, audit-based blueprint that connects local knowledge, energy, manufacturing and the market."
+ ],
+ [
+  "अलग JIT पेज में 8 स्तंभ, बहु-मंज़िला ज़ोनिंग, शासन के सवाल, पारिस्थितिक नियम, स्थानीय ऑडिट लॉग और offline/API-data रूपरेखा देखें।",
+  "See the separate JIT page for 8 pillars, multi-floor zoning, governance questions, ecological rules, a local audit log and an offline/API-data outline."
+ ],
+ [
+  "यह स्थानीय ड्राफ्ट है, प्रमाणित प्रणाली नहीं। संदर्भों के आर्थिक लक्ष्य सशर्त और असत्यापित हैं।",
+  "This is a local draft, not a certified system. The economic targets of the references are conditional and unverified."
+ ],
+ [
+  "पूरा JIT पेज खोलें",
+  "Open the full JIT page"
+ ],
+ [
+  "JSON मेटाडेटा",
+  "JSON metadata"
+ ],
+ [
+  "Markdown मेटाडेटा",
+  "Markdown metadata"
+ ],
+ [
+  "सत्यापन रिपोर्ट में क्या दर्ज है",
+  "What the validation report records"
+ ],
+ [
+  "नीचे के आँकड़े रिपोर्ट की प्रक्रिया का सार हैं। इन्हें वास्तविक दुनिया में मॉडल की क्षमता या हार्डवेयर पर उसके प्रदर्शन का अनुमान न मानें।",
+  "The figures below summarise the reporting process. Do not read them as a prediction of the model’s ability in the real world or of its performance on hardware."
+ ],
+ [
+  "दोहराए गए runs",
+  "Repeated runs"
+ ],
+ [
+  "रिपोर्ट में अलग seeds और quantized initializations के साथ synthetic-data runs दर्ज हैं।",
+  "The report records synthetic-data runs with different seeds and quantised initialisations."
+ ],
+ [
+  "Stratified folds पर रिपोर्ट किया गया; यह उसी synthetic dataset का विश्लेषण है।",
+  "Reported over stratified folds; this analyses the same synthetic dataset."
+ ],
+ [
+  "रिपोर्टेड test accuracy",
+  "Reported test accuracy"
+ ],
+ [
+  "यह रिपोर्ट का synthetic test-partition परिणाम है—औद्योगिक या वास्तविक डेटा पर परिणाम नहीं।",
+  "This is the report’s result on the synthetic test partition — not a result on industrial or real data."
+ ],
+ [
+  "10 seeds पर औसत learning curves। ये जानबूझकर अलग किए जा सकने वाले synthetic data के परिणाम हैं; वास्तविक औद्योगिक डेटा या भौतिक Arduino परीक्षण शामिल नहीं है।",
+  "Average learning curves over 10 seeds. These are results on deliberately separable synthetic data; no real industrial data or physical Arduino testing is included."
+ ],
+ [
+  "परियोजना में शामिल सामग्री",
+  "Material included in the project"
+ ],
+ [
+  "फ़ाइलें खोजने योग्य ढंग से रखी गई हैं; साथ ही मिले हुए मूल फ़ाइल-सेट की प्रतियाँ भी सुरक्षित हैं।",
+  "Files are kept in a findable structure; copies of the accompanying original file set are kept as well."
+ ],
+ [
+  "मॉडल और हार्डवेयर उदाहरण",
+  "Model and hardware samples"
+ ],
+ [
+  "Python में Te'oM v1.0 engine",
+  "Te’oM v1.0 engine in Python"
+ ],
+ [
+  "Arduino/C++ header और control-panel नमूना",
+  "Arduino/C++ header and control-panel sample"
+ ],
+ [
+  "सहायक C++ source फ़ाइलें",
+  "Helper C++ source files"
+ ],
+ [
+  "सत्यापन और दस्तावेज़",
+  "Validation and documents"
+ ],
+ [
+  "Validation script, JSON रिपोर्ट और CSV seed परिणाम",
+  "Validation script, JSON report and CSV seed results"
+ ],
+ [
+  "Learning-curves चित्र और validation-suite ZIP",
+  "Learning-curves figure and validation-suite ZIP"
+ ],
+ [
+  "हिंदी फ़ाइल-आर्किटेक्चर मार्गदर्शिका और तकनीकी ऑडिट",
+  "Hindi file-architecture guide and technical audit"
+ ],
+ [
+  "स्थिति और सीमाएँ",
+  "Status and limits"
+ ],
+ [
+  "यह प्रयोगात्मक प्रोटोटाइप है।",
+  "This is an experimental prototype."
+ ],
+ [
+  "रिपोर्ट केवल synthetic data पर है और कोई भौतिक Arduino बोर्ड परीक्षण नहीं हुआ है। इसलिए इसे वास्तविक औद्योगिक उपयोग के लिए प्रमाणित या तैयार न समझें।",
+  "The report covers synthetic data only, and no physical Arduino board was tested. Do not treat it as certified or ready for real industrial use."
+ ],
+ [
+  "स्रोत फ़ाइलों के साथ कोई लाइसेंस निर्दिष्ट नहीं है। उपयोग या पुनर्वितरण से पहले अधिकार और लाइसेंस की पुष्टि करें।",
+  "No licence is specified with the source files. Confirm rights and licence before use or redistribution."
+ ],
+ [
+  "Te'oM v1.0 · 1-bit मॉडल अनुसंधान प्रोटोटाइप · सत्यापन संबंधी सीमाएँ ऊपर स्पष्ट की गई हैं।",
+  "Te’oM v1.0 · 1-bit model research prototype · validation-related limits are stated above."
+ ],
+ [
+  "← मुखपृष्ठ",
+  "← Home"
+ ],
+ [
+  "मिशन",
+  "Mission"
+ ],
+ [
+  "सिद्धांत",
+  "Principles"
+ ],
+ [
+  "AI systems पर केवल निर्भर रहने के बजाय, उन्हें समझने, बनाने, train करने, optimize करने और आगे विकसित करने की engineering क्षमता तैयार करना।",
+  "Instead of only depending on AI systems, build the engineering ability to understand, build, train, optimise and further develop them."
+ ],
+ [
+  "Engineering mission · प्रस्तावित दिशा",
+  "Engineering mission · proposed direction"
+ ],
+ [
+  "Interactive AGNi Lab खोलें →",
+  "Open the Interactive AGNi Lab →"
+ ],
+ [
+  "एक सजावटी ASCII visual",
+  "A decorative ASCII visual"
+ ],
+ [
+  "यह ASCII Magic library का visual है—यह AGNi inference, model output या benchmark नहीं है।",
+  "This is a visual from the ASCII Magic library — it is not AGNi inference, model output or a benchmark."
+ ],
+ [
+  "ASCII preview के लिए JavaScript enable करें; बाकी पेज बिना animation के भी पढ़ा जा सकता है।",
+  "Enable JavaScript for the ASCII preview; the rest of the page can be read without animation."
+ ],
+ [
+  "मिशन: निर्भरता नहीं, तकनीकी आत्मनिर्भरता",
+  "Mission: not dependence, but technical self-reliance"
+ ],
+ [
+  "को एक Neural Inference Engineering दिशा के रूप में रखा गया है: गणितीय समझ से Algorithm, Neural Architecture, Software और अंततः Hardware तक सीखना। उद्देश्य है कि उपयोगकर्ता धीरे-धीरे Neural Network को AI की सहायता के बिना भी समझ सके और बना सके।",
+  "is placed as a Neural Inference Engineering direction: learning from mathematical understanding to Algorithm, Neural Architecture, Software and eventually Hardware. The aim is that users can gradually understand and build Neural Networks even without help from AI."
+ ],
+ [
+  "इस पेज पर दी गई क्षमताएँ engineering विषय और सीखने के क्षेत्र हैं; इन्हें किसी चालू AGNi model या तैयार inference product का दावा न समझें।",
+  "The capabilities described on this page are engineering topics and learning areas; do not read them as a claim about a running AGNi model or a ready inference product."
+ ],
+ [
+  "छह मूल सिद्धांत",
+  "Six core principles"
+ ],
+ [
+  "हर design और explanation में इन बातों को प्राथमिकता देनी है।",
+  "These must take priority in every design and explanation."
+ ],
+ [
+  "स्वयं बनाने की क्षमता",
+  "Capacity to build it yourself"
+ ],
+ [
+  "तैयार उत्तरों पर निर्भरता घटे; उपयोगकर्ता underlying AI systems को समझना सीखे।",
+  "Less dependence on ready-made answers; the user learns to understand the underlying AI systems."
+ ],
+ [
+  "स्पष्ट आधार",
+  "Transparent basis"
+ ],
+ [
+  "गणना, निर्णय और परिणाम के पीछे का तर्क और evidence साफ बताया जाए।",
+  "The reasoning and evidence behind a computation, a decision or a result must be stated clearly."
+ ],
+ [
+  "संसाधन-सचेत engineering",
+  "Resource-aware engineering"
+ ],
+ [
+  "Memory और computation सीमित हों तब भी उपयोगी design पर विचार किया जाए।",
+  "Useful designs are considered even when memory and computation are limited."
+ ],
+ [
+  "तथ्य और अनुमान अलग",
+  "Facts and estimates apart"
+ ],
+ [
+  "अनुमान को प्रमाणित तथ्य की तरह न दिखाया जाए; सीमाएँ साथ लिखी जाएँ।",
+  "An estimate must not be presented as a proven fact; write the limits alongside it."
+ ],
+ [
+  "विधि भी समझें",
+  "Understand the method too"
+ ],
+ [
+  "सिर्फ तैयार solution नहीं, उसके पीछे का सिद्धांत और काम करने का तरीका भी।",
+  "Not only a ready solution, but the principle behind it and the way to work."
+ ],
+ [
+  "दोहराए जा सकने वाले परीक्षण",
+  "Reproducible tests"
+ ],
+ [
+  "Test setup और परिणाम दर्ज हों ताकि परीक्षण फिर से चलाया जा सके।",
+  "Record the test setup and results so the test can be run again."
+ ],
+ [
+  "Engineering विषय",
+  "Engineering topics"
+ ],
+ [
+  "ये AGNi के लिए प्रस्तावित learning और engineering focus areas हैं, live features की सूची नहीं।",
+  "These are proposed learning and engineering focus areas for AGNi, not a list of live features."
+ ],
+ [
+  "Architecture design और forward propagation",
+  "Architecture design and forward propagation"
+ ],
+ [
+  "Backpropagation, weights और bias optimization",
+  "Backpropagation, weights and bias optimisation"
+ ],
+ [
+  "Training के दौरान गणितीय और तार्किक आधार",
+  "The mathematical and logical basis during training"
+ ],
+ [
+  "Integer-based inference और quantization",
+  "Integer-based inference and quantisation"
+ ],
+ [
+  "Model compression और memory management",
+  "Model compression and memory management"
+ ],
+ [
+  "CPU / GPU / NPU optimization पर engineering अध्ययन",
+  "Engineering study of CPU / GPU / NPU optimisation"
+ ],
+ [
+  "छोटे, testable चरणों में C / C++ implementation",
+  "C / C++ implementation in small, testable steps"
+ ],
+ [
+  "Floating-point और integer outputs की अलग जाँच",
+  "Separate checks of floating-point and integer outputs"
+ ],
+ [
+  "Quantization error और trade-offs का documentation",
+  "Documentation of quantisation error and trade-offs"
+ ],
+ [
+  "Hardware acceleration के लिए design questions",
+  "Design questions for hardware acceleration"
+ ],
+ [
+  "FPGA concepts की क्रमिक learning path",
+  "A stepwise learning path for FPGA concepts"
+ ],
+ [
+  "दावा तभी जब चुने हुए वास्तविक hardware पर test हो",
+  "A claim only after testing on the chosen real hardware"
+ ],
+ [
+  "काम करने का engineering workflow",
+  "The engineering workflow"
+ ],
+ [
+  "तकनीकी प्रश्न को आवश्यकता से शुरू करके documented और repeatable validation तक ले जाएँ।",
+  "Take a technical question from the requirement through to documented, repeatable validation."
+ ],
+ [
+  "समस्या पहचानें",
+  "Identify the problem"
+ ],
+ [
+  "वास्तविक जरूरत, data और सीमाएँ स्पष्ट करें।",
+  "Clarify the real need, the data and the limits."
+ ],
+ [
+  "गणित समझें",
+  "Understand the maths"
+ ],
+ [
+  "ज़रूरी समीकरण, गणना और assumptions सामने रखें।",
+  "Put the required equations, calculations and assumptions in front."
+ ],
+ [
+  "उपयुक्त Neural Network संरचना और विकल्प तय करें।",
+  "Choose a suitable Neural Network structure and its options."
+ ],
+ [
+  "छोटे और जाँचे जा सकने वाले चरणों में बनाएँ।",
+  "Build it in small, checkable steps."
+ ],
+ [
+  "परिणामों की reference model से तुलना करें।",
+  "Compare the results against a reference model."
+ ],
+ [
+  "Speed, memory और accuracy के बीच trade-off मापें।",
+  "Measure the trade-off between speed, memory and accuracy."
+ ],
+ [
+  "बदलाव, सीमाएँ और test results दर्ज करें।",
+  "Record the changes, the limits and the test results."
+ ],
+ [
+  "प्रस्तावित तीन-भाग Architecture",
+  "Proposed three-part architecture"
+ ],
+ [
+  "यह brief में दी गई architectural recommendation है—तीनों components को deployed या implemented बताने का दावा नहीं।",
+  "This is the architectural recommendation given in the brief — it is not a claim that all three components are deployed or implemented."
+ ],
+ [
+  "प्रस्तावित भाग 01",
+  "Proposed part 01"
+ ],
+ [
+  "Neural Network और learning architecture: concepts, math और model structure को समझने का केंद्र।",
+  "Neural Network and learning architecture: the centre for understanding concepts, maths and model structure."
+ ],
+ [
+  "प्रस्तावित भाग 02",
+  "Proposed part 02"
+ ],
+ [
+  "तेज़ और अनुकूलित inference engine के लिए भविष्य का design क्षेत्र—अभी performance claim नहीं।",
+  "A future design area for a fast, optimised inference engine — no performance claim yet."
+ ],
+ [
+  "प्रस्तावित भाग 03",
+  "Proposed part 03"
+ ],
+ [
+  "Training, testing, benchmarking और model development के लिए प्रस्तावित प्रयोगशाला।",
+  "A proposed laboratory for training, testing, benchmarking and model development."
+ ],
+ [
+  "सत्यापन और सीमाएँ",
+  "Validation and limits"
+ ],
+ [
+  "AGNi का अपना trained neural inference model/runtime यहाँ deployed नहीं है।",
+  "AGNi’s own trained neural inference model/runtime is not deployed here."
+ ],
+ [
+  "नीचे दी गई AI chat hosted model सेवा का उपयोग करती है; यह AGNi model नहीं है। AGNi runtime, hardware acceleration या benchmark परिणाम लागू और test किए जाने तक यहाँ दावा नहीं किए जाते।",
+  "The AI chat below uses a hosted model service; it is not an AGNi model. No claims are made here about AGNi runtime, hardware acceleration or benchmark results until they are applicable and tested."
+ ],
+ [
+  "बिना test के code को सफल घोषित न करें; काल्पनिक benchmark न बनाएँ।",
+  "Do not declare untested code successful; do not invent benchmarks."
+ ],
+ [
+  "Floating-point और integer परिणामों को समान न मानें; quantization error दर्ज करें।",
+  "Do not treat floating-point and integer results as identical; record quantisation error."
+ ],
+ [
+  "AI को वास्तविक Physics Engine का विकल्प न मानें।",
+  "Do not treat AI as a replacement for a real Physics Engine."
+ ],
+ [
+  "Hardware acceleration का दावा वास्तविक hardware test के बाद ही करें।",
+  "Claim hardware acceleration only after a test on real hardware."
+ ],
+ [
+  "अनुमति के बिना परियोजना की मूल architecture न बदलें।",
+  "Do not change the project’s original architecture without permission."
+ ],
+ [
+  "ऊपर का spinning-torus animation ASCII Magic की open-source",
+  "The spinning-torus animation above is loaded from the open-source"
+ ],
+ [
+  "library के standard",
+  "ASCII Magic library’s standard"
+ ],
+ [
+  "web component से load होता है। Browser editor एक अलग tool है; यह embed उसका editor code copy नहीं करता।",
+  "web component. The browser editor is a separate tool; this embed does not copy its editor code."
+ ],
+ [
+  "ASCII Magic का पूरा tool खोलें",
+  "Open the full ASCII Magic tool"
+ ],
+ [
+  "Library का श्रेय:",
+  "Library credit:"
+ ],
+ [
+  "सीमित AI सहायता",
+  "Limited AI assistant"
+ ],
+ [
+  "एक प्रश्न पूछें और उत्तर को स्वयं जाँचें।",
+  "Ask a question and check the answer yourself."
+ ],
+ [
+  "स्पष्ट सीमा:",
+  "Clear limit:"
+ ],
+ [
+  "यह hosted AI chat है—AGNi का अपना trained model या runtime नहीं। चुने गए model की हिंदी/संस्कृत क्षमता या उत्तरों की शुद्धता की गारंटी नहीं है। निजी या संवेदनशील जानकारी न भेजें।",
+  "This is a hosted AI chat — not AGNi’s own trained model or runtime. Neither the Hindi/Sanskrit ability of the chosen model nor the accuracy of its answers is guaranteed. Do not send private or sensitive information."
+ ],
+ [
+  "नमस्ते! AGNi पेज पर अपना प्रश्न लिखें।",
+  "Hello! Write your question on the AGNi page."
+ ],
+ [
+  "आपका संदेश",
+  "Your message"
+ ],
+ [
+  "मानव-जाँच का उत्तर",
+  "Answer to the human check"
+ ],
+ [
+  "मानव-जाँच लोड हो रही है…",
+  "Loading the human check…"
+ ],
+ [
+  "भेजें",
+  "Send"
+ ],
+ [
+  "नया सवाल",
+  "New question"
+ ],
+ [
+  "संदेश डेटाबेस में सहेजे नहीं जाते। मानव-जाँच पाँच मिनट बाद अमान्य होती है; इस्तेमाल या अगली चुनौती माँगने पर उसका रिकॉर्ड हट जाता है।",
+  "Messages are not stored in a database. The human check expires after five minutes; its record is deleted when it is used or a new challenge is requested."
+ ],
+ [
+  "← Te'oM मुखपृष्ठ",
+  "← Te’oM home"
+ ],
+ [
+  "पेज के ऊपर जाएँ",
+  "Back to top of page"
+ ],
+ [
+  "सहायक",
+  "Assistant"
+ ],
+ [
+  "AGNi डेवलपमेंट सहायक",
+  "AGNi Development Assistant"
+ ],
+ [
+  "NEXI · idle — तैयार है",
+  "NEXI · idle — ready"
+ ],
+ [
+  "API सेटिंग्स",
+  "API settings"
+ ],
+ [
+  "अपनी",
+  "your"
+ ],
+ [
+  "यहाँ डालें — इससे सहायक आपके provider (OpenAI-compatible) से बात करेगी।\n          खाली छोड़ने पर Worker का अपना secret इस्तेमाल होगा।",
+  "Paste it here — the assistant will then talk to your provider (OpenAI-compatible). Leave it empty to use the Worker’s own secret."
+ ],
+ [
+  "इस browser में सेव करें (localStorage) — बंद रखने पर key सिर्फ़ इस session में रहेगी",
+  "Save in this browser (localStorage) — while off, the key stays only in this session"
+ ],
+ [
+  "Key सिर्फ़ आपके chat request के साथ server को भेजी जाती है — server उसे सेव, लॉग या आपके browser वापस नहीं करता।",
+  "The key is sent to the server only with your chat request — the server does not store, log or return it to your browser."
+ ],
+ [
+  "सेव करें",
+  "Save"
+ ],
+ [
+  "हटाएँ",
+  "Remove"
+ ],
+ [
+  "बंद करें",
+  "Close"
+ ],
+ [
+  "मानव जाँच",
+  "Human check"
+ ],
+ [
+  "प्रश्न लोड हो रहा है…",
+  "Loading the question…"
+ ],
+ [
+  "नया प्रश्न",
+  "New question"
+ ],
+ [
+  "शिक्षण mode",
+  "Teaching mode"
+ ],
+ [
+  "← AGNi पेज",
+  "← AGNi page"
+ ],
+ [
+  "गणना",
+  "Calculation"
+ ],
+ [
+  "आगे का रोडमैप",
+  "Roadmap ahead"
+ ],
+ [
+  "Network को चलाकर समझें",
+  "Understand it by running the network"
+ ],
+ [
+  "4 → 16 → 3 dense network पर वास्तविक forward propagation: हर input, weight, bias, activation और intermediate number दिखाई देता है। यह गणना इसी browser में होती है—कोई सजावटी animation, remote inference या training नहीं।",
+  "Real forward propagation on a 4 → 16 → 3 dense network: every input, weight, bias, activation and intermediate number is shown. The computation happens in this browser — no decorative animation, no remote inference, no training."
+ ],
+ [
+  "आर्किटेक्चर: 4 → 16 → 3",
+  "Architecture: 4 → 16 → 3"
+ ],
+ [
+  "स्थानीय JavaScript inference",
+  "Local JavaScript inference"
+ ],
+ [
+  "डेटा server पर नहीं भेजा जाता",
+  "Data is not sent to a server"
+ ],
+ [
+  "Weights के बारे में साफ़ बात:",
+  "A clear word about the weights:"
+ ],
+ [
+  "यह fixed-shape playground deterministic, untrained demo weights से शुरू होता है। live AGNi v0.5 page/source में verified trained weights नहीं मिले; इसलिए इन numbers को original v0.5 trained model का output न समझें। यहाँ आप weights और biases खुद बदल सकते हैं।",
+  "This fixed-shape playground starts from deterministic, untrained demo weights. No verified trained weights were found in the live AGNi v0.5 page/source, so do not read these numbers as the output of the original v0.5 trained model. Here you can change the weights and biases yourself."
+ ],
+ [
+  "यह inference-only MVP है; AGNi v0.6 learning/training अभी भविष्य का लक्ष्य है।",
+  "This is an inference-only MVP; AGNi v0.6 learning/training is still a future goal."
+ ],
+ [
+  "के लिए पहले",
+  "first for"
+ ],
+ [
+  "फिर hidden activation, फिर",
+  "then the hidden activation, then"
+ ],
+ [
+  "और अंत में चुना हुआ output activation निकलेगा।",
+  "and finally the chosen output activation comes out."
+ ],
+ [
+  "Input Vector · 4 मान",
+  "Input Vector · 4 values"
+ ],
+ [
+  "चार finite numbers दर्ज करें। मान बदलने के बाद Run दबाएँ।",
+  "Enter four finite numbers. Press Run after changing the values."
+ ],
+ [
+  "Softmax में तीन outputs का योग 1 होता है; अन्य चुने गए functions में output को probability न मानें।",
+  "In Softmax the three outputs sum to 1; do not treat the output as a probability for the other chosen functions."
+ ],
+ [
+  "Forward Pass चलाएँ",
+  "Run Forward Pass"
+ ],
+ [
+  "Seeded demo weights बहाल करें",
+  "Restore seeded demo weights"
+ ],
+ [
+  "Input Vector और Weights Editor",
+  "Input Vector and Weights Editor"
+ ],
+ [
+  "मॉडल के JSON arrays सीधे बदलें। आवश्यक आकार:",
+  "Edit the model’s JSON arrays directly. Required shapes:"
+ ],
+ [
+  "। गलत JSON, आकार या non-finite values पर उपयोगी त्रुटि मिलेगी।",
+  "Wrong JSON, shape or non-finite values will produce a useful error."
+ ],
+ [
+  "Restore करने पर reproducible seed",
+  "Restoring gives a reproducible seed"
+ ],
+ [
+  "से untrained weights बनेंगे। कोई trained model file load नहीं होती।",
+  "with untrained weights. No trained model file is loaded."
+ ],
+ [
+  "रेखाएँ वास्तविक weight values दिखाती हैं; node labels में इस run की गणना के intermediate और final values हैं। तीर left-to-right signal flow दर्शाते हैं।",
+  "The lines show real weight values; the node labels show the intermediate and final values of this run’s computation. The arrows show left-to-right signal flow."
+ ],
+ [
+  "गणना चलाने के लिए “Forward Pass चलाएँ” दबाएँ।",
+  "Press “Run Forward Pass” to run the computation."
+ ],
+ [
+  "Not Tested · अभी run नहीं हुआ",
+  "Not Tested · not run yet"
+ ],
+ [
+  "weight के अनुसार रेखा की मोटाई",
+  "line thickness by weight"
+ ],
+ [
+  "पहली layer · z₁ = W₁x + b₁",
+  "first layer · z₁ = W₁x + b₁"
+ ],
+ [
+  "हर output node का raw score; यह अपने-आप probability नहीं है।",
+  "the raw score of each output node; it is not a probability by itself."
+ ],
+ [
+  "वास्तविक Output · y = ψ(z₂)",
+  "real Output · y = ψ(z₂)"
+ ],
+ [
+  "उसी browser math core पर local reference tests पास हुए। हर displayed vector उसी दर्ज input/weights से निकला।",
+  "local reference tests pass on the same browser math core. Every displayed vector comes from the same recorded inputs/weights."
+ ],
+ [
+  "Timing देखने के लिए forward pass चलाएँ। Single browser timer hardware benchmark नहीं है।",
+  "Run a forward pass to see the timing. The single browser timer is not a hardware benchmark."
+ ],
+ [
+  "Labelled evaluation data और trained weights उपलब्ध नहीं; कोई accuracy score नहीं निकाला गया।",
+  "No labelled evaluation data and no trained weights are available; no accuracy score has been computed."
+ ],
+ [
+  "आगे का रोडमैप · अभी के दावे स्पष्ट",
+  "Roadmap ahead · today’s claims made clear"
+ ],
+ [
+  "नीचे future AGNi Core / Runtime / Benchmark goals हैं। badge हर feature की वर्तमान स्थिति बताता है।",
+  "Below are the future AGNi Core / Runtime / Benchmark goals. Each badge shows the current state of that feature."
+ ],
+ [
+  "4→16→3 inference और W/b editor",
+  "4→16→3 inference and W/b editor"
+ ],
+ [
+  "AGNi v0.6 में वास्तविक learning future goal है—इस MVP में optimizer, loss-based training या weights update नहीं है।",
+  "Real learning in AGNi v0.6 is a future goal — this MVP has no optimizer, no loss-based training and no weight updates."
+ ],
+ [
+  "आपकी दी हुई तस्वीर को visual-design reference के रूप में सुरक्षित रखा गया है। यह इस 4 → 16 → 3 model का output, architecture, benchmark या live animation नहीं है।",
+  "The picture you provided is kept safely as a visual-design reference. It is not the output, architecture, benchmark or live animation of this 4 → 16 → 3 model."
+ ],
+ [
+  "गणित पढ़ने के स्रोत",
+  "Sources for reading the maths"
+ ],
+ [
+  "Activation functions की भूमिका:",
+  "The role of activation functions:"
+ ],
+ [
+  "। Multi-class output में Softmax की probability normalization:",
+  "In multi-class output, Softmax’s probability normalisation:"
+ ],
+ [
+  "।",
+  "."
+ ],
+ [
+  "Playground पर लौटें",
+  "Back to the playground"
+ ],
+ [
+  "इस interactive playground के लिए JavaScript चालू होना चाहिए। कोई input, weights या data server पर नहीं भेजा जाता।",
+  "JavaScript must be enabled for this interactive playground. No input, weights or data are sent to a server."
+ ],
+ [
+  "Weights और biases का JSON object पढ़ा नहीं गया।",
+  "The JSON object of weights and biases could not be read."
+ ],
+ [
+  "कृपया उपलब्ध activation function चुनें।",
+  "Please choose an available activation function."
+ ],
+ [
+  "Hidden-layer activation उपलब्ध सूची में नहीं है।",
+  "The hidden-layer activation is not in the available list."
+ ],
+ [
+  "Output activation उपलब्ध सूची में नहीं है।",
+  "The output activation is not in the available list."
+ ],
+ [
+  "हर layer का node value और edge weight इसी forward pass से है।",
+  "Every layer’s node value and edge weight comes from this same forward pass."
+ ],
+ [
+  "Tested · local math tests पास",
+  "Tested · local math tests pass"
+ ],
+ [
+  "गणना विफल हुई; input और JSON shapes जाँचें।",
+  "The computation failed; check the inputs and the JSON shapes."
+ ],
+ [
+  "Seeded demo/untrained weights बहाल हुए।",
+  "Seeded demo/untrained weights restored."
+ ],
+ [
+  "NCERT अध्ययन | Te’oM",
+  "NCERT Study | Te’oM"
+ ],
+ [
+  "Te’oM मुख्य पृष्ठ",
+  "Te’oM home"
+ ],
+ [
+  "› NCERT अध्ययन",
+  "› NCERT Study"
+ ],
+ [
+  "हिन्दी · कक्षा और विषय के अनुसार",
+  "Hindi · by class and subject"
+ ],
+ [
+  "शीर्षक, विषय, हिन्दी/अंग्रेज़ी नाम या अध्याय नंबर से पाठ खोजें। पाठ्यक्रम का अध्याय नंबर बदल सकता है; हर पाठ का विषय-आधारित लिंक स्थायी रहेगा।",
+  "Find a lesson by title, subject, Hindi/English name or chapter number. The chapter number may change with the curriculum; every lesson keeps a permanent topic-based link."
+ ],
+ [
+  "पाठ खोजें",
+  "Search lessons"
+ ],
+ [
+  "उदाहरण: “ऊतक”, “tissues”, “अध्याय 3” या “Chapter 6”",
+  "e.g. “Tissues”, “tissues”, “Chapter 3” or “Chapter 6”"
+ ],
+ [
+  "पाठ का नाम, विषय या टैग",
+  "Lesson name, subject or tag"
+ ],
+ [
+  "खोजें",
+  "Search"
+ ],
+ [
+  "पाठों की सूची लोड हो रही है…",
+  "Loading the list of lessons…"
+ ],
+ [
+  "पेज संरचना",
+  "Page structure"
+ ],
+ [
+  "NCERT → कक्षा → विषय → पाठ",
+  "NCERT → Class → Subject → Lesson"
+ ],
+ [
+  "— उदाहरण:",
+  "— e.g.:"
+ ],
+ [
+  "कक्षा 9 › विज्ञान › ऊतक (Tissues)",
+  "Class 9 › Science › Tissues"
+ ],
+ [
+  "कक्षा 9 गणित (पुराना NCERT संस्करण):",
+  "Class 9 Mathematics (older NCERT edition):"
+ ],
+ [
+  "निर्देशांक ज्यामिति — अध्याय 3",
+  "Coordinate Geometry — Chapter 3"
+ ],
+ [
+  "अध्याय नंबर खोज के टैग हैं, URL का हिस्सा नहीं। इसलिए पाठ का नंबर बदलने पर स्थायी विषय-लिंक नहीं बदलता।",
+  "Chapter numbers are search tags, not part of the URL. So when a lesson’s number changes, its permanent topic link does not change."
+ ],
+ [
+  "पाठ्यपुस्तक संदर्भ:",
+  "Textbook reference:"
+ ],
+ [
+  "संलग्न ऊतक सामग्री अध्याय 6 कहती है, जबकि जाँची गई आधिकारिक NCERT हिंदी PDF में संबंधित पाठ “क्रियाशील ऊतक” अध्याय 3 है। परीक्षा के लिए विद्यालय की निर्धारित पुस्तक से मिलान करें।",
+  "The included Tissues material says Chapter 6, while in the checked official NCERT Hindi PDF the related lesson “Tissues in Action” is Chapter 3. Match it against your school’s prescribed book for exams."
+ ],
+ [
+  "आधिकारिक हिंदी PDF",
+  "Official English PDF"
+ ],
+ [
+  "गणित संस्करण-सूचना:",
+  "Mathematics edition note:"
+ ],
+ [
+  "निर्देशांक ज्यामिति वाला पेज पुराने NCERT संस्करण के अध्याय 3 का चुनिंदा अध्ययन-सहायक है। आधिकारिक 2026–27 NCERT गणित पुस्तक में निर्देशांक का पाठ अध्याय 1 है।",
+  "The Coordinate Geometry page is a curated study aid for Chapter 3 of an older NCERT edition. In the official 2026–27 NCERT Mathematics book the coordinate-geometry lesson is Chapter 1."
+ ],
+ [
+  "NCERT 2022 सूची",
+  "NCERT 2022 list"
+ ],
+ [
+  "2026–27 पुस्तक (PDF)",
+  "2026–27 book (PDF)"
+ ],
+ [
+  "Te’oM · स्वतंत्र अध्ययन-सहायक सामग्री · अध्याय नंबर के बजाय स्थायी topic-based links",
+  "Te’oM · independent study-aid material · permanent topic-based links instead of chapter numbers"
+ ],
+ [
+  "कोई पाठ नहीं मिला। दूसरा नाम, भाषा या अध्याय नंबर आज़माएँ।",
+  "No lesson found. Try another name, language or chapter number."
+ ],
+ [
+  "पाठ सूची अभी उपलब्ध नहीं है। कुछ क्षण बाद पुनः प्रयास करें।",
+  "The lesson list is not available yet. Try again in a moment."
+ ],
+ [
+  "पृथ्वी दिवस २०२६",
+  "Earth Day 2026"
+ ],
+ [
+  "⌂ मुखपृष्ठ",
+  "⌂ Home"
+ ],
+ [
+  "🌍 २२ अप्रैल २०२६",
+  "🌍 22 April 2026"
+ ],
+ [
+  "पृथ्वी दिवस",
+  "Earth Day"
+ ],
+ [
+  "🌱 प्रकाशित समुदाय के पेज देखें",
+  "🌱 See the published community pages"
+ ],
+ [
+  "आपका साझा करने योग्य पृथ्वी दिवस पेज",
+  "Your shareable Earth Day page"
+ ],
+ [
+  "आपका सार्वजनिक URL",
+  "Your public URL"
+ ],
+ [
+  "अपना पेज बनाएं",
+  "Create your page"
+ ],
+ [
+  "अपना पृथ्वी दिवस पेज बनाएं",
+  "Create your Earth Day page"
+ ],
+ [
+  "आपका नाम, आपका साझा करने योग्य पेज",
+  "Your name, your shareable page"
+ ],
+ [
+  "नाम भरें और एक संख्यात्मक ID वाला साझा करने योग्य लिंक बनाएं।",
+  "Enter a name and get a shareable link with a numeric ID."
+ ],
+ [
+  "दिखाने के लिए नाम",
+  "Name to display"
+ ],
+ [
+  "मैं सहमत हूँ कि मेरा नाम और ID इस पेज के सार्वजनिक लिंक पर दिखेंगे।",
+  "I agree that my name and ID will be visible on this page’s public link."
+ ],
+ [
+  "केवल नाम और ID सेव होंगे—ईमेल या फोन नहीं। कोई सार्वजनिक नाम-सूची नहीं है। ऐसा नाम दें जिसे साझा करना ठीक हो।",
+  "Only the name and ID are stored — no email or phone. There is no public name list. Choose a name you are comfortable sharing."
+ ],
+ [
+  "मेरा लिंक बनाएं",
+  "Create my link"
+ ],
+ [
+  "लिंक बनने के बाद कॉपी और शेयर करने के विकल्प मिलेंगे।",
+  "Once the link is created you will get copy and share options."
+ ],
+ [
+  "आपका पेज तैयार है।",
+  "Your page is ready."
+ ],
+ [
+  "हमारी",
+  "Our"
+ ],
+ [
+  "— हरियाली, जल और जीवन से भरपूर — हमारी साझी धरोहर है।",
+  "— full of greenery, water and life — our shared inheritance."
+ ],
+ [
+  "आइए इस पृथ्वी दिवस पर हम संकल्प लें कि इसे",
+  "Let us, on this Earth Day, resolve to keep it"
+ ],
+ [
+  "सुंदर, स्वस्थ और हरा-भरा",
+  "beautiful, healthy and green"
+ ],
+ [
+  "बनाए रखेंगे।",
+  "and keep it that way."
+ ],
+ [
+  "पेड़ लगाएं",
+  "Plant trees"
+ ],
+ [
+  "हरियाली बढ़ाएं",
+  "Increase greenery"
+ ],
+ [
+  "पानी बचाएं",
+  "Save water"
+ ],
+ [
+  "जीवन बचाएं",
+  "Save life"
+ ],
+ [
+  "पुनर्चक्रण करें",
+  "Recycle"
+ ],
+ [
+  "प्रदूषण रोकें",
+  "Stop pollution"
+ ],
+ [
+  "स्वच्छ ऊर्जा",
+  "Clean energy"
+ ],
+ [
+  "उज्ज्वल भविष्य",
+  "A bright future"
+ ],
+ [
+  "\"धरती माँ की रक्षा करना ही हमारा सबसे बड़ा धर्म है।\"",
+  "“Protecting Mother Earth is our greatest duty.”"
+ ],
+ [
+  "लिंक कॉपी करें",
+  "Copy link"
+ ],
+ [
+  "ऐप में शेयर करें",
+  "Share in an app"
+ ],
+ [
+  "Instagram विकल्प",
+  "Instagram option"
+ ],
+ [
+  "Instagram का सीधा वेब लिंक-शेयर उपलब्ध नहीं है। उसका विकल्प डिवाइस की शेयर शीट खोलता है; Instagram का दिखना और लिंक स्वीकार करना आपके ऐप/डिवाइस पर निर्भर है। न मिले तो लिंक कॉपी करके वहाँ पेस्ट करें।",
+  "Instagram has no direct web link share. Its option opens the device’s share sheet; whether Instagram appears and accepts the link depends on your app/device. If it does not appear, copy the link and paste it there."
+ ],
+ [
+  "लिंक को चुनकर कॉपी करें",
+  "Select the link and copy it"
+ ],
+ [
+  "मेरा पृथ्वी दिवस पेज देखें।",
+  "See my Earth Day page."
+ ],
+ [
+  "Instagram के लिए सीधा वेब-शेयर उपलब्ध नहीं है।",
+  "A direct web share for Instagram is not available."
+ ],
+ [
+  "लिंक कॉपी हो गया। अब इसे अपने ऐप में पेस्ट करें।",
+  "The link is copied. Now paste it into your app."
+ ],
+ [
+  "अपने ब्राउज़र के कॉपी विकल्प से चुना हुआ लिंक कॉपी करें।",
+  "Copy the selected link using your browser’s copy option."
+ ],
+ [
+  "इस ब्राउज़र में ऐप शेयर शीट उपलब्ध नहीं है।",
+  "The app share sheet is not available in this browser."
+ ],
+ [
+  "लिंक डिवाइस की शेयर शीट को सौंपा गया। भेजना चुने हुए ऐप में पूरा करें।",
+  "The link was handed to the device’s share sheet. Finish it in the chosen sending app."
+ ],
+ [
+  "शेयर रद्द किया गया। चाहें तो लिंक कॉपी करें।",
+  "Share cancelled. You can copy the link if you want."
+ ],
+ [
+  "शेयर शीट नहीं खुल पाई। “लिंक कॉपी करें” से लिंक अपने ऐप में पेस्ट करें।",
+  "The share sheet did not open. Use “Copy link” and paste the link into your app."
+ ],
+ [
+  "यह लिंक उपलब्ध नहीं है।",
+  "This link is not available."
+ ],
+ [
+  "यह नाम वाला लिंक नहीं मिला। नीचे से नया पेज बनाया जा सकता है।",
+  "No link with that name was found. You can create a new page below."
+ ],
+ [
+  "लिंक बनाया जा रहा है…",
+  "Creating the link…"
+ ],
+ [
+  "अभी लिंक नहीं बन पाया। कृपया फिर कोशिश करें।",
+  "The link could not be created. Please try again."
+ ],
+ [
+  "नेटवर्क समस्या हुई। कृपया फिर कोशिश करें।",
+  "A network problem occurred. Please try again."
+ ],
+ [
+  "🌍 earth day पृथ्वी दिवस 2026 | द गार्डन ऑफ लाइट",
+  "🌍 Earth Day 2026 | The Garden of Light"
+ ],
+ [
+  "🌱 पृथ्वी की परिक्रमा कर रहे हैं...",
+  "🌱 Orbiting the Earth..."
+ ],
+ [
+  "🌿 22 अप्रैल 2026",
+  "🌿 22 April 2026"
+ ],
+ [
+  "— हर दिन पृथ्वी दिवस है। संरक्षण का संकल्प लें।",
+  "— every day is Earth Day. Make a promise of conservation."
+ ],
+ [
+  "earth day धरती माता",
+  "Earth Day — Mother Earth"
+ ],
+ [
+  "हमारा एकमात्र घर • सुरक्षित रखें • संजोएं by avnishchandrathapliyal",
+  "Our only home • Keep it safe • Preserve it · by avnishchandrathapliyal"
+ ],
+ [
+  "🌍 22 अप्रैल",
+  "🌍 22 April"
+ ],
+ [
+  "🌱 हमारी धरती",
+  "🌱 Our Earth"
+ ],
+ [
+  "%c🌍 पृथ्वी दिवस की शुभकामनाएं! 22 अप्रैल 2026 🌿",
+  "%c🌍 Happy Earth Day! 22 April 2026 🌿"
+ ],
+ [
+  "JIT — ज्ञान से निर्माण तक | स्थानीय ड्राफ्ट",
+  "JIT — from knowledge to manufacture | local draft"
+ ],
+ [
+  "नेटवर्क जाँच रहे हैं…",
+  "Checking the network…"
+ ],
+ [
+  "अवलोकन",
+  "Overview"
+ ],
+ [
+  "8 स्तंभ",
+  "8 pillars"
+ ],
+ [
+  "ज़ोनिंग",
+  "Zoning"
+ ],
+ [
+  "शासन व पारिस्थितिकी",
+  "Governance & ecology"
+ ],
+ [
+  "ऑडिट लॉग",
+  "Audit log"
+ ],
+ [
+  "डेटा / API",
+  "Data / API"
+ ],
+ [
+  "आर्थिक उदाहरण",
+  "Economic examples"
+ ],
+ [
+  "स्थानीय वेबसाइट ड्राफ्ट · Blueprint / सशर्त पायलट रूपरेखा",
+  "Local website draft · Blueprint / conditional pilot outline"
+ ],
+ [
+  "स्थानीय ज्ञान, ऊर्जा, विनिर्माण और बाज़ार को एक प्रस्तावित, ऑडिट-आधारित feedback loop में जोड़ने का विचार। संदर्भ सामग्री इसे offline-ready portable document के रूप में बताती है; यह पेज उस प्रस्ताव का संक्षिप्त, अलग परिचय है।",
+  "The idea is to connect local knowledge, energy, manufacturing and the market in a proposed, audit-based feedback loop. The reference material describes it as an offline-ready portable document; this page is a short, separate introduction to that proposal."
+ ],
+ [
+  "स्थिति और दावों की सीमा:",
+  "Status and the limit of the claims:"
+ ],
+ [
+  "यह प्रस्तावित ढाँचा है, प्रमाणित औद्योगिक प्रणाली नहीं। संदर्भों के आर्थिक आँकड़े/लक्ष्य सशर्त और स्वतंत्र रूप से असत्यापित हैं। इस पेज में कोई लाइव API URL, लेखक या लाइसेंस नहीं जोड़ा गया है क्योंकि दिए गए संदर्भों में उनकी पुष्टि नहीं है।",
+  "This is a proposed framework, not a certified industrial system. The economic figures/targets of the references are conditional and independently unverified. No live API URL, author or licence has been added here because the given references do not confirm them."
+ ],
+ [
+  "आठ अंतर्संबंधित स्तंभ",
+  "Eight interlinked pillars"
+ ],
+ [
+  "संदर्भ सामग्री में ये घटक स्थानीय सूचना, सीखने, प्रयोग, उत्पादन और पुनर्निवेश के प्रस्तावित चक्र के रूप में रखे गए हैं।",
+  "In the reference material these components are placed as a proposed cycle of local information, learning, experimentation, production and reinvestment."
+ ],
+ [
+  "स्थानीय मेश + सैटेलाइट",
+  "Local mesh + satellite"
+ ],
+ [
+  "सूचना के विकेंद्रीकृत और कम-लागत प्रवाह के लिए प्रस्तावित नेटवर्क परत।",
+  "A proposed network layer for decentralised, low-cost information flow."
+ ],
+ [
+  "पुस्तकालय + AI केंद्र",
+  "Library + AI centre"
+ ],
+ [
+  "अध्ययन, डिजिटल पहुँच और शैक्षणिक सहयोग का स्थानीय केंद्र।",
+  "A local centre for study, digital access and academic collaboration."
+ ],
+ [
+  "सामुदायिक केंद्र",
+  "Community centre"
+ ],
+ [
+  "स्थानीय ज़रूरतें, भागीदारी और feedback जुटाने का प्रस्तावित स्थान।",
+  "A proposed place to gather local needs, participation and feedback."
+ ],
+ [
+  "कृषि + ग्रीनहाउस",
+  "Agriculture + greenhouse"
+ ],
+ [
+  "खाद्य उत्पादन और कृषि प्रयोगों के लिए सामुदायिक अवसंरचना।",
+  "Community infrastructure for food production and agricultural experiments."
+ ],
+ [
+  "त्रि-स्तरीय लैब",
+  "Three-tier lab"
+ ],
+ [
+  "शोध से प्रोटोटाइप तक काम करने की प्रस्तावित प्रयोगशाला व्यवस्था।",
+  "A proposed lab arrangement for working from research to prototype."
+ ],
+ [
+  "निर्माण केंद्र",
+  "Build centre"
+ ],
+ [
+  "विचार और डिज़ाइन को भौतिक उत्पादों में बदलने की सुविधा।",
+  "A facility that turns ideas and design into physical products."
+ ],
+ [
+  "वाणिज्यिक बाज़ार",
+  "Commercial market"
+ ],
+ [
+  "उत्पादों को उपयोगकर्ताओं तक पहुँचाने और संभावित राजस्व का प्रस्तावित माध्यम।",
+  "A proposed channel that brings products to users and potential revenue."
+ ],
+ [
+  "वित्तीय प्रणाली",
+  "Financial system"
+ ],
+ [
+  "पूँजी, सूक्ष्म ऋण और पारदर्शी लेखांकन को सहारा देने का प्रस्ताव।",
+  "A proposal to support capital, micro-credit and transparent bookkeeping."
+ ],
+ [
+  "परिसर की बहु-मंज़िला ज़ोनिंग",
+  "Multi-floor campus zoning"
+ ],
+ [
+  "यह संदर्भ में दिया गया एक वैचारिक layout है—स्थानीय भवन, सुरक्षा, अग्नि-नियम, संरचना और नियामक जाँच के बिना इसे निर्माण-निर्देश न मानें।",
+  "This is a conceptual layout given in the reference — do not treat it as building instructions without local building, safety, fire, structural and regulatory checks."
+ ],
+ [
+  "आधार तल / बेसमेंट",
+  "Ground floor / basement"
+ ],
+ [
+  "पावर सेंटर, बैटरी, inverter, मेश सर्वर और जल-मल उपचार जैसी उपयोगिताएँ।",
+  "Utilities such as power centre, battery, inverter, mesh server and water/wastewater treatment."
+ ],
+ [
+  "पहली मंज़िल / भूतल",
+  "First floor / ground level"
+ ],
+ [
+  "औद्योगिक निर्माण, भारी मशीनरी, logistics और औद्योगिक लैब।",
+  "Industrial fabrication, heavy machinery, logistics and the industrial lab."
+ ],
+ [
+  "दूसरी मंज़िल",
+  "Second floor"
+ ],
+ [
+  "वाणिज्यिक बाज़ार, सामुदायिक केंद्र और डिजिटल भुगतान/वित्तीय सेवाएँ।",
+  "Commercial market, community centre and digital payment/financial services."
+ ],
+ [
+  "तीसरी मंज़िल + छत",
+  "Third floor + roof"
+ ],
+ [
+  "पुस्तकालय, AI केंद्र और शांत लैब; छत पर प्रस्तावित ग्रीनहाउस/फार्म, सौर ऊर्जा और सैटेलाइट एंटीना।",
+  "Library, AI centre and a quiet lab; on the roof a proposed greenhouse/farm, solar power and a satellite antenna."
+ ],
+ [
+  "शासन के पाँच सवाल",
+  "Five governance questions"
+ ],
+ [
+  "संदर्भ में इन्हें निर्णय से पहले पूछे जाने वाले समीक्षा प्रश्नों के रूप में रखा गया है।",
+  "In the reference these are kept as review questions to ask before a decision."
+ ],
+ [
+  "क्या यह नागरिकों और पर्यावरण के लिए सुरक्षित है?",
+  "Is it safe for citizens and the environment?"
+ ],
+ [
+  "क्या यह दूरसंचार, वित्तीय और पर्यावरणीय कानूनों के अनुरूप है?",
+  "Does it comply with telecom, financial and environmental law?"
+ ],
+ [
+  "क्या यह दीर्घकाल में आर्थिक रूप से टिकाऊ है?",
+  "Is it economically sustainable in the long run?"
+ ],
+ [
+  "क्या पर्यावरणीय लाभ और हानि मापी जा सकती है?",
+  "Can the environmental benefits and harms be measured?"
+ ],
+ [
+  "क्या प्रमाण चरण में परिणाम सत्यापित हुए हैं?",
+  "Have the results been verified in the proof stage?"
+ ],
+ [
+  "सात पारिस्थितिक नियम",
+  "Seven ecological rules"
+ ],
+ [
+  "शुद्ध संसाधन लेखांकन:",
+  "Clean resource accounting:"
+ ],
+ [
+  "पानी और ऊर्जा का हिसाब रखें।",
+  "Keep an account of water and energy."
+ ],
+ [
+  "प्रदूषक भुगतान सिद्धांत:",
+  "Polluter-pays principle:"
+ ],
+ [
+  "प्रदूषण की लागत उसी गतिविधि में शामिल हो जो उसे पैदा करती है।",
+  "The cost of pollution is included in the activity that creates it."
+ ],
+ [
+  "चक्रीय सामग्री:",
+  "Circular materials:"
+ ],
+ [
+  "मरम्मत, पुनः उपयोग और पुनर्चक्रण को प्राथमिकता दें।",
+  "Prioritise repair, reuse and recycling."
+ ],
+ [
+  "जल तटस्थता:",
+  "Water neutrality:"
+ ],
+ [
+  "वर्षा जल और अपशिष्ट जल शोधन पर विचार करें।",
+  "Consider rainwater and wastewater treatment."
+ ],
+ [
+  "हरित अवसंरचना:",
+  "Green infrastructure:"
+ ],
+ [
+  "हरित आवरण और ताप प्रबंधन शामिल करें।",
+  "Include green cover and heat management."
+ ],
+ [
+  "ई-कचरा उत्तरदायित्व:",
+  "E-waste responsibility:"
+ ],
+ [
+  "बैटरी और नेटवर्क उपकरणों का जीवनचक्र संभालें।",
+  "Take care of the life cycle of batteries and network equipment."
+ ],
+ [
+  "अपरिवर्तनीय पारिस्थितिक क्षति पर परियोजना रोकने का सिद्धांत।",
+  "The principle of stopping a project at irreversible ecological damage."
+ ],
+ [
+  "प्रस्ताव के अनुसार, अपरिवर्तनीय पारिस्थितिक क्षति वाली परियोजना को केवल आर्थिक लाभ के आधार पर मंज़ूरी नहीं दी जानी चाहिए। यह इस blueprint का प्रस्तावित सुरक्षा सिद्धांत है, किसी लागू कानूनी निर्णय का विकल्प नहीं।",
+  "According to the proposal, a project with irreversible ecological damage should not be approved on economic benefit alone. This is the blueprint’s proposed safety principle, not a substitute for any applicable legal decision."
+ ],
+ [
+  "स्थानीय ऑडिट लॉग",
+  "Local audit log"
+ ],
+ [
+  "नई प्रविष्टियाँ इसी ब्राउज़र के",
+  "New entries are kept in this browser’s"
+ ],
+ [
+  "में रखी जाती हैं। वे सर्वर पर नहीं भेजी जातीं। CSV से बैकअप/आयात करें; संवेदनशील निजी जानकारी दर्ज न करें।",
+  "and are not sent to a server. Back up / import from CSV; do not record sensitive personal information."
+ ],
+ [
+  "नई प्रविष्टि",
+  "New entry"
+ ],
+ [
+  "तिथि",
+  "Date"
+ ],
+ [
+  "क्षेत्र",
+  "Area"
+ ],
+ [
+  "चुनें…",
+  "Choose…"
+ ],
+ [
+  "मेश एवं सैटेलाइट नेटवर्क",
+  "Mesh & satellite network"
+ ],
+ [
+  "पावर सेंटर",
+  "Power centre"
+ ],
+ [
+  "ग्रीनहाउस एवं कृषि",
+  "Greenhouse & agriculture"
+ ],
+ [
+  "लैब एवं विनिर्माण",
+  "Lab & fabrication"
+ ],
+ [
+  "AI एवं डेटा केंद्र",
+  "AI & data centre"
+ ],
+ [
+  "उपयोगकर्ता / घर",
+  "Users / homes"
+ ],
+ [
+  "शुद्ध ऊर्जा अधिशेष (%)",
+  "Clean energy surplus (%)"
+ ],
+ [
+  "सक्रिय लैब",
+  "Active labs"
+ ],
+ [
+  "लागत (₹, तिमाही)",
+  "Cost (₹, per quarter)"
+ ],
+ [
+  "नोट / साक्ष्य",
+  "Note / evidence"
+ ],
+ [
+  "प्रविष्टि जोड़ें",
+  "Add entry"
+ ],
+ [
+  "CSV निर्यात",
+  "Export CSV"
+ ],
+ [
+  "CSV आयात",
+  "Import CSV"
+ ],
+ [
+  "सभी प्रविष्टियाँ हटाएँ",
+  "Delete all entries"
+ ],
+ [
+  "स्थानीय संग्रहण की स्थिति जाँची जा रही है…",
+  "Checking the local storage state…"
+ ],
+ [
+  "प्रविष्टियाँ (",
+  "Entries ("
+ ],
+ [
+  "अभी कोई प्रविष्टि नहीं।",
+  "No entries yet."
+ ],
+ [
+  "ऑफ़लाइन फ़ॉलबैक और वैकल्पिक API / डेटा",
+  "Offline fallback and optional API / data"
+ ],
+ [
+  "पेज के मुख्य बिंदु इसमें embedded हैं, इसलिए उन्हें पढ़ने के लिए इंटरनेट ज़रूरी नहीं। संदर्भों में कोई पुष्ट live API URL नहीं दिया गया; नीचे URL खाली है और केवल वैकल्पिक, हाथ से दिया गया JSON endpoint लोड करता है।",
+  "The main points of the page are embedded here, so reading them does not need the internet. The references give no confirmed live API URL; the URL below is empty and loads only an optional, hand-entered JSON endpoint."
+ ],
+ [
+  "यह स्थानीय फ़ॉलबैक सार है। यह स्रोत-सामग्री को व्यवस्थित करता है, दावों का स्वतंत्र सत्यापन नहीं करता।",
+  "This is a local fallback summary. It organises the source material; it does not independently verify the claims."
+ ],
+ [
+  "वैकल्पिक JSON endpoint",
+  "Optional JSON endpoint"
+ ],
+ [
+  "URL देने पर यह पेज JSON fetch करने की कोशिश करेगा। बाहरी साइट की अनुमति/CORS और इंटरनेट आवश्यक हो सकते हैं। बाहरी JSON केवल नीचे दिखेगा—यह पेज की सामग्री या स्थानीय ऑडिट लॉग को नहीं बदलेगा।",
+  "If you give a URL this page tries to fetch JSON. The external site’s permission/CORS and an internet connection may be required. External JSON is only shown below — it does not change this page’s content or the local audit log."
+ ],
+ [
+  "JSON URL (वैकल्पिक)",
+  "JSON URL (optional)"
+ ],
+ [
+  "JSON लोड करें",
+  "Load JSON"
+ ],
+ [
+  "स्थिति: embedded fallback सक्रिय। कोई live endpoint पहले से सेट नहीं है।",
+  "Status: embedded fallback active. No live endpoint is set."
+ ],
+ [
+  "लोड किया गया JSON",
+  "Loaded JSON"
+ ],
+ [
+  "अभी कोई बाहरी JSON लोड नहीं हुआ।",
+  "No external JSON has been loaded yet."
+ ],
+ [
+  "आर्थिक उदाहरण और लक्ष्य — सशर्त, असत्यापित",
+  "Economic examples and targets — conditional, unverified"
+ ],
+ [
+  "नीचे के उदाहरण दिए गए संदर्भों से हैं। इन्हें योजना-परिकल्पना की तरह पढ़ें, न कि मौजूदा दर, बजट, वादा या सत्यापित आर्थिक परिणाम की तरह।",
+  "The examples below come from the given references. Read them as planning assumptions, not as current rates, budgets, promises or verified economic outcomes."
+ ],
+ [
+  "उदाहरण / लक्ष्य 1",
+  "Example / target 1"
+ ],
+ [
+  "नेटवर्क शुल्क: ₹0 प्रति माह",
+  "Network fee: ₹0 per month"
+ ],
+ [
+  "संदर्भ इसे तभी संभव सशर्त लक्ष्य बताता है जब तिमाही ऑडिट में पर्याप्त अधिशेष दिखे। लागत, आय और अधिशेष के वास्तविक आँकड़े यहाँ सत्यापित नहीं हैं।",
+  "The reference calls this a possible conditional target only if a quarterly audit shows enough surplus. The actual figures for cost, income and surplus are not verified here."
+ ],
+ [
+  "गारंटी नहीं · स्वतंत्र सत्यापन आवश्यक",
+  "No guarantee · independent verification required"
+ ],
+ [
+  "उदाहरण / लक्ष्य 2",
+  "Example / target 2"
+ ],
+ [
+  "10,000 × ₹50 = ₹5 लाख",
+  "10,000 × ₹50 = ₹5 lakh"
+ ],
+ [
+  "यह संदर्भ में दिया गया एकमुश्त पंजीकरण का अंकगणितीय उदाहरण है—आवर्ती आय या पुष्ट राजस्व नहीं। 10,000 पंजीकरण और ₹50 शुल्क की धारणाएँ भी सत्यापित नहीं हैं।",
+  "This is the arithmetic example of a one-time registration given in the reference — not recurring income or confirmed revenue. The assumptions of 10,000 registrations and a ₹50 fee are also unverified."
+ ],
+ [
+  "काल्पनिक/सशर्त उदाहरण · गारंटी नहीं",
+  "Illustrative / conditional example · no guarantee"
+ ],
+ [
+  "· स्थानीय ड्राफ्ट · English version: JIT — Just in Time.",
+  "· local draft · English version: JIT — Just in Time."
+ ],
+ [
+  "लेखक, लाइसेंस और पुष्ट परियोजना URL संदर्भों में निर्दिष्ट नहीं थे; इसलिए यहाँ नहीं जोड़े गए।",
+  "The author, licence and confirmed project URL were not specified in the references, so they are not added here."
+ ],
+ [
+  "स्थानीय प्रस्ताव; स्वतंत्र रूप से सत्यापित नहीं",
+  "Local proposal; not independently verified"
+ ],
+ [
+  "ब्राउज़र localStorage",
+  "Browser localStorage"
+ ],
+ [
+  "₹0/माह नेटवर्क शुल्क: तिमाही ऑडिट सरप्लस पर निर्भर सशर्त लक्ष्य",
+  "₹0/month network fee: a conditional target dependent on a quarterly audit surplus"
+ ],
+ [
+  "10,000 × ₹50 = ₹5 लाख: सशर्त एकमुश्त उदाहरण, आवर्ती आय नहीं",
+  "10,000 × ₹50 = ₹5 lakh: a conditional one-time example, not recurring income"
+ ],
+ [
+  "वैकल्पिक; पुष्ट live endpoint उपलब्ध नहीं कराया गया",
+  "Optional; no confirmed live endpoint provided"
+ ],
+ [
+  "अभी कोई प्रविष्टि नहीं। ऊपर के फ़ॉर्म से जोड़ें या CSV आयात करें।",
+  "No entries yet. Add one with the form above or import a CSV."
+ ],
+ [
+  "उपयोगकर्ता",
+  "Users"
+ ],
+ [
+  "ऊर्जा %",
+  "Energy %"
+ ],
+ [
+  "लैब",
+  "Labs"
+ ],
+ [
+  "लागत ₹",
+  "Cost ₹"
+ ],
+ [
+  "क्रिया",
+  "Action"
+ ],
+ [
+  "यह ऑडिट प्रविष्टि हटाएँ",
+  "Delete this audit entry"
+ ],
+ [
+  "CSV में बंद न किया गया quoted field मिला।",
+  "An unclosed quoted field was found in the CSV."
+ ],
+ [
+  "CSV खाली है।",
+  "The CSV is empty."
+ ],
+ [
+  "CSV में date और area कॉलम होना ज़रूरी है।",
+  "The CSV needs date and area columns."
+ ],
+ [
+  "date और area वाले डेटा-पंक्तियाँ नहीं मिलीं।",
+  "No data rows with date and area were found."
+ ],
+ [
+  "ऑनलाइन · offline सामग्री उपलब्ध",
+  "Online · offline content available"
+ ],
+ [
+  "ऑफ़लाइन · स्थानीय सामग्री सक्रिय",
+  "Offline · local content active"
+ ],
+ [
+  "ऑडिट लॉग इस ब्राउज़र के localStorage में सहेजा गया है। CSV बैकअप अलग से रखें।",
+  "The audit log is saved in this browser’s localStorage. Keep a separate CSV backup."
+ ],
+ [
+  "localStorage उपलब्ध नहीं है; प्रविष्टियाँ केवल इस टैब की अस्थायी memory में रहेंगी। आगे बढ़ने से पहले CSV निर्यात करें, यदि सुविधा उपलब्ध हो।",
+  "localStorage is not available; entries will stay only in this tab’s temporary memory. Export a CSV before continuing, if the facility is available."
+ ],
+ [
+  "प्रविष्टि जोड़ दी गई।",
+  "Entry added."
+ ],
+ [
+  "प्रविष्टि हटा दी गई।",
+  "Entry deleted."
+ ],
+ [
+  "निर्यात के लिए कोई प्रविष्टि नहीं है।",
+  "There are no entries to export."
+ ],
+ [
+  "CSV फ़ाइल निर्यात की गई।",
+  "The CSV file was exported."
+ ],
+ [
+  "CSV प्रविष्टियाँ आयात हुईं।",
+  "CSV entries imported."
+ ],
+ [
+  "CSV आयात विफल",
+  "CSV import failed"
+ ],
+ [
+  "CSV फ़ाइल पढ़ी नहीं जा सकी।",
+  "The CSV file could not be read."
+ ],
+ [
+  "हटाने के लिए कोई प्रविष्टि नहीं है।",
+  "There are no entries to delete."
+ ],
+ [
+  "सभी स्थानीय ऑडिट प्रविष्टियाँ हटाएँ? यह कार्रवाई वापस नहीं होगी।",
+  "Delete all local audit entries? This action cannot be undone."
+ ],
+ [
+  "सभी ऑडिट प्रविष्टियाँ हटा दी गईं।",
+  "All audit entries deleted."
+ ],
+ [
+  "कोई URL नहीं दिया गया; embedded fallback सक्रिय है।",
+  "No URL was given; the embedded fallback is active."
+ ],
+ [
+  "यह URL मान्य नहीं दिखता; embedded fallback सक्रिय है।",
+  "This URL does not look valid; the embedded fallback is active."
+ ],
+ [
+  "केवल HTTP(S) JSON URL स्वीकार है; embedded fallback सक्रिय है।",
+  "Only HTTP(S) JSON URLs are accepted; the embedded fallback is active."
+ ],
+ [
+  "JSON लोड करने की कोशिश…",
+  "Trying to load JSON…"
+ ],
+ [
+  "JSON लोड हुआ; यह बाहरी डेटा है और स्वतंत्र रूप से सत्यापित नहीं है। स्थानीय ऑडिट लॉग अप्रभावित है।",
+  "JSON loaded; it is external data and not independently verified. The local audit log is unaffected."
+ ],
+ [
+  "लोड विफल ",
+  "Load failed "
+ ],
+ [
+  " embedded fallback सक्रिय है।",
+  " the embedded fallback is active."
+ ],
+ [
+  "Te'o bool — स्पष्टता का सार",
+  "Te’o bool — the essence of clarity"
+ ],
+ [
+  "स्पष्टता पाओ",
+  "Get clarity"
+ ],
+ [
+  "स्पष्टता पायें",
+  "Find clarity"
+ ],
+ [
+  "डेली क्वेरीटी",
+  "Daily query"
+ ],
+ [
+  "इमरजेंसी क्वेरीटी",
+  "Emergency query"
+ ],
+ [
+  "वॉइस मोड",
+  "Voice mode"
+ ],
+ [
+  "बिना हाथ लगाए स्पष्टता आफ़ करो — बोलो और सुनो",
+  "Turn on clarity without touching anything — speak and listen"
+ ],
+ [
+  "खुले विषय",
+  "Open topic"
+ ],
+ [
+  "इस विषय पर फिर से लगो",
+  "Return to this topic"
+ ],
+ [
+  "पिछली बातचीत",
+  "Previous conversation"
+ ],
+ [
+  "सुन रहा हूँ… बोलो, और बोलना बंद करने के लिए फिर से दबाओ",
+  "Listening… speak, and press again to stop talking"
+ ],
+ [
+  "Te'o bool में जिन फ़ैसलों पर तुम सोच रहे हो—सब यहीं हैं। जो जीवित/ज़रूरी है उन्हें रखो, बाकी को आर्काइव करो।",
+  "All the decisions you are thinking about in Te’o bool live here. Keep what is alive/necessary and archive the rest."
+ ],
+ [
+  "हर फ़ैसले का एक ही स्रोत है —",
+  "Every decision has one single source —"
+ ],
+ [
+  "20 वाक्य",
+  "20 sentences"
+ ],
+ [
+  "। वे SVG प्रिज़्म में और ASCII कंसोल में, दोनों जगह एक जैसे दिखते हैं।",
+  ". They look the same both in the SVG prism and in the ASCII console."
+ ],
+ [
+  "rack · 20 वाक्य",
+  "rack · 20 sentences"
+ ],
+ [
+  "आवाज़ सुनाओ",
+  "Speak it out"
+ ],
+ [
+  "हर फ़ैसले का निष्कर्ष बोलकर सुनाए",
+  "Speak the conclusion of every decision aloud"
+ ],
+ [
+  "ध्वनि",
+  "Sound"
+ ],
+ [
+  "ऑरेकल खुलने पर हल्की घंटी",
+  "A soft chime when the oracle opens"
+ ],
+ [
+  "कंपन",
+  "Vibration"
+ ],
+ [
+  "ज़वाब आने पर हल्का वाइब्रेशन",
+  "A light vibration when the answer arrives"
+ ],
+ [
+  "हिंदी आवाज़",
+  "Hindi voice"
+ ],
+ [
+  "उपलब्ध होने पर देवनागरी वॉइस चुनो",
+  "Choose the Devanagari voice when available"
+ ],
+ [
+  "पता सुरक्षा · address",
+  "Address security · address"
+ ],
+ [
+  "इंटरफ़ेस को लॉक करो",
+  "Lock the interface"
+ ],
+ [
+  "दूसरे IP पर खुलेगा तो पता माँगेगा",
+  "If it opens on another IP it will ask for the address"
+ ],
+ [
+  "सेट करो",
+  "Set it"
+ ],
+ [
+  "लॉक हटाओ",
+  "Remove the lock"
+ ],
+ [
+  "सारा डेटा मिटाओ",
+  "Delete all data"
+ ],
+ [
+  "होम",
+  "Home"
+ ],
+ [
+  "ऑरेकल",
+  "Oracle"
+ ],
+ [
+  "विषय",
+  "Topic"
+ ],
+ [
+  "स्रोत",
+  "Source"
+ ],
+ [
+  "सेटिंग्स",
+  "Settings"
+ ],
+ [
+  "स्पष्टता बना रहे हैं",
+  "Building clarity"
+ ],
+ [
+  "Te'o bool वह खोज रहा है जो सच में मायने रखता है।",
+  "Te’o bool is searching for what really matters."
+ ],
+ [
+  "साझा करें",
+  "Share"
+ ],
+ [
+  "क्या भेजना है",
+  "What to send"
+ ],
+ [
+  "तुम्हारा user ID",
+  "Your user ID"
+ ],
+ [
+  "शॉर्ट लिंक",
+  "Short link"
+ ],
+ [
+  "बनाने के लिए नीचे दबाओ",
+  "Press below to create"
+ ],
+ [
+  "पता · address (दूसरे IP के लिए)",
+  "Address · address (for other IPs)"
+ ],
+ [
+  "लिंक बनाओ",
+  "Create the link"
+ ],
+ [
+  "साझा करो",
+  "Share it"
+ ],
+ [
+  "लिंक",
+  "Link"
+ ],
+ [
+  "शॉर्ट",
+  "Short"
+ ],
+ [
+  "होगा। जो दूसरे IP से खोलेगा, उसे पता डालना पड़ेगा — तभी शेयर खुलेगा।",
+  "will happen. Whoever opens it from another IP will have to enter the address — only then does the share open."
+ ],
+ [
+  "निश्चित है",
+  "Pretty sure"
+ ],
+ [
+  "तय हो गया",
+  "Decided"
+ ],
+ [
+  "बिना किसी शक के",
+  "No doubt"
+ ],
+ [
+  "हाँ, निश्चित रूप से",
+  "Yes, definitely"
+ ],
+ [
+  "भरोसा रख सकते हो",
+  "You can trust it"
+ ],
+ [
+  "मेरी नज़र में हाँ है",
+  "In my view, yes"
+ ],
+ [
+  "सबसे संभावित",
+  "Most likely"
+ ],
+ [
+  "आउटलुक अच्छा है",
+  "The outlook is good"
+ ],
+ [
+  "हाँ",
+  "Yes"
+ ],
+ [
+  "संकेत हाँ कह रहे हैं",
+  "The signs say yes"
+ ],
+ [
+  "जवाब धुंधला है",
+  "The answer is blurry"
+ ],
+ [
+  "बाद में फिर पूछना",
+  "Ask again later"
+ ],
+ [
+  "अभी ये मत बताऊं",
+  "Don’t tell me this now"
+ ],
+ [
+  "एकाग्र होकर फिर पूछो",
+  "Gather yourself and ask again"
+ ],
+ [
+  "अभी भविष्यवाणी नहीं",
+  "Not a prediction right now"
+ ],
+ [
+  "इस पर दाँव मत लगाओ",
+  "Don’t bet on this"
+ ],
+ [
+  "बहुत संदेह है",
+  "Too much doubt"
+ ],
+ [
+  "आउटलुक ठीक नहीं है",
+  "The outlook is not good"
+ ],
+ [
+  "मेरा जवाब है — नहीं",
+  "My answer is — no"
+ ],
+ [
+  "मेरे स्रोत कहते हैं — नहीं",
+  "My sources say — no"
+ ],
+ [
+  "स्पष्ट",
+  "Clear"
+ ],
+ [
+  "संभावित",
+  "Likely"
+ ],
+ [
+  "विश्वास नहीं",
+  "Not confident"
+ ],
+ [
+  "एक ही वॉलेज पर वॉलेज बढ़ते ही करेंट घटता है, क्योंकि दोनों का रिश्ता उल्टा है। यह फ़र्क वायर, प्रपुज और ब्रेकर की रेटिंग समझने में सीधे काम आता है।",
+  "On the same voltage, current falls as voltage rises because the relation is inverse. This difference is directly useful for understanding wire, fuse and breaker ratings."
+ ],
+ [
+  "जोसा है वैसा चलाओ",
+  "Run it as it is"
+ ],
+ [
+  "सीधा और पहले में आसान हिस्सा",
+  "Straightforward and the easy part first"
+ ],
+ [
+  "दोनों वॉलेज पर करेंट तुरंत मिल जाता है",
+  "Current is obtained immediately at both voltages"
+ ],
+ [
+  "परिपाथ की झकड़ियाँ और संदर्भ कोड में अलग से समझाना नहीं है",
+  "The circuit’s rough edges and the reference code do not need separate explanation"
+ ],
+ [
+  "गोलाई और इक्काई स्पष्ट करो",
+  "Clarify the rounding and the unit"
+ ],
+ [
+  "आउटपुट भी साफ़ लगेगा",
+  "The output will look clear too"
+ ],
+ [
+  "फ़ॉर्मूला और अर्थ समझना आसान होगा",
+  "The formula and its meaning will be easier to grasp"
+ ],
+ [
+  "थोड़ा अतिरिक्त कोड लिखना पड़ेगा",
+  "A little extra code will have to be written"
+ ],
+ [
+  "विकल्प A या B — जो भी तुम्हें ७ दिन में शुरू करने जैसा लगे, वही चुनो और बातचीत आगे बढ़ाओ।",
+  "Option A or B — choose whichever you could start within 7 days, and take the conversation further."
+ ],
+ [
+  "बातचीत आगे बढ़ाओ! Te\\",
+  "Take the conversation further! Te\\"
+ ],
+ [
+  "विकल्प A चुन–कोड चलाकर २२०V और २४०V पर करेंट का आउटपुट देखो। यहाँ गणना सही है क्योंकि ६०० की सीधी २२० और २४० से भाग देकर ही करेंट मिलता है, और फ़ॉर्मूला पहले से दो दशमलव तक सेट है। अगर इसी बिना चलाए छोड़ दिया गया, तो २२०V और २४०V पर करेंट का वास्तविक अंतर संख्याओं में साफ़ नहीं दिखेगा।",
+  "Choose option A — run the code and see the current output at 220V and 240V. The calculation here is correct because the current is obtained by dividing 600 straight by 220 and 240, and the formula is already set to two decimals. If it is left unrun, the real difference in current at 220V and 240V will not show clearly in the numbers."
+ ],
+ [
+  "चुन–कोड सत्यापित करो",
+  "Choose — verify the code"
+ ],
+ [
+  "बिना चलाए ऊँचा दाँव",
+  "A high bet without running it"
+ ],
+ [
+  "आउटपुट और भी साफ़ लगेगा",
+  "The output will look even clearer"
+ ],
+ [
+  "चुन–कोड सत्यापित करो और करेंट का आउटपुट दोनों वोल्टेज पर लिखो।",
+  "Choose — verify the code and write down the current output at both voltages."
+ ],
+ [
+  "तुम्हारा सवाल दो अलग किस्म की चीज़ों को मिला रहा है — एक अवसर (नौकरी) और एक तैयारी (पढ़ाई)। जब तक दोनों का पैमाना एक नहीं होता, फ़ैसला टकराता रहता है।",
+  "Your question mixes two different kinds of things — an opportunity (a job) and a preparation (studies). As long as both are not measured on the same scale, the decision keeps colliding."
+ ],
+ [
+  "नौकरी पक्की करो, पढ़ाई समय के साथ",
+  "Secure the job, study along the way"
+ ],
+ [
+  "आज की ज़रूरत बंद करो",
+  "Close today’s need"
+ ],
+ [
+  "ज़रूरत का पैसा और भरोसा मिलता है",
+  "Need brings money and trust"
+ ],
+ [
+  "पढ़ाई की गति बनी रहती है",
+  "The pace of study stays intact"
+ ],
+ [
+  "नया काम करते समय थकान सामने आएगी",
+  "Fatigue will show up while doing the new work"
+ ],
+ [
+  "पहले पढ़ाई पूरी करो, फिर अवसर पकड़ो",
+  "Finish the studies first, then take the opportunity"
+ ],
+ [
+  "लंबी सोच, मज़बूत आधार",
+  "Long thinking, strong base"
+ ],
+ [
+  "फ़ैसले की गुणवत्ता ऊँची होगी",
+  "The quality of the decision will be high"
+ ],
+ [
+  "ऑप्शन साफ़ रहेंगे",
+  "The options stay clear"
+ ],
+ [
+  "इस बीच की अवसर बीत सकते हैं",
+  "Opportunities can pass by in the meantime"
+ ],
+ [
+  "दोनों रास्तों पर एक-एक सप्ताह का टेस्ट लिखो — कौन-सा आसान लगता है, वही पहले करो।",
+  "Write a one-week test for each of both routes — do the one that feels easier first."
+ ],
+ [
+  "फ़ैसले को आँकड़ों से मापो — दोनों रास्तों पर एक-एक हफ़्ते का टेस्ट करो।",
+  "Measure the decision with numbers — run a one-week test on both routes."
+ ],
+ [
+  "यह फ़ैसला सबसे ज़्यादा कीमत के बारे में नहीं, समय के बारे में है। किराए का फ़ैसला आज का है और खरीद का फ़ैसला कई साल का।",
+  "This decision is mostly about time, not about the largest amount. Renting is today’s decision; buying is a decision for years."
+ ],
+ [
+  "किराए पर रहो, बचत इकट्ठी करो",
+  "Stay on rent, save up"
+ ],
+ [
+  "फ़्लेक्सिबिलिटी बनाए रखो",
+  "Keep the flexibility"
+ ],
+ [
+  "कम जोखिम, ज़्यादा आज़ादी",
+  "Less risk, more freedom"
+ ],
+ [
+  "रिश्तों पर बोझ नहीं",
+  "No strain on relationships"
+ ],
+ [
+  "हर महीने खर्च जारी रहेगा",
+  "The monthly cost keeps running"
+ ],
+ [
+  "खरीद लो, अगर EMI तुम्हारी नौकरी को नहीं तोड़ती",
+  "Buy it, if the EMI does not break your job"
+ ],
+ [
+  "सब्सिडी कम, इकट्ठा पैसा",
+  "Less subsidy, money collected"
+ ],
+ [
+  "किराये का बोझ ख़त्म",
+  "The rent burden ends"
+ ],
+ [
+  "संपत्ति बनती है",
+  "An asset is built"
+ ],
+ [
+  "EMI का बोझ पक्का हो जाएगा",
+  "The EMI burden becomes fixed"
+ ],
+ [
+  "दोनों हिस्सों की मासिक क़ीमत लिखो — फ़ैसला सिर्फ़ तभी पक्का है जब ऊपरी हिस्सा तुम्हें हल्का लगे।",
+  "Write down the monthly price of both parts — the decision is only firm when the upper part feels light to you."
+ ],
+ [
+  "EMI को इनकम का हिस्सा मत बनाओ — पहले यह देखो कि कितना बचा असल में।",
+  "Do not make the EMI a share of your income — first check how much actually remains."
+ ],
+ [
+  "इस बार सवाल \"क्या करूँ\" नहीं है — यह है \"मैं कितना जानता हूँ\"। जब तक जवाब साफ़ न हो, कोई भी फ़ैसला उतार लेना तुम्हारी जगह ले लेगा।",
+  "This time the question is not \"what should I do\" — it is \"how much do I know\". Until the answer is clear, any decision you take will decide for you."
+ ],
+ [
+  "पहले ख़ुद से पूछो",
+  "Ask yourself first"
+ ],
+ [
+  "निर्णय का पहला कदम अंदर से",
+  "The first step of a decision comes from within"
+ ],
+ [
+  "जल्दी, सस्ता, और सच्चा",
+  "Quick, cheap and true"
+ ],
+ [
+  "किसी को नहीं दोष देना पड़ता",
+  "Nobody has to be blamed"
+ ],
+ [
+  "अकेले में सोचना भारी लग सकता है",
+  "Thinking alone can feel heavy"
+ ],
+ [
+  "एक भरोसेमंद से बात करो",
+  "Talk to one trusted person"
+ ],
+ [
+  "बाहर का नज़रिया पाओ",
+  "Get an outside perspective"
+ ],
+ [
+  "नज़रिया साफ़ होगा",
+  "The perspective will be clearer"
+ ],
+ [
+  "बोझ हल्का होगा",
+  "The burden will be lighter"
+ ],
+ [
+  "सलाह अलग हो सकती है, भरोसा टूट सकता है",
+  "Advice may differ, trust may break"
+ ],
+ [
+  "दोनों में से वो रास्ता चुनो जिसका परिणाम तुम बहुत देर तक टाल सकते हो — वही सही रास्ता है।",
+  "Choose the route whose result you can postpone for a long time — that is the right one."
+ ],
+ [
+  "जवाब तुम्हारा है — Te\\",
+  "The answer is yours — Te\\"
+ ],
+ [
+  "इस ब्राउज़र में वॉइस इनपुट नहीं है — टाइप करो",
+  "This browser has no voice input — type instead"
+ ],
+ [
+  "वॉइस नहीं पकड़ पाई — फिर कोशिश करो",
+  "Could not pick up the voice — try again"
+ ],
+ [
+  "ऑरेकल मंच:",
+  "Oracle stage:"
+ ],
+ [
+  "जो अभी सबसे कम ऊर्जा लगे, वही करो",
+  "Do whatever takes the least energy right now"
+ ],
+ [
+  "आज रात को टीसा क्षय करो",
+  "Break the ice tonight"
+ ],
+ [
+  "सबसे तेज़ रास्ता",
+  "The fastest route"
+ ],
+ [
+  "मन का बोझ हल्का",
+  "A lighter mental load"
+ ],
+ [
+  "सारे विकल्प बंद नहीं होते",
+  "Not every option closes"
+ ],
+ [
+  "छोटा और उलटा परीक्षण",
+  "A small, reversible test"
+ ],
+ [
+  "सस्ता तरीका, तेज़ सीख",
+  "A cheap way, fast learning"
+ ],
+ [
+  "जल्दी शुरू हो सकता है",
+  "It can start soon"
+ ],
+ [
+  "फ़ैसला सस्ता और कम जोखिम वाला होगा",
+  "The decision will be cheap and low-risk"
+ ],
+ [
+  "पूरी तस्वीर देर से मिलेगी",
+  "The full picture comes later"
+ ],
+ [
+  "ग़लती में टाइम लगेगा",
+  "Mistakes cost time"
+ ],
+ [
+  "पूरी तैयारी के साथ सीधा कदम",
+  "A direct step with full preparation"
+ ],
+ [
+  "बड़ा परिणाम, बड़ी कीमत",
+  "A big result, a big cost"
+ ],
+ [
+  "परिणाम पक्का और बड़ा होगा",
+  "The result will be certain and large"
+ ],
+ [
+  "मौका एक ही अच्छा मिलेगा",
+  "You get one good chance"
+ ],
+ [
+  "तैयारी में समय और ऊर्जा लगेगी",
+  "Preparation takes time and energy"
+ ],
+ [
+  "ग़लती की कीमत ज़्यादा है",
+  "A mistake costs more"
+ ],
+ [
+  "दोनों में से कौन-सा तरीका तुम्हें सात दिन में शुरू करने जैसा लगता है? वही चुनो और बातचीत आगे बढ़ाओ।",
+  "Which of the two approaches feels like something you could start within seven days? Choose that and take the conversation further."
+ ],
+ [
+  "बातचीत आगे बढ़ाओ! OLENRI तुम समस्या → फ़िरसेले → अगले कदम तक ले जाएगा।",
+  "Take the conversation further! OLENRI takes you from the problem → the decision → the next step."
+ ],
+ [
+  "पहला",
+  "First"
+ ],
+ [
+  "दूसरा",
+  "Second"
+ ],
+ [
+  "तीसरा",
+  "Third"
+ ],
+ [
+  "चौथा",
+  "Fourth"
+ ],
+ [
+  "वाँ",
+  "That"
+ ],
+ [
+  "संभावनाओं को आँकड़ा नहीं, परिस्थिति देखती है।",
+  "It reads the situation, not the odds."
+ ],
+ [
+  "हर फ़ैसले का एक साफ़ रास्ता होता है — कभी-कभी दो।",
+  "Every decision has one clear route — sometimes two."
+ ],
+ [
+  "जो तुम्हें परेशान कर रहा है, वही असली सवाल है।",
+  "What is bothering you is the real question."
+ ],
+ [
+  "विकल्प · अगला कदम तैयार",
+  "Option · next step ready"
+ ],
+ [
+  "कोई बातचीत नहीं",
+  "No conversation yet"
+ ],
+ [
+  "पहले कोई सवाल पूछो",
+  "Ask a question first"
+ ],
+ [
+  "बन रहा है…",
+  "Building…"
+ ],
+ [
+  "लिंक नहीं बना — ऐप को ऑनलाइन चाहिए",
+  "The link was not created — the app needs to be online"
+ ],
+ [
+  "यह फ़ाइल सीधे खुली है, इसलिए शेयर लिंक नहीं बन सका। डिप्लॉय किए हुए पते पर यह काम करेगा।",
+  "This file is opened directly, so the share link could not be created. It will work on the deployed address."
+ ],
+ [
+  "है। जो दूसरे IP से खोलेगा उसे पता",
+  "It will happen. Whoever opens it from another IP has to enter the address"
+ ],
+ [
+  "डालना पड़ेगा।",
+  "."
+ ],
+ [
+  "शॉर्ट लिंक तैयार",
+  "Short link ready"
+ ],
+ [
+  "Te'o bool · स्पष्टता का सार  सवाल",
+  "Te’o bool · the essence of clarity  Question"
+ ],
+ [
+  "निष्कर्ष",
+  "Conclusion"
+ ],
+ [
+  "अगला कदम",
+  "Next step"
+ ],
+ [
+  "Te'o bool — स्पष्टता पाओ।",
+  "Te’o bool — get clarity."
+ ],
+ [
+  "पता (दूसरे IP के लिए",
+  "Address (for other IPs"
+ ],
+ [
+  "लॉक चालू — तुम्हारा IP मालिक है",
+  "Lock active — your IP is the owner"
+ ],
+ [
+  "लॉक चालू — दूसरे IP पर पता माँगेगा",
+  "Lock active — it will ask for the address on another IP"
+ ],
+ [
+  "ऑनलाइन नहीं — सर्वर से नहीं पूछा जा सका",
+  "Not online — the server could not be asked"
+ ],
+ [
+  "लॉक बंद है",
+  "The lock is off"
+ ],
+ [
+  "पता ऐसा हो: NEON-4821",
+  "An address looks like: NEON-4821"
+ ],
+ [
+  "पता सेट हो गया — दूसरे IP पर पता माँगेगा",
+  "Address set — it will ask for the address on another IP"
+ ],
+ [
+  "पता ग़लत है",
+  "The address is wrong"
+ ],
+ [
+  "पता सेट नहीं हो सका",
+  "The address could not be set"
+ ],
+ [
+  "पहले अपना पता डालो (हटाने की पुष्टि के लिए",
+  "First enter your address (to confirm removal"
+ ],
+ [
+  "लॉक हटा दिया",
+  "The lock was removed"
+ ],
+ [
+  "बोलो — नीचे माइक दबाओ और सवाल पूछो",
+  "Speak — press the mic below and ask your question"
+ ],
+ [
+  "इमरजेंसी क्वेरीटी — तेज़ और सीधा फ़ैसला",
+  "Emergency query — a fast, direct decision"
+ ],
+ [
+  "डेली क्वेरीटी — पूरी तरह सोचकर",
+  "Daily query — after thinking it through"
+ ],
+ [
+  "✓ हो गया",
+  "✓ done"
+ ],
+ [
+  "विषय पूरा हुआ — बढ़िया",
+  "Topic complete — excellent"
+ ],
+ [
+  "विषय पूरा हुआ",
+  "Topic complete"
+ ],
+ [
+  "आर्काइव हो गया",
+  "Archived"
+ ],
+ [
+  "विषय हटा दिया",
+  "Topic deleted"
+ ],
+ [
+  "पहले लिंक बनाओ",
+  "Create the link first"
+ ],
+ [
+  "user ID कॉपी हो गया",
+  "user ID copied"
+ ],
+ [
+  "कॉपी हो गया",
+  "Copied"
+ ],
+ [
+  "कॉपी नहीं हो पाया",
+  "Could not copy"
+ ],
+ [
+  "स्पष्टता चालू है।",
+  "Clarity is on."
+ ],
+ [
+  "सारा डेटा मिट गया",
+  "All data deleted"
+ ],
+ [
+  "NEXI · thinking — सोच रहा है",
+  "NEXI · thinking — thinking"
+ ],
+ [
+  "NEXI · running tool — tool चल रहा है",
+  "NEXI · running tool — running the tool"
+ ],
+ [
+  "NEXI · error — कुछ गड़बड़ हुई",
+  "NEXI · error — something went wrong"
+ ],
+ [
+  "NEXI · done — जवाब तैयार है",
+  "NEXI · done — the answer is ready"
+ ],
+ [
+  "आप",
+  "You"
+ ],
+ [
+  "सिस्टम",
+  "System"
+ ],
+ [
+  " · शिक्षण",
+  " · teaching"
+ ],
+ [
+  "अनुरोध पूरा नहीं हुआ (HTTP ",
+  "The request did not complete (HTTP "
+ ],
+ [
+  ")।",
+  ")."
+ ],
+ [
+  "मानव-जाँच उपलब्ध नहीं है।",
+  "The human check is not available."
+ ],
+ [
+  "मानव-जाँच: ",
+  "Human check: "
+ ],
+ [
+  "मानव-जाँच अभी उपलब्ध नहीं है।",
+  "The human check is not available right now."
+ ],
+ [
+  "नया प्रश्न लोड नहीं हुआ।",
+  "The new question could not be loaded."
+ ],
+ [
+  "पेज: AGNi Lab",
+  "Page: AGNi Lab"
+ ],
+ [
+  "आर्किटेक्चर: ",
+  "Architecture: "
+ ],
+ [
+  "weights पढ़े गए",
+  "weights read"
+ ],
+ [
+  "weights JSON त्रुटि — नहीं भेजे गए",
+  "weights JSON error — not sent"
+ ],
+ [
+  "बदलाव लागू नहीं (dirty)",
+  "changes not applied (dirty)"
+ ],
+ [
+  "पिछला forward pass चला है",
+  "a previous forward pass has run"
+ ],
+ [
+  "पेज: AGNi",
+  "Page: AGNi"
+ ],
+ [
+  "दृश्यमान section: ",
+  "Visible section: "
+ ],
+ [
+  "दृश्यमान section: अज्ञात",
+  "Visible section: unknown"
+ ],
+ [
+  "API key: आपकी key",
+  "API key: your key"
+ ],
+ [
+  "कोई विवरण नहीं",
+  "No details"
+ ],
+ [
+  "त्रुटि",
+  "Error"
+ ],
+ [
+  "सफल",
+  "Success"
+ ],
+ [
+  "कोई diff नहीं।",
+  "No diff."
+ ],
+ [
+  "बदलाव",
+  "Change"
+ ],
+ [
+  "स्वीकारें (Approve)",
+  "Approve"
+ ],
+ [
+  "अस्वीकारें (Reject)",
+  "Reject"
+ ],
+ [
+  ") — इस पेज पर लागू नहीं हुआ",
+  ") — it did not apply on this page"
+ ],
+ [
+  "इस preview में proposal id नहीं है—कृपया नया जवाब माँगें।",
+  "This preview has no proposal id — please ask for a new answer."
+ ],
+ [
+  "बदलाव स्वीकार किया जा रहा है…",
+  "Accepting the change…"
+ ],
+ [
+  "बदलाव स्वीकार नहीं हुआ।",
+  "The change was not accepted."
+ ],
+ [
+  "स्वीकृत बदलाव इस पेज पर लागू नहीं हुआ (यह AGNi पेज है)।",
+  "The accepted change did not apply on this page (this is the AGNi page)."
+ ],
+ [
+  "स्वीकृत बदलाव लागू हुआ: ",
+  "The accepted change was applied: "
+ ],
+ [
+  "बदलाव अस्वीकार किया जा रहा है…",
+  "Rejecting the change…"
+ ],
+ [
+  "बदलाव अस्वीकार कर दिया गया—पेज का कोई हिस्सा नहीं बदला गया।",
+  "The change was rejected — nothing on the page was changed."
+ ],
+ [
+  "अस्वीकार करने की सूचना सर्वर तक नहीं पहुँची—बदलाव लागू नहीं हुआ।",
+  "The rejection did not reach the server — the change was not applied."
+ ],
+ [
+  "पहले अपना सवाल लिखें।",
+  "First write your question."
+ ],
+ [
+  "पहले मानव-जाँच का नया प्रश्न लोड करें।",
+  "First load a new human-check question."
+ ],
+ [
+  "मानव-जाँच का उत्तर 1–2 अंकों में लिखें।",
+  "Write the human-check answer in 1–2 digits."
+ ],
+ [
+  "उत्तर तैयार हो रहा है…",
+  "Preparing the answer…"
+ ],
+ [
+  "कोई जवाब नहीं मिला।",
+  "No answer was received."
+ ],
+ [
+  "उत्तर नहीं मिल सका।",
+  "The answer could not be obtained."
+ ],
+ [
+  "वास्तविक output",
+  "real output"
+ ],
+ [
+  "आपकी key इस्तेमाल हो रही है।",
+  "Your key is being used."
+ ],
+ [
+  "अभी Worker का server secret इस्तेमाल हो रहा है।",
+  "The Worker’s server secret is being used for now."
+ ],
+ [
+  "Key सेव हो गई (localStorage) और अगले request से इस्तेमाल होगी।",
+  "The key was saved (localStorage) and will be used from the next request."
+ ],
+ [
+  "Key सिर्फ़ इस session में रहेगी (पेज reload करने पर मिट जाएगी)।",
+  "The key stays only in this session (it is cleared when the page reloads)."
+ ],
+ [
+  "Key हटा दी गई — अब Worker का server secret इस्तेमाल होगा।",
+  "The key was removed — the Worker’s server secret will be used now."
+ ],
+ [
+  "सभी सेटिंग्स हटा दी गईं।",
+  "All settings were removed."
+ ],
+ [
+  "नमस्ते! मैं NEXI हूँ—AGNi के weights, activation और forward pass पर मदद करता हूँ। अपना सवाल लिखें।",
+  "Hello! I am NEXI — I help with AGNi’s weights, activations and forward pass. Write your question."
+ ],
+ [
+  "मुख्य नेविगेशन",
+  "Main navigation"
+ ],
+ [
+  "Te'o bool — स्पष्टता की चैट",
+  "Te’o bool — a chat with clarity"
+ ],
+ [
+  "NCERT अध्ययन और पाठ खोजें",
+  "NCERT Study and lesson search"
+ ],
+ [
+  "उत्तराखंड बोर्ड कक्षा 9 अध्ययन-सहायिका",
+  "Uttarakhand Board Class 9 study helper"
+ ],
+ [
+  "परियोजना का सार",
+  "Project summary"
+ ],
+ [
+  "Te'o bool — स्पष्टता का सार खोलें",
+  "Te’o bool — open the essence of clarity"
+ ],
+ [
+  "महत्वपूर्ण सत्यापन सीमा",
+  "Important validation limit"
+ ],
+ [
+  "JIT पेज और मेटाडेटा फ़ाइलें",
+  "JIT page and metadata files"
+ ],
+ [
+  "10 seeds के औसत synthetic-data learning curves: loss और accuracy। दिखाई गई accuracy synthetic परीक्षण का परिणाम है, वास्तविक औद्योगिक प्रमाण नहीं।",
+  "Average synthetic-data learning curves over 10 seeds: loss and accuracy. The accuracy shown is the result of a synthetic test, not proof of real industrial performance."
+ ],
+ [
+  "Te'oM v1.0: कम संसाधनों वाले हार्डवेयर के लिए 1-bit मॉडल का शोध प्रोटोटाइप। सत्यापन के परिणाम केवल synthetic data पर हैं।",
+  "Te’oM v1.0: a 1-bit model research prototype for low-resource hardware. The validation results cover synthetic data only."
+ ],
+ [
+  "Te'oM मुखपृष्ठ",
+  "Te’oM home"
+ ],
+ [
+  "AGNi नेविगेशन",
+  "AGNi navigation"
+ ],
+ [
+  "सजावटी ASCII animation",
+  "Decorative ASCII animation"
+ ],
+ [
+  "गणित के सवाल का उत्तर",
+  "Answer to the maths question"
+ ],
+ [
+  "API सेटिंग्स खोलें",
+  "Open API settings"
+ ],
+ [
+  "पैनल बंद करें",
+  "Close the panel"
+ ],
+ [
+  "प्रोजेक्ट संदर्भ",
+  "Project context"
+ ],
+ [
+  "tool स्थिति",
+  "tool status"
+ ],
+ [
+  "बातचीत",
+  "Conversation"
+ ],
+ [
+  "मानव जाँच प्रश्न का उत्तर",
+  "Answer to the human-check question"
+ ],
+ [
+  "AGNi डेवलपमेंट सहायक खोलें",
+  "Open the AGNi Development Assistant"
+ ],
+ [
+  "अपना प्रश्न लिखें…",
+  "Write your question…"
+ ],
+ [
+  "उत्तर",
+  "Answer"
+ ],
+ [
+  "अपना सवाल लिखें…",
+  "Write your question…"
+ ],
+ [
+  "AGNi — Accelerated Generative Neural Inference: AI systems को समझने, बनाने, जाँचने और optimize करने की engineering दिशा।",
+  "AGNi — Accelerated Generative Neural Inference: an engineering direction to understand, build, examine and optimise AI systems."
+ ],
+ [
+  "AGNi पेज पर लौटें",
+  "Back to the AGNi page"
+ ],
+ [
+  "4 input, 16 hidden neuron और 3 output वाले network का गणना-आधारित diagram",
+  "Computation-based diagram of a network with 4 inputs, 16 hidden neurons and 3 outputs"
+ ],
+ [
+  "उपयोगकर्ता द्वारा दिया गया चमकदार neural-network visualization और controls का reference image",
+  "Reference image of the bright neural-network visualisation and controls provided by the user"
+ ],
+ [
+  "AGNi Lab का वास्तविक 4 → 16 → 3 neural-network forward-pass playground: editable inputs, weights, biases और activation functions।",
+  "AGNi Lab’s real 4 → 16 → 3 neural-network forward-pass playground: editable inputs, weights, biases and activation functions."
+ ],
+ [
+  "पृष्ठ स्थान",
+  "Page location"
+ ],
+ [
+  "खोज परिणाम",
+  "Search results"
+ ],
+ [
+  "ऊतक / tissues / अध्याय 3 / Chapter 6",
+  "Tissues / tissues / Chapter 3 / Chapter 6"
+ ],
+ [
+  "Te’oM पर NCERT अध्ययन सामग्री खोजें। शीर्षक, विषय, हिन्दी/अंग्रेज़ी नाम या पुराने और नए अध्याय नंबर से पाठ ढूँढ़ें।",
+  "Search the NCERT study material on Te’oM. Find a lesson by title, subject, Hindi/English name or the old and new chapter numbers."
+ ],
+ [
+  "पृथ्वी दिवस साझा पेज",
+  "Earth Day share page"
+ ],
+ [
+  "लिंक कॉपी और शेयर करें",
+  "Copy and share the link"
+ ],
+ [
+  "मैन्युअल कॉपी के लिए लिंक",
+  "Link for manual copying"
+ ],
+ [
+  "अपना नाम लिखें",
+  "Write your name"
+ ],
+ [
+  "JIT पेज नेविगेशन",
+  "JIT page navigation"
+ ],
+ [
+  "महत्वपूर्ण सीमा",
+  "Important limit"
+ ],
+ [
+  "उदा. 4.5",
+  "e.g. 4.5"
+ ],
+ [
+  "उदा. 99",
+  "e.g. 99"
+ ],
+ [
+  "संक्षिप्त विवरण",
+  "Short description"
+ ],
+ [
+  "यहाँ पुष्ट endpoint डालें",
+  "Paste the confirmed endpoint here"
+ ],
+ [
+  "JIT — ज्ञान से निर्माण तक: स्थानीय ज्ञान, ऊर्जा, विनिर्माण और बाज़ार का सशर्त, ऑडिट-आधारित ब्लूप्रिंट।",
+  "JIT — from knowledge to manufacture: a conditional, audit-based blueprint that connects local knowledge, energy, manufacturing and the market."
+ ],
+ [
+  "ASCII स्रोत कंसोल",
+  "ASCII source console"
+ ],
+ [
+  "वापस जाएँ",
+  "Go back"
+ ],
+ [
+  "क्वेरीटी मोड",
+  "Query mode"
+ ],
+ [
+  "Te'oM मुखपृष्ठ पर लौटें",
+  "Back to the Te’oM home page"
+ ],
+ [
+  "वॉइस से बोलो",
+  "Speak with your voice"
+ ],
+ [
+  "भेजो",
+  "Send"
+ ],
+ [
+  "बंद करो",
+  "Close"
+ ],
+ [
+  "user ID कॉपी करो",
+  "Copy the user ID"
+ ],
+ [
+  "लिंक कॉपी करो",
+  "Copy the link"
+ ],
+ [
+  "पता कॉपी करो",
+  "Copy the address"
+ ],
+ [
+  "तुम्हारा user ID — कॉपी करो",
+  "Your user ID — copy it"
+ ],
+ [
+  "अपना सवाल लिखो…",
+  "Write your question…"
+ ],
+ [
+  "अपना सवाल पूछो, स्पष्टता पाओ। SVG ऑरेकल, ASCII स्रोत, इंटरैक्टिव API, पता-सुरक्षित शेयर।",
+  "ask your question, find clarity. SVG Oracle, ASCII Source, interactive API, address-protected sharing."
+ ],
+ [
+  "बातचीत आगे बढ़ाओ! Te'o bool तुम समस्या → फ़िरसेले → अगले कदम तक ले जाएगा।",
+  "Take the conversation further! Te’o bool takes you from the problem → the decision → the next step."
+ ],
+ [
+  "जवाब तुम्हारा है — Te'o bool यहाँ सिर्फ़ सवाल साफ़ करेगा।",
+  "The answer is yours — Te’o bool only clears the question here."
+ ],
+ [
+  "स्पष्टता बातचीत",
+  "Clarity conversation"
+ ],
+ [
+  "ऊतक (Tissues)",
+  "Tissues"
+ ],
+ [
+  "“ऊतक”",
+  "“Tissues”"
+ ],
+ [
+  "ऊतक",
+  "Tissues"
+ ],
+ [
+  "निर्देशांक ज्यामिति",
+  "Coordinate Geometry"
+ ],
+ [
+  "क्रियाशील ऊतक",
+  "Tissues in Action"
+ ],
+ [
+  "अध्याय 3",
+  "Chapter 3"
+ ],
+ [
+  "Te’oM मुखपृष्ठ",
+  "Te’oM home"
+ ],
+ [
+  "लोडिंग के लिए छोटा स्टाइल",
+  "Small style for the loading state"
+ ],
+ [
+  "हिंदी संस्करण",
+  "Hindi version"
+ ],
+ [
+  "पूरा हिंदी पेज",
+  "full Hindi page"
+ ],
+ [
+  "Te'o bool — अपना सवाल पूछो, स्पष्टता पाओ। SVG ऑरेकल, ASCII स्रोत, इंटरैक्टिव API, पता-सुरक्षित शेयर।",
+  "Te'o bool — ask your question, get clarity. SVG oracle, ASCII source, interactive APIs, address-protected sharing."
+ ],
+ [
+  "Te'o bool · स्पष्टता का सार",
+  "Te'o bool — the gist of clarity"
+ ],
+ [
+  "स्पष्टता का सार",
+  "the gist of clarity"
+ ],
+ [
+  "Te'o bool — पता",
+  "Te'o bool — address"
+ ],
+ [
+  "हटाओ",
+  "Delete"
+ ],
+ [
+  "आर्काइव करो",
+  "Archive"
+ ],
+ [
+  "पूरा हुआ मार्क करो",
+  "Mark as done"
+ ],
+ [
+  "पूरा हुआ",
+  "Done"
+ ],
+ [
+  "अभी खुला",
+  "Open now"
+ ],
+ [
+  "कोई खुला विषय नहीं।",
+  "No open topic."
+ ],
+ [
+  "अभी कोई पुरानी बातचीत नहीं।",
+  "No earlier conversation yet."
+ ],
+ [
+  "हो गया",
+  "Done"
+ ],
+ [
+  "गहरी बात",
+  "The deep point"
+ ],
+ [
+  "विकल्प",
+  "option"
+ ],
+ [
+  "अभी कोई बातचीत नहीं हुई।",
+  "No conversation yet."
+ ],
+ [
+  "नीचे अपना सवाल लिखो — Te'o bool सोचेगा और जवाब देगा।",
+  "Write your question below — Te'o bool will think it over and answer."
+ ],
+ [
+  "सवाल: ",
+  "Question: "
+ ],
+ [
+  "निष्कर्ष: ",
+  "Verdict: "
+ ],
+ [
+  "अगला कदम: ",
+  "Next step: "
+ ],
+ [
+  "फ़ैसले को आँकड़ों से मापो — दोनों रास्तों पर एक-एक हफ़्ते का टेस्ट करो।'\n  },\n  {\n    id:'house', re:/house|rent|घर|किराया|flat|अपार्टमेंट|buy/i, ans:6,\n    state:'यह फ़ैसला सबसे ज़्यादा कीमत के बारे में नहीं, समय के बारे में है। किराए का फ़ैसला आज का है और खरीद का फ़ैसला कई साल का।",
+  "Take the conversation further! Te'o bool takes you from problem → clarity → next step."
+ ],
+ [
+  "\"${shortQ}\" — अभी भी दो या ज़्यादा रास्तों के बीच बँटा हुआ है। इसका मतलब यह नहीं कि कोई रास्ता ग़लत है; मतलब यह है कि फ़ैसले को तय करने से पहले दो-तीन बातें साफ़ होनी चाहिए।",
+  "\"${shortQ}\" — still split between two or more routes. That does not mean any route is wrong; it means two or three things need to be clear before the decision can be fixed."
+ ],
+ [
+  "यह लिंक अब मौजूद नहीं",
+  "This link no longer exists"
+ ],
+ [
+  "शेयर हटा दिया गया या ७ दिन की मियाद ख़त्म हो चुकी है।",
+  "The share was deleted, or its 7 days are up."
+ ],
+ [
+  "Te'o bool खोलो",
+  "Open Te'o bool"
+ ],
+ [
+  "पता डालो",
+  "Enter the address"
+ ],
+ [
+  "यह इंटरफ़ेस सिर्फ़ उन्हीं के लिए है जिन्हें पता मालूम हो। नीचे अपना पता डालो।",
+  "This interface is only for those who know the address. Enter your address below."
+ ],
+ [
+  "पता <b>IP से जुड़ा</b> है — एक बार डालने के बाद इस ब्राउज़र पर ३० दिन याद रहेगा।",
+  "The address is <b>tied to your IP</b> — once entered, this browser remembers it for 30 days."
+ ],
+ [
+  "पता · address",
+  "address"
+ ],
+ [
+  "पता जाँचो",
+  "Check the address"
+ ],
+ [
+  "पता नहीं? जिसने लिंक भेजा उससे पूछ लो — वही बताएगा।",
+  "No address? Ask whoever sent you the link — they will know it."
+ ],
+ [
+  "पता नहीं? जिसने लिंक भेजा उससे पूछ लो।",
+  "No address? Ask whoever sent you the link."
+ ],
+ [
+  "यह शेयर किसी और IP से खोला जा रहा है, इसलिए पता माँगा जा रहा है।",
+  "This share is being opened from a different IP, so the address is being asked for."
+ ],
+ [
+  "जिसने शेयर किया उसने एक <b>पता</b> बनाया है — वही डालो।",
+  "Whoever shared this made an <b>address</b> — enter that one."
+ ],
+ [
+  "शेयर · verified",
+  "Share · verified"
+ ],
+ [
+  "निष्कर्ष · verdict",
+  "Verdict"
+ ],
+ [
+  "ऑरेकल · oracle",
+  "Oracle"
+ ],
+ [
+  "अगला कदम · next step",
+  "Next step"
+ ],
+ [
+  "Te'o bool में खोलो",
+  "Open in Te'o bool"
+ ],
+ [
+  "जाँच रहे हैं…",
+  "Checking…"
+ ],
+ [
+  "पता ग़लत है — फिर कोशिश करो",
+  "Wrong address — try again"
+ ],
+ [
+  "कुछ गड़बड़ हो गई",
+  "Something went wrong"
+ ],
+ [
+  "नेटवर्क नहीं चल पाया",
+  "The network did not respond"
+ ],
+ [
+  "खेल",
+  "game"
+ ],
+ [
+  "गेंद",
+  "ball"
+ ],
+ [
+  "बॉल",
+  "ball"
+ ],
+ [
+  "वॉलेज",
+  "volley"
+ ],
+ [
+  "कप्लर",
+  "coupler"
+ ],
+ [
+  "वोल्ट",
+  "volt"
+ ],
+ [
+  "स्विच",
+  "switch"
+ ],
+ [
+  "नौकरी",
+  "job"
+ ],
+ [
+  "पढ़ाई",
+  "study"
+ ],
+ [
+  "वेतन",
+  "salary"
+ ],
+ [
+  "रिश्ता",
+  "relation"
+ ],
+ [
+  "प्यार",
+  "love"
+ ],
+ [
+  "${label} में ठीक ${length} finite संख्या चाहिए।",
+  "${label} must have exactly ${length} finite numbers."
+ ],
+ [
+  "${label} का आकार ${rows} × ${cols} होना चाहिए।",
+  "${label} must be ${rows} × ${cols} in size."
+ ],
+ [
+  "${label} की row ${index + 1}",
+  "row ${index + 1} of ${label}"
+ ],
+ [
+  "${label} में overflow हुआ। Input/weights को छोटा करें और फिर चलाएँ।",
+  "overflow in ${label}. Make the input and the weights smaller, then run again."
+ ],
+ [
+  "${label} का JSON सही नहीं है—brackets/commas जाँचें।",
+  "the JSON of ${label} is not valid — check the brackets and commas."
+ ],
+ [
+  "Input x${index+1} खाली है; finite number दर्ज करें।",
+  "Input x${index+1} is empty; enter a finite number."
+ ],
+ [
+  "सबसे बड़ा output value: y${winner+1} (यह class label नहीं है)",
+  "largest output value: y${winner+1} (this is not a class label)"
+ ],
+ [
+  "इस browser में एक forward pass: ${elapsed.toFixed(3)} ms। यह single-run timer है—device, browser और timer resolution पर निर्भर; benchmark या C++/hardware latency नहीं।",
+  "one forward pass in this browser: ${elapsed.toFixed(3)} ms. This is a single-run timer — it depends on the device, the browser and the timer resolution; it is not a benchmark or C++/hardware latency."
+ ],
+ [
+  "${found.length} पाठ मिले",
+  "${found.length} lessons found"
+ ],
+ [
+  "खोज टैग: ${(item.tags || []).join(' · ')}",
+  "search tags: ${(item.tags || []).join(' · ')}"
+ ],
+ [
+  "Input x${index+1} finite number होना चाहिए।",
+  "Input x${index+1} must be a finite number."
+ ]
+]

@@ -27,13 +27,14 @@ import {
 } from './agni/routes.mjs';
 import { withAssistant, assistantAsset, ASSISTANT_API_BASE } from './agni/inject.mjs';
 import {
-  isEnglishPath,
-  englishRedirectFor,
-  englishSourceFor,
+  langForPath,
+  sourceForPath,
   addHindiSwitcher,
-  hasEnglishCounterpart,
-  toEnglish,
-} from './i18n/english.mjs';
+  hasCounterpartPage,
+  toLanguage,
+} from './i18n/render.mjs';
+import { LANG_BY_CODE, EXTERNAL_ONLY, externalRedirectFor, personalRedirectFor } from './i18n/langs.mjs';
+import { translate } from './i18n/translate.mjs';
 import { UKB_STUDY_GUIDE_EN } from './i18n/en/ukb-study-guide.mjs';
 
 const APP_BASE = '/hi/teombool';
@@ -274,7 +275,9 @@ async function handleAssistantApi(request, env, path, url) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
-    return assistantAsset('js', { translate: url.searchParams.get('lang') === 'en' });
+    const asked = url.searchParams.get('lang');
+    const code = asked && LANG_BY_CODE.has(asked) ? asked : null;
+    return assistantAsset('js', { code });
   }
   if (route === '/client.css' || route === '/client.css/') {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -298,33 +301,65 @@ async function withLanguageSwitcher(response, path) {
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) return response;
   const target = path.replace(/\/+$/, '') || '/';
-  if (!hasEnglishCounterpart(target)) return response; // no English counterpart
+  if (!hasCounterpartPage(target)) return response; // no translated counterpart
   const html = await response.text();
   const headers = new Headers(response.headers);
   headers.set('cache-control', 'no-store');
   return new Response(addHindiSwitcher(html, target), { status: response.status, headers });
 }
 
-/* ── English pages ──────────────────────────────────────────────────── */
+/* ── legacy page scripts ─────────────────────────────────────────── */
 
-async function handleEnglish(request, env, ctx, path, url) {
-  const redirect = englishRedirectFor(path);
+/**
+ * The original pages load their own scripts (the legacy AGNi chat, for
+ * example). Those scripts hold Hindi strings too, so a translated page
+ * asks for them with ?lang=<code> and the Worker translates the body
+ * before it is served.
+ */
+async function handleLegacyScript(request, env, ctx, path, url) {
+  if (path !== '/agni-ai-chat.js') return null;
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
+  const asked = url.searchParams.get('lang');
+  const code = asked && LANG_BY_CODE.has(asked) ? asked : null;
+  if (!code) return null;
+  const upstream = await orig.fetch(request, env, ctx);
+  if (!upstream.ok) return upstream;
+  const headers = new Headers(upstream.headers);
+  headers.set('cache-control', 'no-store');
+  return new Response(translate(await upstream.text(), code), { status: upstream.status, headers });
+}
+
+/* ── translated pages (/en/..., /es/..., /ja/...) ─────────────────────── */
+
+
+async function handleTranslated(request, env, ctx, path, url) {
+  const code = langForPath(path);
+  if (!code) return null;
+
+  // Textbook chapters are not translated: the only counterpart is the
+  // official English book, so the reader is sent there.
+  const redirect = externalRedirectFor(path);
   if (redirect) return Response.redirect(redirect, 302);
+
+  // A personal Earth Day page exists in Hindi only: send the reader there.
+  const personal = personalRedirectFor(path);
+  if (personal) return Response.redirect(personal, 302);
 
   const norm = path.replace(/\/+$/, '') || '/';
 
-  // The Uttarakhand Board guide is textbook content: its English version is a
-  // short English study map that points at the official books.
-  if (norm === '/en/uttarakhand-board/class-9/study-guide') {
-    const body = toEnglish(UKB_STUDY_GUIDE_EN, {
-      enPath: norm,
+  // The Uttarakhand Board guide is textbook content: its translated version
+  // is a short study map that points at the official books.
+  if (code === 'en' && norm.endsWith('/uttarakhand-board/class-9/study-guide')) {
+    const body = toLanguage(UKB_STUDY_GUIDE_EN, {
+      code,
+      langPath: norm,
       hiPath: '/hi/uttarakhand-board/class-9/study-guide',
       translate: false,
     });
     return html(body, 200, { 'cache-control': 'no-store' });
   }
 
-  const source = englishSourceFor(norm);
+  const source = sourceForPath(norm);
   if (!source) return null;
 
   // Te'o bool is served by this shim, not by the original worker.
@@ -333,9 +368,10 @@ async function handleEnglish(request, env, ctx, path, url) {
     const gate = await ownerAllows(env, request, ip);
     if (!gate.ok) {
       const state = { mode: 'owner-gate', title: "Te'o bool" };
-      return html(GATE_HTML.replace('/*__STATE__*/', JSON.stringify(state)), 403);
+      const gateHtml = GATE_HTML.replace('/*__STATE__*/', JSON.stringify(state));
+      return html(toLanguage(gateHtml, { code, langPath: norm, hiPath: source }), 403);
     }
-    const body = toEnglish(APP_HTML, { enPath: norm, hiPath: source });
+    const body = toLanguage(APP_HTML, { code, langPath: norm, hiPath: source });
     return html(body, 200, { 'x-tmb-app': '1', 'cache-control': 'no-store' });
   }
 
@@ -347,7 +383,7 @@ async function handleEnglish(request, env, ctx, path, url) {
 
   const headers = new Headers(panel.headers);
   headers.set('cache-control', 'no-store');
-  const body = toEnglish(await panel.text(), { enPath: norm, hiPath: source });
+  const body = toLanguage(await panel.text(), { code, langPath: norm, hiPath: source });
   return new Response(body, { status: panel.status, headers });
 }
 
@@ -380,10 +416,15 @@ export default {
       return json({ ok: false, error: 'server_error', detail: String(err && err.message || err) }, 500);
     }
 
-    // English versions of the pages (/en/...) — Hindi page + translation + switcher.
-    if (isEnglishPath(path) && (request.method === 'GET' || request.method === 'HEAD')) {
-      const english = await handleEnglish(request, env, ctx, path, url);
-      if (english) return english;
+    // A translated page loads the original scripts with ?lang=<code>.
+    const legacy = await handleLegacyScript(request, env, ctx, path, url);
+    if (legacy) return legacy;
+
+    // Translated versions of the pages (/en/..., /es/..., ...) — Hindi page
+    // + translation + switcher.
+    if (langForPath(path) && (request.method === 'GET' || request.method === 'HEAD')) {
+      const translated = await handleTranslated(request, env, ctx, path, url);
+      if (translated) return translated;
     }
 
     // AGNi pages: keep the original Worker's markup, add the assistant panel.

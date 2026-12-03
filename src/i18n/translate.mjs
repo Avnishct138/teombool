@@ -1,73 +1,66 @@
 /**
- * Translation engine.
+ * The language-aware front end of the translation engine.
  *
- * The English pages are the Hindi pages with their visible strings swapped for
- * the English equivalents, so the two versions can never drift apart in
- * structure. The dictionary lives in ./en/dict*.json (one file per source
- * area) and is applied in a single pass with one alternation regex.
+ * One dictionary per language lives in ./<code>/dict.mjs; this module loads
+ * them all and exposes translate(text, code) / translateHtml(html, code).
  */
 
-import d1 from './en/dict1.mjs';
-import d2 from './en/dict2.mjs';
-import d3 from './en/dict3.mjs';
-import d4 from './en/dict4.mjs';
-import d5 from './en/dict5.mjs';
-import d6 from './en/dict6.mjs';
-import d7 from './en/dict7.mjs';
-import d8 from './en/dict8.mjs';
+import en from './en/index.mjs';
+import es from './es/index.mjs';
+import fr from './fr/index.mjs';
+import de from './de/index.mjs';
+import it from './it/index.mjs';
+import pt from './pt/index.mjs';
+import ar from './ar/index.mjs';
+import ja from './ja/index.mjs';
+import ko from './ko/index.mjs';
+import ru from './ru/index.mjs';
+import zh from './zh/index.mjs';
 
-const RAW = [...d1, ...d2, ...d3, ...d4, ...d5, ...d6, ...d7, ...d8].filter((pair) => pair && pair[0] && pair[1]);
+import { compile, translateWith, translateHtmlWith } from './engine.mjs';
 
-// Longest key first: the regex engine then prefers the most specific match.
-const ENTRIES = RAW.slice().sort((a, b) => b[0].length - a[0].length);
-
-const MAP = new Map(ENTRIES);
-
-function escapeRe(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function escapeHtml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-const ALTERNATION = ENTRIES.map(([hi]) => escapeRe(hi)).join('|');
-
-const RE = new RegExp(ALTERNATION, 'g');
-
-/** Replace every known Hindi string (and its HTML-escaped twin) with English. */
-export function translate(text) {
-  if (typeof text !== 'string' || !text) return text;
-  return text.replace(RE, (match) => {
-    const direct = MAP.get(match);
-    if (direct !== undefined) return direct;
-    const escaped = escapeHtml(match);
-    const viaEscaped = MAP.get(escaped);
-    if (viaEscaped !== undefined) return escapeHtml(viaEscaped);
-    return match;
-  });
-}
+const RAW_DICTIONARIES = { en, es, fr, de, it, pt, ar, ja, ko, ru, zh };
 
 /**
- * Translate a full HTML document.
- *
- * URL attribute values are masked first: a path like /hi/पृथ्वी-दिवस contains
- * Hindi text, but it must stay a path and must not become /hi/Earth-दिवस.
+ * Deduplicate a dictionary. The same source string can appear in more than
+ * one dictionary file; the later file is the newer one and wins.
  */
-const URL_ATTRS = /(href|src|action|poster|formaction|data-url|data-href|data-src)="([^"]*)"/g;
+function dedupe(pairs) {
+  const map = new Map();
+  for (const [k, v] of pairs) map.set(k, v);
+  return [...map.entries()];
+}
 
-export function translateHtml(html) {
-  if (typeof html !== 'string' || !html) return html;
-  const saved = [];
-  const masked = html.replace(URL_ATTRS, (match, name, value) => {
-    saved.push(value);
-    return name + '="\u0000U' + (saved.length - 1) + '\u0000"';
-  });
-  const out = translate(masked).replace(/\u0000U(\d+)\u0000/g, (m, i) => saved[Number(i)]);
+export const DICTIONARIES = Object.fromEntries(
+  Object.entries(RAW_DICTIONARIES).map(([code, pairs]) => [code, dedupe(pairs)])
+);
+
+const compiled = new Map();
+
+/** Build (and cache) the matcher for one language. */
+function compiler(code) {
+  if (compiled.has(code)) return compiled.get(code);
+  const out = compile(DICTIONARIES[code] || []);
+  compiled.set(code, out);
   return out;
 }
 
-/** How many dictionary entries exist (used by the tests). */
-export function dictionarySize() {
-  return ENTRIES.length;
+/** Replace every known Hindi string with its equivalent in `code`. */
+export function translate(text, code = 'en') {
+  return translateWith(compiler(code), text);
+}
+
+/** Translate a full HTML document into `code`. */
+export function translateHtml(html, code = 'en') {
+  return translateHtmlWith(compiler(code), html);
+}
+
+/** How many dictionary entries a language has (used by the tests). */
+export function dictionarySize(code = 'en') {
+  return compiler(code).size;
+}
+
+/** Every language that currently ships a dictionary. */
+export function availableLanguages() {
+  return Object.keys(DICTIONARIES);
 }

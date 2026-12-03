@@ -99,8 +99,9 @@ export function withAssistant(upstream) {
 
 export function assistantAsset(kind, opts = {}) {
   if (kind === 'js') {
-    // English pages ask for client.js?lang=en — the same panel, in English.
-    const body = opts.translate ? translate(ASSISTANT_JS) : ASSISTANT_JS;
+    // A translated page asks for client.js?lang=<code> — the same panel,
+    // with its strings in that language.
+    const body = opts.code ? translate(ASSISTANT_JS, opts.code) : ASSISTANT_JS;
     return new Response(body, {
       headers: {
         ...ASSET_HEADERS,
