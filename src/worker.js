@@ -341,7 +341,7 @@ const AUTO_TRANSLATE_CSP = {
     'https://translate.googleapis.com',
     'https://translate-pa.googleapis.com',
   ],
-  'style-src': ['https://www.gstatic.com'],
+  'style-src': ['https://www.gstatic.com', 'https://fonts.googleapis.com'],
   'connect-src': [
     'https://translate.google.com',
     'https://translate.googleapis.com',
@@ -372,6 +372,8 @@ function relaxCspForAutoTranslate(headers) {
     seen.add(name);
     const sources = directive.split(/\s+/).slice(1).filter((s) => s !== "'none'");
     for (const source of extra) if (!sources.includes(source)) sources.push(source);
+    // The widget bootstrap (/i18n/auto-translate.js) is served by this worker.
+    if (name === 'script-src' && !sources.includes("'self'")) sources.unshift("'self'");
     out.push([name, ...sources].join(' '));
   }
   for (const [name, extra] of Object.entries(AUTO_TRANSLATE_CSP)) {

@@ -101,11 +101,24 @@ ${links}${auto}
  */
 export function injectSwitcher(html, switcherHtml, { autoTranslate, defaultLanguage } = {}) {
   if (typeof html !== 'string' || !html) return html;
+  // Rare scripts need their own font, otherwise the reader sees boxes.
+  const FONT_BY_LANG = {
+    sat: 'Noto+Sans+Ol+Chiki',
+    or: 'Noto+Sans+Oriya',
+    mni: 'Noto+Sans+Meetei+Mayek',
+  };
+  const font = FONT_BY_LANG[defaultLanguage];
+  const fontName = font ? font.replace(/\+/g, ' ') : '';
+  const fontLink = font
+    ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${font}&display=swap">
+<style>body,body *{font-family:"${fontName}",system-ui,-apple-system,"Segoe UI",sans-serif!important}</style>`
+    : '';
+
   const autoBlock = autoTranslate
     ? `<script src="/i18n/auto-translate.js" defer></script>
 <script src="https://translate.google.com/translate_a/element.js?cb=teomAutoTranslateInit" defer></script>`
     : '';
-  const block = `${switcherHtml}\n<style>${CSS}</style>\n${autoBlock}`;
+  const block = `${fontLink}\n${switcherHtml}\n<style>${CSS}</style>\n${autoBlock}`;
   if (html.includes('</body>')) {
     const at = html.lastIndexOf('</body>');
     return html.slice(0, at) + block + '\n' + html.slice(at);
