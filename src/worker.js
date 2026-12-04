@@ -314,23 +314,60 @@ async function handleAssistantApi(request, env, path, url) {
  */
 const AUTO_TRANSLATE_JS = `/* Te'oM — automatic machine translation layer */
 (function () {
+  // GTranslate is the primary engine: its free widget offers ~100 languages.
+  // Without a registered domain it only transliterates, so if its selector
+  // does not appear we fall back to the free Google Translate widget.
   var EXTRA = 'af,sq,am,ar,hy,az,eu,be,bg,bs,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,eo,et,fi,fr,fy,gl,ka,de,el,he,ht,ha,haw,hu,is,ig,id,ga,it,ja,jv,kk,km,rw,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,mt,mi,mn,my,nb,ny,ps,fa,pl,pt,ro,ru,sm,gd,sr,st,sn,si,sk,sl,so,es,su,sw,sv,tl,tg,tm,tr,tk,uk,ur,ug,uz,vi,cy,xh,yi,yo,zu';
   var KNOWN = { hi:1, en:1, as:1, or:1, kn:1, ks:1, kok:1, gu:1, doi:1, ta:1, te:1, ne:1, pa:1, bn:1, mr:1, ml:1, sd:1, sa:1 };
-  window.teomAutoTranslateInit = function () {
-    try {
-      var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
-      new google.translate.TranslateElement(
-        {
-          pageLanguage: KNOWN[lang] ? lang : 'auto',
-          includedLanguages: EXTRA,
-          layout: google.translate.TranslateElement.InlineLayout,
-        },
-        'teom_auto_translate',
-      );
-    } catch (e) {
-      /* the widget is optional: the curated language list keeps working */
-    }
+  function pageLang() {
+    var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    return KNOWN[lang] ? lang : 'auto';
+  }
+
+  function loadScript(src, cb) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    if (cb) s.onload = cb;
+    document.head.appendChild(s);
+  }
+
+  function googleFallback() {
+    if (document.querySelector('.gtranslate_wrapper select')) return; // GTranslate won the race
+    window.teomAutoTranslateInit = function () {
+      try {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: pageLang(),
+            includedLanguages: EXTRA,
+            layout: google.translate.TranslateElement.InlineLayout,
+          },
+          'teom_auto_translate',
+        );
+      } catch (e) {
+        /* the widget is optional: the curated language list keeps working */
+      }
+    };
+    loadScript('https://translate.google.com/translate_a/element.js?cb=teomAutoTranslateInit');
+  }
+
+  window.gtranslateSettings = {
+    default_language: pageLang(),
+    wrapper_selector: '.gtranslate_wrapper',
+    native_language_names: true,
+    detect_browser_language: false,
+    select_language_label: 'और भाषाएँ',
   };
+  loadScript('https://cdn.gtranslate.net/widgets/latest/dropdown.js');
+
+  // Give GTranslate a few seconds; fall back to Google if it did not render.
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries += 1;
+    var sel = document.querySelector('.gtranslate_wrapper select');
+    if (sel) { clearInterval(timer); return; }
+    if (tries >= 20) { clearInterval(timer); googleFallback(); }
+  }, 500);
 })();
 `;
 
@@ -340,12 +377,15 @@ const AUTO_TRANSLATE_CSP = {
     'https://translate.google.com',
     'https://translate.googleapis.com',
     'https://translate-pa.googleapis.com',
+    'https://cdn.gtranslate.net',
   ],
   'style-src': ['https://www.gstatic.com', 'https://fonts.googleapis.com'],
   'connect-src': [
     'https://translate.google.com',
     'https://translate.googleapis.com',
     'https://translate-pa.googleapis.com',
+    'https://cdn.gtranslate.net',
+    'https://api.gtranslate.net',
   ],
   'img-src': ['https://www.gstatic.com', 'https://fonts.gstatic.com'],
   'font-src': ['https://fonts.gstatic.com'],

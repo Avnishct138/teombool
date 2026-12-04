@@ -77,6 +77,7 @@ export function languageSwitcher({ currentLabel, currentLang, items, autoTransla
     <div class="teom-lang-auto">
       <span class="teom-lang-auto-label">Auto · और भाषाएँ</span>
       <div id="teom_auto_translate" class="notranslate"></div>
+      <div class="gtranslate_wrapper notranslate"></div>
     </div>`
       : '';
 
@@ -115,8 +116,7 @@ export function injectSwitcher(html, switcherHtml, { autoTranslate, defaultLangu
     : '';
 
   const autoBlock = autoTranslate
-    ? `<script src="/i18n/auto-translate.js" defer></script>
-<script src="https://translate.google.com/translate_a/element.js?cb=teomAutoTranslateInit" defer></script>`
+    ? `<script src="/i18n/auto-translate.js" defer></script>`
     : '';
   const block = `${fontLink}\n${switcherHtml}\n<style>${CSS}</style>\n${autoBlock}`;
   if (html.includes('</body>')) {
