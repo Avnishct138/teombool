@@ -312,28 +312,139 @@ async function handleAssistantApi(request, env, path, url) {
  * script is needed (some pages of this site run a strict CSP), and so the
  * page language is read from <html lang> at runtime.
  */
-const AUTO_TRANSLATE_JS = `/* Te'oM — automatic machine translation layer */
+const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the language switcher.
+ *
+ * One entry point for every language: the switcher draws its own list of
+ * machine-translated languages and drives GTranslate's engine through it, so
+ * the reader never meets a 100-row native <select> (or two translation UIs).
+ *
+ * GTranslate's free widget is the engine. If it does not show up, the free
+ * Google Translate widget takes over. Both are optional: the hand-written
+ * languages of the site work without any of this.
+ */
 (function () {
-  // GTranslate is the primary engine: its free widget offers ~100 languages.
-  // Without a registered domain it only transliterates, so if its selector
-  // does not appear we fall back to the free Google Translate widget.
   var EXTRA = 'af,sq,am,ar,hy,az,eu,be,bg,bs,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,eo,et,fi,fr,fy,gl,ka,de,el,he,ht,ha,haw,hu,is,ig,id,ga,it,ja,jv,kk,km,rw,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,mt,mi,mn,my,nb,ny,ps,fa,pl,pt,ro,ru,sm,gd,sr,st,sn,si,sk,sl,so,es,su,sw,sv,tl,tg,tm,tr,tk,uk,ur,ug,uz,vi,cy,xh,yi,yo,zu';
-  var KNOWN = { hi:1, en:1, as:1, or:1, kn:1, ks:1, kok:1, gu:1, doi:1, ta:1, te:1, ne:1, pa:1, bn:1, mr:1, ml:1, sd:1, sa:1 };
+  var KNOWN = { hi: 1, en: 1, as: 1, or: 1, kn: 1, ks: 1, kok: 1, gu: 1, doi: 1, ta: 1, te: 1, ne: 1, pa: 1, bn: 1, mr: 1, ml: 1, sd: 1, sa: 1 };
+  var RTL = { ar: 1, he: 1, iw: 1, ur: 1, fa: 1, ps: 1, sd: 1, ku: 1, yi: 1, dv: 1, ug: 1, arc: 1 };
+  var EN = {"af":"Afrikaans","sq":"Albanian","am":"Amharic","ar":"Arabic","hy":"Armenian","az":"Azerbaijani","eu":"Basque","be":"Belarusian","bg":"Bulgarian","bn":"Bengali","bs":"Bosnian","ca":"Catalan","ceb":"Cebuano","ny":"Chichewa","zh":"Chinese","co":"Corsican","hr":"Croatian","cs":"Czech","da":"Danish","nl":"Dutch","eo":"Esperanto","et":"Estonian","tl":"Filipino","fi":"Finnish","fr":"French","fy":"Frisian","gl":"Galician","ka":"Georgian","de":"German","el":"Greek","ht":"Haitian Creole","ha":"Hausa","haw":"Hawaiian","he":"Hebrew","hi":"Hindi","hmn":"Hmong","hu":"Hungarian","is":"Icelandic","ig":"Igbo","id":"Indonesian","ga":"Irish","it":"Italian","ja":"Japanese","jw":"Javanese","kn":"Kannada","kk":"Kazakh","km":"Khmer","rw":"Kinyarwanda","ko":"Korean","ku":"Kurdish","ky":"Kyrgyz","lo":"Lao","la":"Latin","lv":"Latvian","lt":"Lithuanian","lb":"Luxembourgish","mk":"Macedonian","mg":"Malagasy","ms":"Malay","ml":"Malayalam","mt":"Maltese","mi":"Maori","mr":"Marathi","mn":"Mongolian","my":"Myanmar","nb":"Norwegian","ne":"Nepali","no":"Norwegian","or":"Odia","ps":"Pashto","fa":"Persian","pl":"Polish","pt":"Portuguese","pa":"Punjabi","ro":"Romanian","ru":"Russian","sm":"Samoan","gd":"Scottish Gaelic","sr":"Serbian","st":"Sotho","sn":"Shona","sd":"Sindhi","si":"Sinhala","sk":"Slovak","sl":"Slovenian","so":"Somali","es":"Spanish","su":"Sundanese","sw":"Swahili","sv":"Swedish","tg":"Tajik","ta":"Tamil","tt":"Tatar","te":"Telugu","th":"Thai","tr":"Turkish","tk":"Turkmen","uk":"Ukrainian","ur":"Urdu","ug":"Uyghur","uz":"Uzbek","vi":"Vietnamese","cy":"Welsh","xh":"Xhosa","yi":"Yiddish","yo":"Yoruba","zu":"Zulu","ak":"Akan","bm":"Bambara","om":"Oromo","qu":"Quechua","sa":"Sanskrit","tw":"Twi","ln":"Lingala","mg2":"Malagasy","so2":"Somali"};
+  var state = { mode: '', select: null, reset: '' };
+
   function pageLang() {
     var lang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
     return KNOWN[lang] ? lang : 'auto';
   }
 
-  function loadScript(src, cb) {
-    var s = document.createElement('script');
-    s.src = src;
-    s.async = true;
-    if (cb) s.onload = cb;
-    document.head.appendChild(s);
+  function listEl() { return document.querySelector('[data-auto-list]'); }
+  function resetEl() { return document.querySelector('[data-auto-reset]'); }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  /* Build our own list out of the engine's <select>. */
+  function buildList(select, mode) {
+    var list = listEl();
+    if (!list) return;
+    list.innerHTML = '';
+    state.mode = mode;
+    state.select = select;
+    state.reset = '';
+    var frag = document.createDocumentFragment();
+    Array.prototype.forEach.call(select.options, function (opt) {
+      var value = opt.value;
+      if (!value) return;
+      var parts = value.split('|');
+      var target = mode === 'gt' ? parts[1] : value;
+      var source = mode === 'gt' ? parts[0] : '';
+      if (!target) return;
+      if (mode === 'gt' && source === target) {
+        state.reset = value;
+        return;
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'teom-lang-auto-item';
+      b.setAttribute('role', 'listitem');
+      b.setAttribute('data-value', value);
+      b.setAttribute('lang', target);
+      b.setAttribute('dir', RTL[target] ? 'rtl' : 'ltr');
+      var native = (opt.textContent || '').trim() || target;
+      var english = EN[target] || '';
+      b.textContent = native;
+      if (english && english.toLowerCase() !== native.toLowerCase()) {
+        var hint = document.createElement('span');
+        hint.className = 'teom-lang-auto-en';
+        hint.textContent = english;
+        b.appendChild(hint);
+      }
+      b.setAttribute('data-search', (native + ' ' + english + ' ' + target).toLowerCase());
+      frag.appendChild(b);
+    });
+    list.appendChild(frag);
+    var reset = resetEl();
+    if (reset) reset.hidden = !state.reset;
+    var group = document.querySelector('.teom-lang-auto-group');
+    if (group) group.hidden = !list.childNodes.length;
+  }
+
+  /* GTranslate loads its translation library lazily; nudge it, then wait. */
+  function ensureGtLib() {
+    var select = state.select;
+    if (!select) return Promise.resolve();
+    try {
+      select.dispatchEvent(new Event('pointerenter'));
+      select.dispatchEvent(new Event('focusin'));
+    } catch (e) { /* ignore */ }
+    var tries = 0;
+    return new Promise(function (resolve) {
+      var timer = setInterval(function () {
+        tries += 1;
+        var loaded = document.querySelector('script[src*="gtranslate.net/widgets/latest/lib.min.js"]');
+        if ((loaded && tries > 4) || tries > 40) {
+          clearInterval(timer);
+          resolve();
+        }
+      }, 200);
+    });
+  }
+
+  function markActive(value) {
+    var list = listEl();
+    if (!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll('.teom-lang-auto-item'), function (b) {
+      if (b.getAttribute('data-value') === value) b.classList.add('is-active');
+      else b.classList.remove('is-active');
+    });
+  }
+
+  function translateTo(value) {
+    if (!state.select) return;
+    var apply = function () {
+      state.select.value = value;
+      state.select.dispatchEvent(new Event('change', { bubbles: true }));
+      markActive(value);
+    };
+    if (state.mode === 'gt') {
+      ensureGtLib().then(function () { return wait(700); }).then(apply);
+    } else {
+      apply();
+    }
   }
 
   function googleFallback() {
-    if (document.querySelector('.gtranslate_wrapper select')) return; // GTranslate won the race
+    var holder = document.getElementById('teom_auto_translate');
+    if (!holder) return;
     window.teomAutoTranslateInit = function () {
       try {
         new google.translate.TranslateElement(
@@ -344,13 +455,72 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — automatic machine translation layer */
           },
           'teom_auto_translate',
         );
-      } catch (e) {
-        /* the widget is optional: the curated language list keeps working */
-      }
+      } catch (e) { /* optional */ }
     };
     loadScript('https://translate.google.com/translate_a/element.js?cb=teomAutoTranslateInit');
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      var select = holder.querySelector('select');
+      if (select && select.options.length > 3) {
+        clearInterval(timer);
+        buildList(select, 'google');
+      } else if (tries > 40) {
+        clearInterval(timer);
+      }
+    }, 400);
   }
 
+  /* Search box: filters the curated links and the auto list at once. */
+  function wireSearch() {
+    var input = document.querySelector('.teom-lang-search');
+    if (!input) return;
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll('.teom-lang-item'), function (a) {
+        var hit = !q || (a.textContent || '').toLowerCase().indexOf(q) >= 0 ||
+          (a.getAttribute('lang') || '').toLowerCase().indexOf(q) >= 0;
+        a.hidden = !hit;
+      });
+      var list = listEl();
+      if (list) {
+        Array.prototype.forEach.call(list.querySelectorAll('.teom-lang-auto-item'), function (b) {
+          var hit = !q || (b.getAttribute('data-search') || '').indexOf(q) >= 0;
+          b.hidden = !hit;
+        });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.teom-lang-group'), function (g) {
+        var any = g.querySelector('.teom-lang-item:not([hidden]), .teom-lang-auto-item:not([hidden])');
+        var title = g.querySelector('.teom-lang-group-title');
+        if (title) title.hidden = !any;
+      });
+    });
+  }
+
+  function wireAutoList() {
+    var list = listEl();
+    if (!list) return;
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.teom-lang-auto-item') : null;
+      if (!btn) return;
+      e.preventDefault();
+      translateTo(btn.getAttribute('data-value'));
+    });
+    var reset = resetEl();
+    if (reset) {
+      reset.addEventListener('click', function (e) {
+        e.preventDefault();
+        // The engine remembers the chosen language and re-applies it on
+        // every load, so the memory is cleared first and the page reloaded:
+        // the URL still carries the original language.
+        try { localStorage.removeItem('__GT_TRANSLATE_LANGS'); } catch (e) {}
+        try { localStorage.removeItem('gt_autoswitch'); } catch (e) {}
+        window.location.reload();
+      });
+    }
+  }
+
+  /* --- start the engine --- */
   window.gtranslateSettings = {
     default_language: pageLang(),
     wrapper_selector: '.gtranslate_wrapper',
@@ -360,14 +530,25 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — automatic machine translation layer */
   };
   loadScript('https://cdn.gtranslate.net/widgets/latest/dropdown.js');
 
-  // Give GTranslate a few seconds; fall back to Google if it did not render.
   var tries = 0;
   var timer = setInterval(function () {
     tries += 1;
-    var sel = document.querySelector('.gtranslate_wrapper select');
-    if (sel) { clearInterval(timer); return; }
-    if (tries >= 20) { clearInterval(timer); googleFallback(); }
-  }, 500);
+    var select = document.querySelector('.gtranslate_wrapper select');
+    if (select && select.options.length > 3) {
+      clearInterval(timer);
+      select.classList.add('teom-lang-engine');
+      buildList(select, 'gt');
+      wireSearch();
+      wireAutoList();
+      return;
+    }
+    if (tries > 25) {
+      clearInterval(timer);
+      googleFallback();
+      wireSearch();
+      wireAutoList();
+    }
+  }, 400);
 })();
 `;
 
