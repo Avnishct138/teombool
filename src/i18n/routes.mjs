@@ -81,12 +81,12 @@ function switcherItems({ currentLang, pageKey, hiPath, currentPath, available })
     const isCurrent = lang.code === currentLang;
 
     if (isCurrent) {
-      items.push({ label: lang.label, lang: lang.code, current: true, dir: lang.dir });
+      items.push({ label: lang.label, en: lang.name, lang: lang.code, current: true, dir: lang.dir });
       continue;
     }
 
     if (!covers) {
-      items.push({ label: lang.label, lang: lang.code, pending: true, dir: lang.dir });
+      items.push({ label: lang.label, en: lang.name, lang: lang.code, pending: true, dir: lang.dir });
       continue;
     }
 
@@ -94,6 +94,7 @@ function switcherItems({ currentLang, pageKey, hiPath, currentPath, available })
     if (lang.code === 'en' && TEXTBOOK_CHAPTERS[hiPath]) {
       items.push({
         label: lang.label,
+        en: lang.name,
         lang: lang.code,
         href: TEXTBOOK_CHAPTERS[hiPath],
         external: true,
@@ -105,7 +106,7 @@ function switcherItems({ currentLang, pageKey, hiPath, currentPath, available })
 
     const rel = pageKey ? PAGE_KEYS[pageKey].rel : null;
     const href = rel === null ? null : languagePath(lang.code, rel);
-    items.push({ label: lang.label, lang: lang.code, href, dir: lang.dir });
+    items.push({ label: lang.label, en: lang.name, lang: lang.code, href, dir: lang.dir });
   }
   return items;
 }

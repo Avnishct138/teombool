@@ -324,6 +324,8 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
  */
 (function () {
   var EXTRA = 'af,sq,am,ar,hy,az,eu,be,bg,bs,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,eo,et,fi,fr,fy,gl,ka,de,el,he,ht,ha,haw,hu,is,ig,id,ga,it,ja,jv,kk,km,rw,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,mt,mi,mn,my,nb,ny,ps,fa,pl,pt,ro,ru,sm,gd,sr,st,sn,si,sk,sl,so,es,su,sw,sv,tl,tg,tm,tr,tk,uk,ur,ug,uz,vi,cy,xh,yi,yo,zu';
+  /* The languages the site ships by hand: they are listed once, at the top. */
+  var SITE_CODES = { hi: 1, en: 1, as: 1, or: 1, kn: 1, ks: 1, kok: 1, gu: 1, doi: 1, ta: 1, te: 1, ne: 1, pa: 1, bn: 1, brx: 1, mni: 1, mr: 1, ml: 1, mai: 1, sat: 1, sa: 1, sd: 1 };
   var KNOWN = { hi: 1, en: 1, as: 1, or: 1, kn: 1, ks: 1, kok: 1, gu: 1, doi: 1, ta: 1, te: 1, ne: 1, pa: 1, bn: 1, mr: 1, ml: 1, sd: 1, sa: 1 };
   var RTL = { ar: 1, he: 1, iw: 1, ur: 1, fa: 1, ps: 1, sd: 1, ku: 1, yi: 1, dv: 1, ug: 1, arc: 1 };
   var EN = {"af":"Afrikaans","sq":"Albanian","am":"Amharic","ar":"Arabic","hy":"Armenian","az":"Azerbaijani","eu":"Basque","be":"Belarusian","bg":"Bulgarian","bn":"Bengali","bs":"Bosnian","ca":"Catalan","ceb":"Cebuano","ny":"Chichewa","zh":"Chinese","co":"Corsican","hr":"Croatian","cs":"Czech","da":"Danish","nl":"Dutch","eo":"Esperanto","et":"Estonian","tl":"Filipino","fi":"Finnish","fr":"French","fy":"Frisian","gl":"Galician","ka":"Georgian","de":"German","el":"Greek","ht":"Haitian Creole","ha":"Hausa","haw":"Hawaiian","he":"Hebrew","hi":"Hindi","hmn":"Hmong","hu":"Hungarian","is":"Icelandic","ig":"Igbo","id":"Indonesian","ga":"Irish","it":"Italian","ja":"Japanese","jw":"Javanese","kn":"Kannada","kk":"Kazakh","km":"Khmer","rw":"Kinyarwanda","ko":"Korean","ku":"Kurdish","ky":"Kyrgyz","lo":"Lao","la":"Latin","lv":"Latvian","lt":"Lithuanian","lb":"Luxembourgish","mk":"Macedonian","mg":"Malagasy","ms":"Malay","ml":"Malayalam","mt":"Maltese","mi":"Maori","mr":"Marathi","mn":"Mongolian","my":"Myanmar","nb":"Norwegian","ne":"Nepali","no":"Norwegian","or":"Odia","ps":"Pashto","fa":"Persian","pl":"Polish","pt":"Portuguese","pa":"Punjabi","ro":"Romanian","ru":"Russian","sm":"Samoan","gd":"Scottish Gaelic","sr":"Serbian","st":"Sotho","sn":"Shona","sd":"Sindhi","si":"Sinhala","sk":"Slovak","sl":"Slovenian","so":"Somali","es":"Spanish","su":"Sundanese","sw":"Swahili","sv":"Swedish","tg":"Tajik","ta":"Tamil","tt":"Tatar","te":"Telugu","th":"Thai","tr":"Turkish","tk":"Turkmen","uk":"Ukrainian","ur":"Urdu","ug":"Uyghur","uz":"Uzbek","vi":"Vietnamese","cy":"Welsh","xh":"Xhosa","yi":"Yiddish","yo":"Yoruba","zu":"Zulu","ak":"Akan","bm":"Bambara","om":"Oromo","qu":"Quechua","sa":"Sanskrit","tw":"Twi","ln":"Lingala","mg2":"Malagasy","so2":"Somali"};
@@ -352,7 +354,11 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
-  /* Build our own list out of the engine's <select>. */
+  /* Build our own list out of the engine's <select>.
+   *
+   * The languages the site ships by hand are NOT repeated here: one language
+   * must be offered in one place only, otherwise the reader has to choose it
+   * twice (once in the curated list, once in the machine list). */
   function buildList(select, mode) {
     var list = listEl();
     if (!list) return;
@@ -361,6 +367,7 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
     state.select = select;
     state.reset = '';
     var frag = document.createDocumentFragment();
+    var rows = [];
     Array.prototype.forEach.call(select.options, function (opt) {
       var value = opt.value;
       if (!value) return;
@@ -372,6 +379,17 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
         state.reset = value;
         return;
       }
+      if (SITE_CODES[target]) return; // already offered above
+      rows.push({ value: value, target: target, text: (opt.textContent || '').trim() || target });
+    });
+    rows.sort(function (a, b) {
+      var na = (EN[a.target] || a.text).toLowerCase();
+      var nb = (EN[b.target] || b.text).toLowerCase();
+      return na < nb ? -1 : na > nb ? 1 : 0;
+    });
+    rows.forEach(function (row) {
+      var value = row.value;
+      var target = row.target;
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'teom-lang-auto-item';
@@ -379,7 +397,7 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
       b.setAttribute('data-value', value);
       b.setAttribute('lang', target);
       b.setAttribute('dir', RTL[target] ? 'rtl' : 'ltr');
-      var native = (opt.textContent || '').trim() || target;
+      var native = row.text;
       var english = EN[target] || '';
       b.textContent = native;
       if (english && english.toLowerCase() !== native.toLowerCase()) {
@@ -392,6 +410,7 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
       frag.appendChild(b);
     });
     list.appendChild(frag);
+    if (typeof applyFilter === 'function') applyFilter();
     var reset = resetEl();
     if (reset) reset.hidden = !state.reset;
     var group = document.querySelector('.teom-lang-auto-group');
@@ -471,30 +490,68 @@ const AUTO_TRANSLATE_JS = `/* Te'oM — the auto-translation layer of the langua
     }, 400);
   }
 
-  /* Search box: filters the curated links and the auto list at once. */
+  /* Search box: filters the curated links and the auto list at once.
+   *
+   * The filter is applied to whatever is in the DOM, and it is re-applied
+   * whenever the auto list arrives, so typing while the engine is still
+   * loading works too. */
+  function applyFilter() {
+    var input = document.querySelector('.teom-lang-search');
+    if (!input) return;
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.teom-lang-item'), function (a) {
+      var hit = !q || (a.getAttribute('data-search') || '').indexOf(q) >= 0;
+      a.hidden = !hit;
+      if (hit) shown += 1;
+    });
+
+    var list = listEl();
+    var autoShown = 0;
+    if (list) {
+      Array.prototype.forEach.call(list.querySelectorAll('.teom-lang-auto-item'), function (b) {
+        var hit = !q || (b.getAttribute('data-search') || '').indexOf(q) >= 0;
+        b.hidden = !hit;
+        if (hit) { autoShown += 1; shown += 1; }
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.teom-lang-group'), function (g) {
+      var any = g.querySelector('.teom-lang-item:not([hidden]), .teom-lang-auto-item:not([hidden])');
+      var title = g.querySelector('.teom-lang-group-title');
+      if (title) title.hidden = !any;
+    });
+
+    var count = document.querySelector('[data-lang-count]');
+    if (count) {
+      count.innerHTML = q
+        ? '<strong>' + shown + '</strong> भाषाएँ मिलीं'
+        : '<strong>' + shown + '</strong> भाषाएँ';
+    }
+    var empty = document.querySelector('[data-lang-empty]');
+    if (empty) empty.classList.toggle('is-on', !!q && shown === 0);
+  }
+
   function wireSearch() {
     var input = document.querySelector('.teom-lang-search');
     if (!input) return;
+    var wrap = input.parentElement;
+    var clear = document.querySelector('[data-search-clear]');
     input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase();
-      Array.prototype.forEach.call(document.querySelectorAll('.teom-lang-item'), function (a) {
-        var hit = !q || (a.textContent || '').toLowerCase().indexOf(q) >= 0 ||
-          (a.getAttribute('lang') || '').toLowerCase().indexOf(q) >= 0;
-        a.hidden = !hit;
-      });
-      var list = listEl();
-      if (list) {
-        Array.prototype.forEach.call(list.querySelectorAll('.teom-lang-auto-item'), function (b) {
-          var hit = !q || (b.getAttribute('data-search') || '').indexOf(q) >= 0;
-          b.hidden = !hit;
-        });
-      }
-      Array.prototype.forEach.call(document.querySelectorAll('.teom-lang-group'), function (g) {
-        var any = g.querySelector('.teom-lang-item:not([hidden]), .teom-lang-auto-item:not([hidden])');
-        var title = g.querySelector('.teom-lang-group-title');
-        if (title) title.hidden = !any;
-      });
+      if (wrap) wrap.classList.toggle('has-value', !!input.value);
+      applyFilter();
     });
+    if (clear) {
+      clear.addEventListener('click', function (e) {
+        e.preventDefault();
+        input.value = '';
+        if (wrap) wrap.classList.remove('has-value');
+        applyFilter();
+        input.focus();
+      });
+    }
+    applyFilter();
   }
 
   function wireAutoList() {

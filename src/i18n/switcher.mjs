@@ -2,11 +2,16 @@
  * The language switcher widget.
  *
  * One entry point for every language of the site:
- *   - a search box,
+ *   - a search box (filters the hand-written and the machine-translated
+ *     languages at the same time),
  *   - the hand-written languages of the site (real links, one URL each),
  *   - an "auto" group with the machine-translated languages, rendered by our
  *     own list (see /i18n/auto-translate.js) instead of a 100-row native
  *     <select>.
+ *
+ * The panel is ONE scroll container: the language groups are laid out in
+ * grids so that many languages are visible at once, and nothing is squeezed
+ * into a nested scroll area.
  *
  * The curated list works without JavaScript; the auto group needs the small
  * bootstrap script, which is served by the Worker itself.
@@ -26,46 +31,77 @@ const CSS = `
 .teom-lang-btn::-webkit-details-marker{display:none}
 .teom-lang-btn:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .teom-lang-btn:hover{border-color:#7fe3c8;color:#7fe3c8}
-.teom-lang-list{position:absolute;right:0;bottom:calc(100% + 8px);width:292px;
-  max-height:min(82vh,640px);overflow:hidden;padding:8px;display:flex;flex-direction:column;
-  background:#0d1622;border:1px solid #2b4a5e;border-radius:16px;box-shadow:0 14px 40px #000a}
-.teom-lang-search-wrap{position:relative;z-index:2;flex:0 0 auto;padding:0 0 8px;margin:0 0 6px}
-.teom-lang-search{width:100%;padding:9px 12px;border-radius:10px;background:#16283a;color:#e9f2f8;
+
+/* One panel, one scroll. */
+.teom-lang-list{position:absolute;right:0;bottom:calc(100% + 8px);width:min(92vw,400px);
+  max-height:min(88vh,680px);overflow-y:auto;overscroll-behavior:contain;
+  padding:10px 10px 12px;background:#0d1622;border:1px solid #2b4a5e;border-radius:16px;
+  box-shadow:0 14px 40px #000a;-webkit-overflow-scrolling:touch}
+.teom-lang-list::-webkit-scrollbar{width:8px}
+.teom-lang-list::-webkit-scrollbar-thumb{background:#2b4a5e;border-radius:8px}
+
+/* The search bar sticks to the top of the scrolling panel. */
+.teom-lang-head{position:sticky;top:-10px;z-index:3;margin:-10px -10px 8px;padding:10px 10px 8px;
+  background:#0d1622;border-bottom:1px solid #1d3a4d}
+.teom-lang-search-wrap{position:relative;display:flex;align-items:center}
+.teom-lang-search{width:100%;padding:9px 34px 9px 32px;border-radius:10px;background:#16283a;color:#e9f2f8;
   border:1px solid #2b4a5e;font:inherit;font-size:14px}
 .teom-lang-search::placeholder{color:#7d93a6}
 .teom-lang-search:focus{outline:2px solid #7fe3c8;outline-offset:1px}
-.teom-lang-group{margin-top:4px}
-.teom-lang-group[data-group="site"]{max-height:min(34vh,260px);overflow-y:auto;overscroll-behavior:contain}
-.teom-lang-auto-list{max-height:min(34vh,260px);overflow-y:auto;overscroll-behavior:contain}
-.teom-lang-group-title{padding:8px 12px 4px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
-  color:#7d93a6;font-weight:700}
-.teom-lang-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 12px;border-radius:10px;color:#dbe9f4;text-decoration:none;font-weight:600}
+.teom-lang-search-icon{position:absolute;left:10px;font-size:13px;color:#7d93a6;pointer-events:none}
+.teom-lang-search-clear{position:absolute;right:6px;display:none;width:22px;height:22px;border:0;
+  border-radius:50%;background:#24405a;color:#cfe0ee;font:inherit;font-size:13px;line-height:1;
+  cursor:pointer;align-items:center;justify-content:center}
+.teom-lang-search-clear:hover{background:#7fe3c8;color:#0d1622}
+.teom-lang-search-wrap.has-value .teom-lang-search-clear{display:flex}
+.teom-lang-count{margin-top:6px;font-size:11.5px;color:#7d93a6}
+.teom-lang-count strong{color:#9fd8c8;font-weight:700}
+
+.teom-lang-group{margin-top:10px}
+.teom-lang-group:first-of-type{margin-top:2px}
+.teom-lang-group-title{padding:6px 4px;margin:0 -4px;
+  font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:#7d93a6;font-weight:700;background:#0d1622}
+.teom-lang-group[hidden]{display:none}
+
+/* Two columns of language chips: many languages at a glance. */
+.teom-lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px}
+.teom-lang-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  padding:6px 4px;border-radius:999px;color:#dbe9f4;text-decoration:none;font-weight:600;
+  font-size:12.5px;min-width:0;position:relative;text-align:center}
 a.teom-lang-item:hover{background:#16283a;color:#7fe3c8}
-.teom-lang-item[aria-current="true"]{color:#7fe3c8}
-.teom-lang-item[aria-current="true"]::after{content:"\\2713";font-weight:700}
+.teom-lang-item[aria-current="true"]{background:#16302c;color:#7fe3c8}
+.teom-lang-item[aria-current="true"]::after{content:"\\2713";font-weight:700;position:absolute;top:6px;right:8px}
 .teom-lang-item.is-pending{opacity:.42;cursor:default}
-.teom-lang-item.is-pending::after{content:"\\2026";font-weight:400}
-.teom-lang-name{opacity:.55;font-weight:400;font-size:12px;white-space:nowrap}
-.teom-lang-ext{opacity:.6;font-weight:400;font-size:12px;white-space:nowrap}
-.teom-lang-auto-list{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.teom-lang-auto-item{appearance:none;cursor:pointer;font:inherit;font-size:13px;
-  display:flex;align-items:baseline;justify-content:space-between;gap:6px;text-align:left;
-  padding:7px 10px;border:0;border-radius:9px;background:transparent;color:#cfe0ee}
-.teom-lang-auto-en{opacity:.45;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teom-lang-item.is-pending::after{content:"\\2026";font-weight:400;position:absolute;top:6px;right:8px}
+.teom-lang-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.teom-lang-en{display:none}
+.teom-lang-ext{opacity:.6;font-weight:400;font-size:11.5px;white-space:nowrap}
+
+.teom-lang-auto-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:3px}
+.teom-lang-auto-item{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;
+  padding:5px 8px;border:0;border-radius:9px;background:transparent;color:#cfe0ee;min-width:0}
+.teom-lang-auto-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.teom-lang-auto-en{opacity:.5;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px}
 .teom-lang-auto-item:hover{background:#16283a;color:#7fe3c8}
 .teom-lang-auto-item.is-active{background:#16302c;color:#7fe3c8}
-.teom-lang-auto-reset{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;margin:6px 0 0;
+.teom-lang-auto-item[hidden],.teom-lang-item[hidden]{display:none!important}
+
+.teom-lang-auto-reset{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;margin:10px 0 0;
   padding:7px 12px;border-radius:9px;border:1px solid #2b4a5e;background:transparent;color:#9fd8c8}
 .teom-lang-auto-reset:hover{border-color:#7fe3c8;color:#7fe3c8}
-.teom-lang-auto-note{margin:8px 12px 4px;font-size:11.5px;line-height:1.45;color:#7d93a6}
+.teom-lang-auto-reset[hidden]{display:none}
+.teom-lang-auto-note{margin:8px 2px 0;font-size:11.5px;line-height:1.45;color:#7d93a6}
+.teom-lang-empty{display:none;padding:14px 6px;font-size:13px;color:#9fb4c6;text-align:center}
+.teom-lang-empty.is-on{display:block}
 .teom-lang-engine{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .teom-lang-auto-group[hidden]{display:none}
-.teom-lang-auto-group{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
-.teom-lang-auto-list{flex:1 1 auto}
+
 @media (max-width:560px){.teom-lang{right:10px;bottom:10px}.teom-lang-btn{padding:8px 12px}
-  .teom-lang-list{width:min(84vw,300px);max-height:min(66vh,460px)}
-  .teom-lang-auto-list{grid-template-columns:1fr}}
+  .teom-lang-list{width:min(95vw,368px);max-height:min(88vh,700px)}
+  .teom-lang-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .teom-lang-auto-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 `;
 
 function escapeHtml(s) {
@@ -76,7 +112,7 @@ function escapeHtml(s) {
  * @param {object} opts
  * @param {string} opts.currentLabel  label shown on the button
  * @param {string} opts.currentLang   code of the current language
- * @param {Array}  opts.items         [{ href, label, lang, current, external, note, pending, dir }]
+ * @param {Array}  opts.items         [{ href, label, lang, current, external, note, pending, dir, en }]
  */
 export function languageSwitcher({ currentLabel, currentLang, items, autoTranslate }) {
   const links = items
@@ -85,6 +121,11 @@ export function languageSwitcher({ currentLabel, currentLang, items, autoTransla
         'class="teom-lang-item' + (item.pending ? ' is-pending' : '') + '"',
         'lang="' + escapeHtml(item.lang) + '"',
         'dir="' + escapeHtml(item.dir || 'ltr') + '"',
+        'data-search="' +
+          escapeHtml(
+            [item.label, item.en, item.lang].filter(Boolean).join(' ').toLowerCase(),
+          ) +
+          '"',
       ];
       if (item.current) attrs.push('aria-current="true"');
       if (item.pending) {
@@ -95,7 +136,20 @@ export function languageSwitcher({ currentLabel, currentLang, items, autoTransla
         if (item.external) attrs.push('target="_blank"', 'rel="noopener"');
       }
       const note = item.note ? '<span class="teom-lang-ext">' + escapeHtml(item.note) + '</span>' : '';
-      return '      <a ' + attrs.join(' ') + '>' + escapeHtml(item.label) + note + '</a>';
+      const en =
+        item.en && item.en.toLowerCase() !== String(item.label).toLowerCase()
+          ? '<span class="teom-lang-en">' + escapeHtml(item.en) + '</span>'
+          : '';
+      return (
+        '      <a ' +
+        attrs.join(' ') +
+        '><span class="teom-lang-label">' +
+        escapeHtml(item.label) +
+        '</span>' +
+        en +
+        note +
+        '</a>'
+      );
     })
     .join('\n');
 
@@ -113,14 +167,22 @@ export function languageSwitcher({ currentLabel, currentLang, items, autoTransla
   <details class="teom-lang-menu">
     <summary class="teom-lang-btn" aria-label="${escapeHtml(currentLabel)}" title="${escapeHtml(currentLabel)}">🌐 ${escapeHtml(currentLabel)} ▾</summary>
     <div class="teom-lang-list" lang="${escapeHtml(currentLang)}">
-      <div class="teom-lang-search-wrap">
-        <input class="teom-lang-search" type="search" placeholder="भाषा खोजें…" autocomplete="off" spellcheck="false" aria-label="भाषा खोजें">
+      <div class="teom-lang-head">
+        <div class="teom-lang-search-wrap">
+          <span class="teom-lang-search-icon" aria-hidden="true">🔎</span>
+          <input class="teom-lang-search" type="search" placeholder="भाषा खोजें — जैसे रूसी" autocomplete="off" spellcheck="false" aria-label="भाषा खोजें">
+          <button type="button" class="teom-lang-search-clear" data-search-clear aria-label="खोज मिटाएँ">×</button>
+        </div>
+        <div class="teom-lang-count" data-lang-count></div>
       </div>
       <div class="teom-lang-group" data-group="site">
         <div class="teom-lang-group-title">साइट की भाषाएँ</div>
+        <div class="teom-lang-grid">
 ${links}
+        </div>
       </div>
 ${auto}
+      <div class="teom-lang-empty" data-lang-empty>कोई भाषा नहीं मिली।</div>
       <div id="teom_auto_translate" class="teom-lang-engine" aria-hidden="true"></div>
       <div class="gtranslate_wrapper teom-lang-engine" aria-hidden="true"></div>
     </div>
