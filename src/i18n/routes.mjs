@@ -23,6 +23,44 @@ import {
 import { translateHtml } from './translate.mjs';
 import { languageSwitcher, injectSwitcher } from './switcher.mjs';
 
+/**
+ * Hindi path -> { pageKey, rel } for the pages that have a per-language URL.
+ * The URL form and the "rel" form differ (e.g. /hi/पृथ्वी-दिवस -> earthday),
+ * so the map is built from the Hindi paths themselves.
+ */
+const HINDI_PATH_TO_PAGE = {};
+for (const [pageKey, page] of Object.entries(PAGE_KEYS)) {
+  HINDI_PATH_TO_PAGE[page.hi] = { pageKey, rel: page.rel };
+}
+
+/**
+ * Point the internal links of a translated page at the same language.
+ *
+ * A link to /hi/agni on the Tamil page would drop the reader back into
+ * Hindi, so every link to a page that exists in this language is rewritten
+ * to /<code>/... . Pages that only English has (the Uttarakhand board
+ * guide) go to the English version; textbook chapters have no translation
+ * yet and stay on the Hindi page.
+ */
+export function rewriteInternalLinks(html, code) {
+  if (typeof html !== 'string' || !html || code === 'hi') return html;
+  return html.replace(/(href|action)="(\/hi(?:\/[^"]*)?|\/)"/g, (match, attr, href) => {
+    const target = linkTargetFor(href, code);
+    return target ? `${attr}="${target}"` : match;
+  });
+}
+
+/** The same-language URL for a Hindi link, or null to keep it as it is. */
+function linkTargetFor(href, code) {
+  const path = href.replace(/\/$/, '') || '/';
+  if (path === '/hi' || path === '/') return languagePath(code, '');
+  const page = HINDI_PATH_TO_PAGE[path];
+  if (!page) return null; // a chapter or a page without a translation
+  if (languageCovers(code, page.pageKey)) return languagePath(code, page.rel);
+  if (ENGLISH_ONLY_PAGES.has(page.pageKey)) return languagePath('en', page.rel);
+  return null;
+}
+
 /** Page key for a Hindi path, or null. */
 export function pageKeyForHindiPath(path) {
   return PAGE_BY_HINDI_PATH[normalizePath(path)] || null;
@@ -123,6 +161,7 @@ export function hasSwitcher(path) {
 /** Turn a Hindi page into its version in another language. */
 export async function toLanguage(html, { langCode, pageKey, hiPath, env, available }) {
   let out = await translateHtml(html, langCode, env);
+  out = rewriteInternalLinks(out, langCode);
   out = out.replace(/<html\s+lang="hi"/i, '<html lang="' + langCode + '"');
   out = out.replace(/<html\s+lang='hi'/i, "<html lang='" + langCode + "'");
   // The assistant client script has to know which language it is serving.
