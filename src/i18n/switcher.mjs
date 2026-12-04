@@ -16,15 +16,29 @@ const CSS = `
 .teom-lang-btn::-webkit-details-marker{display:none}
 .teom-lang-btn:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .teom-lang-btn:hover{border-color:#7fe3c8;color:#7fe3c8}
-.teom-lang-list{position:absolute;right:0;bottom:calc(100% + 8px);min-width:186px;padding:6px;
+.teom-lang-list{position:absolute;right:0;bottom:calc(100% + 8px);width:230px;max-height:min(58vh,420px);
+  overflow-y:auto;overscroll-behavior:contain;padding:6px;
   background:#0d1622;border:1px solid #2b4a5e;border-radius:14px;box-shadow:0 14px 40px #000a}
 .teom-lang-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 12px;border-radius:10px;color:#dbe9f4;text-decoration:none;font-weight:600}
-.teom-lang-item:hover{background:#16283a;color:#7fe3c8}
+  padding:8px 12px;border-radius:10px;color:#dbe9f4;text-decoration:none;font-weight:600}
+a.teom-lang-item:hover{background:#16283a;color:#7fe3c8}
 .teom-lang-item[aria-current="true"]{color:#7fe3c8}
-.teom-lang-item[aria-current="true"]::after{content:"✓";font-weight:700}
+.teom-lang-item[aria-current="true"]::after{content:"\\2713";font-weight:700}
+.teom-lang-item.is-pending{opacity:.42;cursor:default}
+.teom-lang-item.is-pending::after{content:"\\2026";font-weight:400}
+.teom-lang-name{opacity:.55;font-weight:400;font-size:12px;white-space:nowrap}
 .teom-lang-ext{opacity:.6;font-weight:400;font-size:12px;white-space:nowrap}
-@media (max-width:560px){.teom-lang{right:10px;bottom:10px}.teom-lang-btn{padding:8px 12px}}
+.teom-lang-auto{margin-top:6px;padding-top:8px;border-top:1px solid #2b4a5e}
+.teom-lang-auto-label{display:block;padding:0 12px 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.teom-lang-auto select{width:calc(100% - 24px);margin:0 12px 4px;padding:7px 8px;border-radius:8px;
+  background:#16283a;color:#dbe9f4;border:1px solid #2b4a5e;font:inherit;font-size:13px}
+.teom-lang-auto .goog-te-combo{width:calc(100% - 24px);margin:0 12px 4px;font:inherit;font-size:13px}
+.teom-lang-auto .goog-te-combo select{padding:7px 8px;border-radius:8px;background:#16283a;
+  color:#dbe9f4;border:1px solid #2b4a5e}
+.goog-te-banner-frame,.goog-te-promo,.skiptranslate > iframe{display:none!important}
+.teom-lang-auto .goog-te-gadget{display:block!important}
+@media (max-width:560px){.teom-lang{right:10px;bottom:10px}.teom-lang-btn{padding:8px 12px}
+  .teom-lang-list{width:min(78vw,260px)}}
 `;
 
 function escapeHtml(s) {
@@ -34,39 +48,64 @@ function escapeHtml(s) {
 /**
  * @param {object} opts
  * @param {string} opts.currentLabel  label shown on the button
- * @param {string} opts.currentLang   html lang of the current page
- * @param {Array}  opts.items         [{ href, label, lang, current, external, note }]
+ * @param {string} opts.currentLang   code of the current language
+ * @param {Array}  opts.items         [{ href, label, lang, current, external, note, pending, dir }]
  */
-export function languageSwitcher({ currentLabel, currentLang, items }) {
+export function languageSwitcher({ currentLabel, currentLang, items, autoTranslate }) {
   const links = items
     .map((item) => {
       const attrs = [
-        `class="teom-lang-item"`,
-        `href="${escapeHtml(item.href)}"`,
-        `hreflang="${escapeHtml(item.lang)}"`,
-        `lang="${escapeHtml(item.lang)}"`,
+        'class="teom-lang-item' + (item.pending ? ' is-pending' : '') + '"',
+        'lang="' + escapeHtml(item.lang) + '"',
+        'dir="' + escapeHtml(item.dir || 'ltr') + '"',
       ];
       if (item.current) attrs.push('aria-current="true"');
-      if (item.external) attrs.push('target="_blank"', 'rel="noopener"');
-      const note = item.note ? `<span class="teom-lang-ext">${escapeHtml(item.note)}</span>` : '';
-      return `    <a ${attrs.join(' ')}>${escapeHtml(item.label)}${note}</a>`;
+      if (item.pending) {
+        attrs.push('aria-disabled="true"');
+      } else {
+        attrs.push('href="' + escapeHtml(item.href) + '"');
+        if (item.external) attrs.push('target="_blank"', 'rel="noopener"');
+      }
+      const note = item.note ? '<span class="teom-lang-ext">' + escapeHtml(item.note) + '</span>' : '';
+      return '    <a ' + attrs.join(' ') + '>' + escapeHtml(item.label) + note + '</a>';
     })
     .join('\n');
 
-  return `<div class="teom-lang" data-teom-lang>
+  const auto =
+    autoTranslate
+      ? `
+    <div class="teom-lang-auto">
+      <span class="teom-lang-auto-label">Auto · और भाषाएँ</span>
+      <div id="teom_auto_translate" class="notranslate"></div>
+    </div>`
+      : '';
+
+  return `<div class="teom-lang notranslate" data-teom-lang>
   <details class="teom-lang-menu">
     <summary class="teom-lang-btn" aria-label="${escapeHtml(currentLabel)}" title="${escapeHtml(currentLabel)}">🌐 ${escapeHtml(currentLabel)} ▾</summary>
     <div class="teom-lang-list" lang="${escapeHtml(currentLang)}">
-${links}
+${links}${auto}
     </div>
   </details>
 </div>`;
 }
 
-/** Insert the widget (and its styles) just before </body>. */
-export function injectSwitcher(html, switcherHtml) {
+/**
+ * Insert the widget (and its styles) just before </body>.
+ *
+ * With `autoTranslate` the free GTranslate widget is added as one extra
+ * "auto" row inside the same dropdown: it machine-translates the page into
+ * any of the ~100 languages the site does not ship by hand. The script comes
+ * from GTranslate's CDN and fails quietly, so the curated list keeps
+ * working without it.
+ */
+export function injectSwitcher(html, switcherHtml, { autoTranslate, defaultLanguage } = {}) {
   if (typeof html !== 'string' || !html) return html;
-  const block = `${switcherHtml}\n<style>${CSS}</style>`;
+  const autoBlock = autoTranslate
+    ? `<script src="/i18n/auto-translate.js" defer></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=teomAutoTranslateInit" defer></script>`
+    : '';
+  const block = `${switcherHtml}\n<style>${CSS}</style>\n${autoBlock}`;
   if (html.includes('</body>')) {
     const at = html.lastIndexOf('</body>');
     return html.slice(0, at) + block + '\n' + html.slice(at);

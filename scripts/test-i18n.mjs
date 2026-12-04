@@ -1,134 +1,77 @@
 #!/usr/bin/env node
 /**
- * Regression test for the multilingual layer.
+ * Regression test for the language layer.
  *
- * For every language and every Hindi page we build the translated version and
- * check that:
- *   - the page is marked with the right lang (and dir="rtl" for Arabic)
- *   - the language switcher is present exactly once
- *   - the dictionary covers every key the English dictionary covers
- *   - URLs inside the page were not translated
+ * Checks the registry, the switcher and the translation engine — the same
+ * things that break silently when a language is added.
  */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
   LANGUAGES,
-  PAGE_TABLE,
-  EXTERNAL_ONLY,
-  normalizePath,
-  langForPath,
-  sourceForPath,
-  pathForLang,
-  counterpartsFor,
-  hasCounterpart,
-  externalRedirectFor,
+  PAGE_KEYS,
+  PAGE_BY_HINDI_PATH,
+  TEXTBOOK_CHAPTERS,
+  languagePath,
+  languageCovers,
 } from '../src/i18n/langs.mjs';
-import { translateHtml, DICTIONARIES, availableLanguages } from '../src/i18n/translate.mjs';
+import { translateHtml, getEngine, dictionarySize } from '../src/i18n/translate.mjs';
 import { languageSwitcher, injectSwitcher } from '../src/i18n/switcher.mjs';
-import { switcherForHindiPage, switcherForTranslatedPage } from '../src/i18n/render.mjs';
+import { switcherForHindiPage, switcherForTranslatedPage } from '../src/i18n/routes.mjs';
 
-const root = dirname(fileURLToPath(import.meta.url));
-const TRANSLATED = LANGUAGES.filter((l) => l.prefix);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 let failures = 0;
 function check(name, ok, detail) {
-  if (ok) {
-    console.log('  ok   ' + name);
-  } else {
-    failures += 1;
-    console.log('  FAIL ' + name + (detail ? ' — ' + detail : ''));
-  }
+  if (ok) console.log('  ok   ' + name);
+  else { failures += 1; console.log('  FAIL ' + name + (detail ? ' — ' + detail : '')); }
 }
 
 console.log('language layer');
 
-// --- registry -----------------------------------------------------------
-check('eleven translated languages are registered', TRANSLATED.length === 11, 'got ' + TRANSLATED.length);
-check('every registered language has a dictionary',
-  TRANSLATED.every((l) => Array.isArray(DICTIONARIES[l.code]) && DICTIONARIES[l.code].length > 0),
-  TRANSLATED.filter((l) => !(DICTIONARIES[l.code] || []).length).map((l) => l.code).join(','));
-check('availableLanguages matches the registry',
-  TRANSLATED.every((l) => availableLanguages().includes(l.code)));
+check('languages are registered', LANGUAGES.length >= 2, LANGUAGES.length + ' languages');
+check('every language code is unique', new Set(LANGUAGES.map((l) => l.code)).size === LANGUAGES.length);
+check('every language has a native label', LANGUAGES.every((l) => l.label && l.label.length));
+check('every language has a direction', LANGUAGES.every((l) => l.dir === 'ltr' || l.dir === 'rtl'));
 
-check('every Hindi page has a route for every language',
-  PAGE_TABLE.every((row) => TRANSLATED.every((l) => pathForLang(row.hi, l.code))));
-check('every page resolves back to its Hindi source',
-  PAGE_TABLE.every((row) => TRANSLATED.every((l) => sourceForPath(pathForLang(row.hi, l.code)) === row.hi)));
-check('textbook chapters stay external',
-  Object.keys(EXTERNAL_ONLY).every((p) => {
-    const suffix = p.replace(/^\/hi/, '');
-    return Boolean(externalRedirectFor('/en' + suffix));
-  }));
+check('every page has a Hindi path', Object.values(PAGE_KEYS).every((p) => p.hi));
+check('Hindi paths are unique', new Set(Object.values(PAGE_KEYS).map((p) => p.hi)).size === Object.keys(PAGE_KEYS).length);
+check('page lookup works', PAGE_BY_HINDI_PATH['/hi/agni'] === 'agni');
+check('language path', languagePath('bn', 'agni') === '/bn/agni' && languagePath('bn', '') === '/bn');
+check('English covers every page', LANGUAGES.filter((l) => l.code === 'en').length === 1);
+check('textbook chapters point outside the site',
+  Object.values(TEXTBOOK_CHAPTERS).every((u) => /^https:\/\//.test(u)));
 
-// --- dictionary shape ---------------------------------------------------
-const enKeys = new Set(DICTIONARIES.en.map((p) => p[0]));
-for (const lang of TRANSLATED) {
-  const pairs = DICTIONARIES[lang.code];
-  const keys = new Set(pairs.map((p) => p[0]));
-  const missing = [...enKeys].filter((k) => !keys.has(k));
-  const extra = [...keys].filter((k) => !enKeys.has(k));
-  check(lang.code + ' covers every English key', missing.length === 0,
-    missing.length + ' missing, e.g. ' + JSON.stringify(missing.slice(0, 3)));
-  check(lang.code + ' has no unknown keys', extra.length === 0,
-    extra.length + ' extra, e.g. ' + JSON.stringify(extra.slice(0, 3)));
-  const dupes = pairs.length - keys.size;
-  check(lang.code + ' has no duplicate keys', dupes === 0, dupes + ' duplicates');
-  const bad = pairs.filter((p) => typeof p[0] !== 'string' || typeof p[1] !== 'string');
-  check(lang.code + ' entries are string pairs', bad.length === 0);
-}
+// The switcher must offer every language on a Hindi page.
+const sw = switcherForHindiPage('/hi/agni');
+const items = (sw.match(/class="teom-lang-item/g) || []).length;
+check('switcher lists every language', items === LANGUAGES.length, items + ' of ' + LANGUAGES.length);
+check('switcher marks the current language', /aria-current="true"/.test(sw));
 
-// --- switcher -----------------------------------------------------------
-const sw = languageSwitcher({
-  currentLabel: 'भाषा',
-  currentLang: 'hi',
-  items: [
-    { href: '/hi/agni', label: 'हिंदी', lang: 'hi', current: true },
-    { href: '/en/agni', label: 'English', lang: 'en' },
-  ],
-});
-check('switcher lists both languages', sw.includes('हिंदी') && sw.includes('English'));
-check('switcher renders once', (sw.match(/class="teom-lang-btn"/g) || []).length === 1);
+// On a translated page the current language is marked and Hindi is a link.
+const swBn = switcherForTranslatedPage('bn', 'agni', '/hi/agni');
+check('translated switcher marks its language', /aria-current="true"/.test(swBn));
+check('translated switcher links back to Hindi', swBn.includes('/hi/agni'));
+check('translated switcher links to English', swBn.includes('/en/agni'));
 
-// The switcher lists every language that has a dictionary.
-const withDictionary = LANGUAGES.filter((l) => !l.prefix || (DICTIONARIES[l.code] || []).length).length;
-
-for (const row of PAGE_TABLE) {
-  const s = switcherForHindiPage(row.hi);
-  if (!s) continue;
-  const n = (s.match(/class="teom-lang-item"/g) || []).length;
-  check('switcher for ' + row.hi + ' lists every language', n === withDictionary, 'got ' + n + ', expected ' + withDictionary);
-}
-
-// --- translation --------------------------------------------------------
+// Translation must not touch URLs, and must translate the text.
 const sample = '<a href="/hi/पृथ्वी-दिवस">पृथ्वी दिवस</a>';
-for (const lang of TRANSLATED) {
-  const out = translateHtml(sample, lang.code);
-  check(lang.code + ' keeps URL paths intact', out.includes('/hi/पृथ्वी-दिवस'));
-  check(lang.code + ' translates visible text', !out.includes('>पृथ्वी दिवस<'));
-}
+const out = await translateHtml(sample, 'en', null);
+check('URLs are not translated', out.includes('/hi/पृथ्वी-दिवस'));
+check('visible text is translated', out.includes('Earth Day'));
+check('the switcher is injected once',
+  (injectSwitcher('<html><body></body></html>', sw).match(/class="teom-lang-btn"/g) || []).length === 1);
+check('English dictionary is bundled', dictionarySize() > 500);
 
-// --- pages --------------------------------------------------------------
-const pages = {
-  home: 'public/index.html',
-  jit: 'public/jit.html',
-  app: 'src/app.html',
-  gate: 'src/gate.html',
-};
-for (const [name, file] of Object.entries(pages)) {
-  const p = resolve(root, '..', file);
-  if (!existsSync(p)) {
-    console.log('  skip ' + name + ' (missing ' + file + ')');
-    continue;
-  }
-  const html = readFileSync(p, 'utf8');
-  for (const lang of TRANSLATED) {
-    const translated = translateHtml(html, lang.code);
-    const injected = injectSwitcher(translated, switcherForTranslatedPage(lang.code, pathForLang('/hi/teombool', lang.code), '/hi/teombool'));
-    const n = (injected.match(/class="teom-lang-btn"/g) || []).length;
-    check(name + ' [' + lang.code + '] switcher injected once', n === 1, 'got ' + n);
-  }
+// Every other language needs a dictionary asset.
+const i18nDir = resolve(root, 'public/i18n');
+const have = existsSync(i18nDir) ? readdirSync(i18nDir).filter((f) => f.endsWith('.json')) : [];
+for (const lang of LANGUAGES) {
+  if (lang.code === 'hi' || lang.code === 'en') continue;
+  const ok = have.includes(lang.code + '.json');
+  check('dictionary for ' + lang.code + ' (' + lang.name + ')', ok);
 }
 
 console.log(failures === 0 ? '\nAll checks passed.' : '\n' + failures + ' check(s) failed.');

@@ -15,7 +15,6 @@
  */
 
 import { ASSISTANT_HTML, ASSISTANT_CSS, ASSISTANT_JS } from '../generated/assistant-assets.js';
-import { translate } from '../i18n/translate.mjs';
 
 export const ASSISTANT_API_BASE = '/api/agni/assistant';
 
@@ -97,11 +96,11 @@ export function withAssistant(upstream) {
 
 /* ── static client assets ─────────────────────────────────────────────── */
 
-export function assistantAsset(kind, opts = {}) {
+export function assistantAsset(kind) {
   if (kind === 'js') {
-    // A translated page asks for client.js?lang=<code> — the same panel,
-    // with its strings in that language.
-    const body = opts.code ? translate(ASSISTANT_JS, opts.code) : ASSISTANT_JS;
+    // Translated versions of the panel are served by the Worker
+    // (client.js?lang=<code>); this is the original Hindi script.
+    const body = ASSISTANT_JS;
     return new Response(body, {
       headers: {
         ...ASSET_HEADERS,
