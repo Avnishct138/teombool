@@ -62,7 +62,8 @@ export function languageSwitcher({ currentLabel, currentLang, items, autoTransla
       if (item.current) attrs.push('aria-current="true"');
       if (item.pending) {
         attrs.push('aria-disabled="true"');
-      } else {
+      } else if (item.href) {
+        // The current language has no href: it is marked, not linked.
         attrs.push('href="' + escapeHtml(item.href) + '"');
         if (item.external) attrs.push('target="_blank"', 'rel="noopener"');
       }

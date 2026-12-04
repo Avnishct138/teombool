@@ -101,10 +101,14 @@ export function hindiPathFor(rel) {
 
 /** The language + relative path of an incoming /<code>/... request. */
 export function parseLanguagePath(path) {
-  if (path === '/en') return { code: 'en', rel: '' };
-  const m = path.match(/^\/([a-z]{2,4})\/(.*)$/);
+  // Both /<code> and /<code>/ are the language home: the switcher links to
+  // /<code> (no trailing slash), so it has to resolve on its own.
+  const m = path.match(/^\/([a-z]{2,4})(?:\/(.*))?$/);
   if (!m) return null;
   if (!LANG_CODES.includes(m[1])) return null;
+  // Hindi is included on purpose: /hi and /hi/... are served through the same
+  // path as the other languages, with an identity (empty) dictionary.
+  if (m[2] === undefined) return { code: m[1], rel: '' };
   return { code: m[1], rel: m[2].replace(/\/+$/, '') };
 }
 
