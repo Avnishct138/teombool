@@ -165,6 +165,13 @@ export async function toLanguage(html, { langCode, pageKey, hiPath, env, availab
   out = rewriteInternalLinks(out, langCode);
   out = out.replace(/<html\s+lang="hi"/i, '<html lang="' + langCode + '"');
   out = out.replace(/<html\s+lang='hi'/i, "<html lang='" + langCode + "'");
+  // An RTL language (Arabic) needs the direction on the root element.
+  const dir = (LANGUAGES.find((l) => l.code === langCode) || {}).dir || 'ltr';
+  if (dir === 'rtl') {
+    out = out.replace(/<html([^>]*)>/i, (m, attrs) =>
+      /\sdir=/i.test(attrs) ? m : '<html' + attrs + ' dir="rtl">',
+    );
+  }
   // The assistant client script has to know which language it is serving.
   out = out.split('src="/api/agni/assistant/client.js"').join(
     'src="/api/agni/assistant/client.js?lang=' + langCode + '"',

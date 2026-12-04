@@ -37,6 +37,16 @@ export const LANGUAGES = [
   { code: 'sat', label: 'ᱥᱟᱱᱛᱟᱲᱤ', name: 'Santali', dir: 'ltr' },
   { code: 'sa', label: 'संस्कृतम्', name: 'Sanskrit', dir: 'ltr' },
   { code: 'sd', label: 'سنڌي', name: 'Sindhi', dir: 'rtl' },
+  { code: 'ru', label: 'Русский', name: 'Russian', dir: 'ltr' },
+  { code: 'pt', label: 'Português', name: 'Portuguese', dir: 'ltr' },
+  { code: 'fr', label: 'Français', name: 'French', dir: 'ltr' },
+  { code: 'de', label: 'Deutsch', name: 'German', dir: 'ltr' },
+  { code: 'es', label: 'Español', name: 'Spanish', dir: 'ltr' },
+  { code: 'it', label: 'Italiano', name: 'Italian', dir: 'ltr' },
+  { code: 'ar', label: 'العربية', name: 'Arabic', dir: 'rtl' },
+  { code: 'ja', label: '日本語', name: 'Japanese', dir: 'ltr' },
+  { code: 'ko', label: '한국어', name: 'Korean', dir: 'ltr' },
+  { code: 'zh', label: '中文', name: 'Chinese', dir: 'ltr' },
 ];
 
 export const LANG_CODES = LANGUAGES.map((l) => l.code);

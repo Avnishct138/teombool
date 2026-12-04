@@ -22,7 +22,7 @@ const CSS = `
   font-family:"Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Tamil",
   "Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Gujarati",
   "Noto Sans Gurmukhi","Noto Sans Meetei Mayek","Noto Sans Ol Chiki","Noto Sans Arabic",
-  "Noto Sans Hebrew",system-ui,-apple-system,sans-serif;
+  "Noto Sans Hebrew","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,-apple-system,sans-serif;
   font-size:14px;line-height:1.4}
 .teom-lang-menu{position:relative}
 .teom-lang-btn{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
@@ -65,7 +65,7 @@ const CSS = `
 .teom-lang-group[hidden]{display:none}
 
 /* Two columns of language chips: many languages at a glance. */
-.teom-lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px}
+.teom-lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px}
 .teom-lang-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   padding:6px 4px;border-radius:999px;color:#dbe9f4;text-decoration:none;font-weight:600;
   font-size:12.5px;min-width:0;position:relative;text-align:center}
@@ -100,7 +100,7 @@ a.teom-lang-item:hover{background:#16283a;color:#7fe3c8}
 
 @media (max-width:560px){.teom-lang{right:10px;bottom:10px}.teom-lang-btn{padding:8px 12px}
   .teom-lang-list{width:min(95vw,368px);max-height:min(88vh,700px)}
-  .teom-lang-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .teom-lang-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .teom-lang-auto-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 `;
 
@@ -208,6 +208,9 @@ export function injectSwitcher(html, switcherHtml, { autoTranslate, defaultLangu
     sat: 'Noto+Sans+Ol+Chiki',
     or: 'Noto+Sans+Oriya',
     mni: 'Noto+Sans+Meetei+Mayek',
+    ja: 'Noto+Sans+JP',
+    ko: 'Noto+Sans+KR',
+    zh: 'Noto+Sans+SC',
   };
   const font = FONT_BY_LANG[defaultLanguage];
   const fontName = font ? font.replace(/\+/g, ' ') : '';
@@ -228,7 +231,7 @@ export function injectSwitcher(html, switcherHtml, { autoTranslate, defaultLangu
     'Noto+Sans+Devanagari', 'Noto+Sans+Bengali', 'Noto+Sans+Oriya', 'Noto+Sans+Tamil',
     'Noto+Sans+Telugu', 'Noto+Sans+Kannada', 'Noto+Sans+Malayalam', 'Noto+Sans+Gujarati',
     'Noto+Sans+Gurmukhi', 'Noto+Sans+Meetei+Mayek', 'Noto+Sans+Ol+Chiki', 'Noto+Sans+Arabic',
-    'Noto+Sans+Hebrew',
+    'Noto+Sans+Hebrew', 'Noto+Sans+JP', 'Noto+Sans+KR', 'Noto+Sans+SC',
   ].join('|');
   const scriptFontLink = `<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=${SCRIPT_FONTS}&display=swap">`;
 
