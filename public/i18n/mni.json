@@ -65,7 +65,7 @@
  ],
  [
   "यहाँ दिखाए गए सभी परिणाम जानबूझकर अलग किए जा सकने वाले synthetic data पर आधारित हैं। वे वास्तविक औद्योगिक प्रदर्शन का प्रमाण नहीं हैं। किसी भौतिक Arduino बोर्ड पर परीक्षण नहीं किया गया है।",
-  "Yen dekhigai pura result ja alag kora jing hui synthetic data ta base hun. Ehi asol industrial performance ni proof nai. Koi physical Arduino Board ta khangai karai nai."
+  "Yen dekhigai pura result ja alag kora jing hui synthetic data ta base hun. Ehi real industrial performance ni proof nai. Koi physical Arduino Board ta khangai karai nai."
  ],
  [
   "JIT — ज्ञान से निर्माण तक",
@@ -101,7 +101,7 @@
  ],
  [
   "नीचे के आँकड़े रिपोर्ट की प्रक्रिया का सार हैं। इन्हें वास्तविक दुनिया में मॉडल की क्षमता या हार्डवेयर पर उसके प्रदर्शन का अनुमान न मानें।",
-  "Niche ta data Report process ni summary hun. Inla asol duniya ta Model capacity na Hardware ta performance ni estimate mano nai."
+  "Niche ta data Report process ni summary hun. Inla real duniya ta Model capacity na Hardware ta performance ni estimate mano nai."
  ],
  [
   "दोहराए गए runs",
@@ -121,11 +121,11 @@
  ],
  [
   "यह रिपोर्ट का synthetic test-partition परिणाम है—औद्योगिक या वास्तविक डेटा पर परिणाम नहीं।",
-  "Ehi Report ni synthetic test-partition result — industrial na asol data ta result nai."
+  "Ehi Report ni synthetic test-partition result — industrial na real data ta result nai."
  ],
  [
   "10 seeds पर औसत learning curves। ये जानबूझकर अलग किए जा सकने वाले synthetic data के परिणाम हैं; वास्तविक औद्योगिक डेटा या भौतिक Arduino परीक्षण शामिल नहीं है।",
-  "10 seeds ta average learning curves. Yen ja alag kora jing hui synthetic data ni result hun; asol industrial data na physical Arduino khangai shumrai nai."
+  "10 seeds ta average learning curves. Yen ja alag kora jing hui synthetic data ni result hun; real industrial data na physical Arduino khangai shumrai nai."
  ],
  [
   "परियोजना में शामिल सामग्री",
@@ -177,7 +177,7 @@
  ],
  [
   "रिपोर्ट केवल synthetic data पर है और कोई भौतिक Arduino बोर्ड परीक्षण नहीं हुआ है। इसलिए इसे वास्तविक औद्योगिक उपयोग के लिए प्रमाणित या तैयार न समझें।",
-  "Report sirf synthetic data ta hun, koi physical Arduino Board khangai hui nai. Emonchi ehi asol industrial use ta certified na ready samajhum."
+  "Report sirf synthetic data ta hun, koi physical Arduino Board khangai hui nai. Emonchi ehi real industrial use ta certified na ready samajhum."
  ],
  [
   "स्रोत फ़ाइलों के साथ कोई लाइसेंस निर्दिष्ट नहीं है। उपयोग या पुनर्वितरण से पहले अधिकार और लाइसेंस की पुष्टि करें।",
@@ -201,7 +201,7 @@
  ],
  [
   "AI systems पर केवल निर्भर रहने के बजाय, उन्हें समझने, बनाने, train करने, optimize करने और आगे विकसित करने की engineering क्षमता तैयार करना।",
-  "AI systems ta sirf depend rakhgite, inla pakha, banaba, train kora, optimize kora na puni develop kora ni engineering capability ready kora."
+  "AI systems ta sirf depend rakhgite, inla pakha, pairaba, train kora, optimize kora na puni develop kora ni engineering capability ready kora."
  ],
  [
   "Engineering mission · प्रस्तावित दिशा",
@@ -229,7 +229,7 @@
  ],
  [
   "को एक Neural Inference Engineering दिशा के रूप में रखा गया है: गणितीय समझ से Algorithm, Neural Architecture, Software और अंततः Hardware तक सीखना। उद्देश्य है कि उपयोगकर्ता धीरे-धीरे Neural Network को AI की सहायता के बिना भी समझ सके और बना सके।",
-  "Ehi Neural Inference Engineering direction haisangbani hakhi: ganit pakha toh Algorithm, Neural Architecture, Software na hatung Hardware yeng thouna. Target ehi ki user slowly Neural Network lai AI sathi chara o pakha ni banaba pari."
+  "Ehi Neural Inference Engineering direction haisangbani hakhi: ganit pakha toh Algorithm, Neural Architecture, Software na hatung Hardware yeng thouna. Target ehi ki user slowly Neural Network lai AI sathi chara o pakha ni pairaba pari."
  ],
  [
   "इस पेज पर दी गई क्षमताएँ engineering विषय और सीखने के क्षेत्र हैं; इन्हें किसी चालू AGNi model या तैयार inference product का दावा न समझें।",
@@ -245,7 +245,7 @@
  ],
  [
   "स्वयं बनाने की क्षमता",
-  "Nijorot banaba ni capability"
+  "Nijorot pairaba ni capability"
  ],
  [
   "तैयार उत्तरों पर निर्भरता घटे; उपयोगकर्ता underlying AI systems को समझना सीखे।",
@@ -345,7 +345,7 @@
  ],
  [
   "दावा तभी जब चुने हुए वास्तविक hardware पर test हो",
-  "Claim tokhun khou chuune haoruo asol hardware ta test hui"
+  "Claim tokhun khou chuune haoruo real hardware ta test hui"
  ],
  [
   "काम करने का engineering workflow",
@@ -361,7 +361,7 @@
  ],
  [
   "वास्तविक जरूरत, data और सीमाएँ स्पष्ट करें।",
-  "Asol Requirement, data na semapung chub kora."
+  "Real Requirement, data na semapung chub kora."
  ],
  [
   "गणित समझें",
@@ -377,7 +377,7 @@
  ],
  [
   "छोटे और जाँचे जा सकने वाले चरणों में बनाएँ।",
-  "Chhoto na khangai ponjang steps la banaba."
+  "Chhoto na khangai ponjang steps la pairaba."
  ],
  [
   "परिणामों की reference model से तुलना करें।",
@@ -437,7 +437,7 @@
  ],
  [
   "बिना test के code को सफल घोषित न करें; काल्पनिक benchmark न बनाएँ।",
-  "Test chara code la successful declare nga; kalpanik benchmark banaba nga."
+  "Test chara code la successful declare nga; kalpanik benchmark pairaba nga."
  ],
  [
   "Floating-point और integer परिणामों को समान न मानें; quantization error दर्ज करें।",
@@ -445,11 +445,11 @@
  ],
  [
   "AI को वास्तविक Physics Engine का विकल्प न मानें।",
-  "AI lai asol Physics Engine ni replacement mano nai."
+  "AI lai real Physics Engine ni replacement mano nai."
  ],
  [
   "Hardware acceleration का दावा वास्तविक hardware test के बाद ही करें।",
-  "Hardware acceleration ni claim asol hardware test ni houtam kora."
+  "Hardware acceleration ni claim real hardware test ni houtam kora."
  ],
  [
   "अनुमति के बिना परियोजना की मूल architecture न बदलें।",
@@ -605,7 +605,7 @@
  ],
  [
   "4 → 16 → 3 dense network पर वास्तविक forward propagation: हर input, weight, bias, activation और intermediate number दिखाई देता है। यह गणना इसी browser में होती है—कोई सजावटी animation, remote inference या training नहीं।",
-  "4 → 16 → 3 dense network ta asol forward propagation: har input, weight, bias, activation na intermediate number dikhai jai. Ehi ganit ehi browser lai hui — koi decorative animation, remote inference na training nai."
+  "4 → 16 → 3 dense network ta real forward propagation: har input, weight, bias, activation na intermediate number dikhai jai. Ehi ganit ehi browser lai hui — koi decorative animation, remote inference na training nai."
  ],
  [
   "आर्किटेक्चर: 4 → 16 → 3",
@@ -681,11 +681,11 @@
  ],
  [
   "से untrained weights बनेंगे। कोई trained model file load नहीं होती।",
-  "toh untrained weights banai. Koi trained model file load hui nai."
+  "toh untrained weights paire hui. Koi trained model file load hui nai."
  ],
  [
   "रेखाएँ वास्तविक weight values दिखाती हैं; node labels में इस run की गणना के intermediate और final values हैं। तीर left-to-right signal flow दर्शाते हैं।",
-  "Line hui asol weight value dikhai; node label la ehi run ni ganit ni intermediate na final value hun. Arrow left-to-right signal flow dikhai."
+  "Line hui real weight value dikhai; node label la ehi run ni ganit ni intermediate na final value hun. Arrow left-to-right signal flow dikhai."
  ],
  [
   "गणना चलाने के लिए “Forward Pass चलाएँ” दबाएँ।",
@@ -709,7 +709,7 @@
  ],
  [
   "वास्तविक Output · y = ψ(z₂)",
-  "Asol Output · y = ψ(z₂)"
+  "Real Output · y = ψ(z₂)"
  ],
  [
   "उसी browser math core पर local reference tests पास हुए। हर displayed vector उसी दर्ज input/weights से निकला।",
@@ -737,7 +737,7 @@
  ],
  [
   "AGNi v0.6 में वास्तविक learning future goal है—इस MVP में optimizer, loss-based training या weights update नहीं है।",
-  "AGNi v0.6 la asol learning future goal — ehi MVP la optimizer, loss-based training na weights update nai."
+  "AGNi v0.6 la real learning future goal — ehi MVP la optimizer, loss-based training na weights update nai."
  ],
  [
   "आपकी दी हुई तस्वीर को visual-design reference के रूप में सुरक्षित रखा गया है। यह इस 4 → 16 → 3 model का output, architecture, benchmark या live animation नहीं है।",
@@ -937,11 +937,11 @@
  ],
  [
   "अपना पेज बनाएं",
-  "Apni Page banaba"
+  "Apni Page pairaba"
  ],
  [
   "अपना पृथ्वी दिवस पेज बनाएं",
-  "Apni Earth Day Page banaba"
+  "Apni Earth Day Page pairaba"
  ],
  [
   "आपका नाम, आपका साझा करने योग्य पेज",
@@ -949,7 +949,7 @@
  ],
  [
   "नाम भरें और एक संख्यात्मक ID वाला साझा करने योग्य लिंक बनाएं।",
-  "Naam bhar, ek sankhyatmak ID wala share-ya-yak link banaba."
+  "Naam bhar, ek sankhyatmak ID wala share-ya-yak link pairaba."
  ],
  [
   "दिखाने के लिए नाम",
@@ -965,11 +965,11 @@
  ],
  [
   "मेरा लिंक बनाएं",
-  "Mair link banaba"
+  "Mair link pairaba"
  ],
  [
   "लिंक बनने के बाद कॉपी और शेयर करने के विकल्प मिलेंगे।",
-  "Link banaba houtam copy na share karne ni option paa jai."
+  "Link pairaba houtam copy na share karne ni option paa jai."
  ],
  [
   "आपका पेज तैयार है।",
@@ -993,7 +993,7 @@
  ],
  [
   "बनाए रखेंगे।",
-  "banai rakhngai."
+  "paire hui rakhngai."
  ],
  [
   "पेड़ लगाएं",
@@ -1089,11 +1089,11 @@
  ],
  [
   "यह नाम वाला लिंक नहीं मिला। नीचे से नया पेज बनाया जा सकता है।",
-  "Ehi naam wala link pakha hu nai. Niche toh sain Page banaba pari."
+  "Ehi naam wala link pakha hu nai. Niche toh sain Page pairaba pari."
  ],
  [
   "लिंक बनाया जा रहा है…",
-  "Link banaba jai raha…"
+  "Link pairaba jai raha…"
  ],
  [
   "अभी लिंक नहीं बन पाया। कृपया फिर कोशिश करें।",
@@ -1125,7 +1125,7 @@
  ],
  [
   "हमारा एकमात्र घर • सुरक्षित रखें • संजोएं by avnishchandrathapliyal",
-  "Apun ta ekmatra ghar • nemnei-pa lai protect kora • sambhal kora by avnishchandrathapliyal"
+  "Apun ta ekmatra khum • nemnei-pa lai protect kora • sambhal kora by avnishchandrathapliyal"
  ],
  [
   "🌍 22 अप्रैल",
@@ -1245,7 +1245,7 @@
  ],
  [
   "विचार और डिज़ाइन को भौतिक उत्पादों में बदलने की सुविधा।",
-  "Vichaar na design lai physical product banane ni facility."
+  "Concept na design lai physical product pairabo ni facility."
  ],
  [
   "वाणिज्यिक बाज़ार",
@@ -1545,7 +1545,7 @@
  ],
  [
   "संदर्भ इसे तभी संभव सशर्त लक्ष्य बताता है जब तिमाही ऑडिट में पर्याप्त अधिशेष दिखे। लागत, आय और अधिशेष के वास्तविक आँकड़े यहाँ सत्यापित नहीं हैं।",
-  "Reference ehi possible conditional target ta bole jing quarterly audit lai pakka surplus dikha. Cost, income na surplus ni asol data idia verify nai hun."
+  "Reference ehi possible conditional target ta bole jing quarterly audit lai pakka surplus dikha. Cost, income na surplus ni real data idia verify nai hun."
  ],
  [
   "गारंटी नहीं · स्वतंत्र सत्यापन आवश्यक",
@@ -1769,7 +1769,7 @@
  ],
  [
   "Te'o bool में जिन फ़ैसलों पर तुम सोच रहे हो—सब यहीं हैं। जो जीवित/ज़रूरी है उन्हें रखो, बाकी को आर्काइव करो।",
-  "Te’o bool la jise decision ta nee thinking — pura ihi nei. Jise jibant/necessary hun, inla rakh, bak lai archive kora."
+  "Te’o bool la jise decision ta nee thinking — pura ihi nei. Jise essential hun, inla rakh, bak lai archive kora."
  ],
  [
   "हर फ़ैसले का एक ही स्रोत है —",
@@ -1865,11 +1865,11 @@
  ],
  [
   "स्पष्टता बना रहे हैं",
-  "Clarity banai raha hai"
+  "Clarity paire hui raha hai"
  ],
  [
   "Te'o bool वह खोज रहा है जो सच में मायने रखता है।",
-  "Te’o bool ehi kho raha hai jise sak ta maida rakhe."
+  "Te’o bool ehi kho raha hai jise sak ta value rakhe."
  ],
  [
   "साझा करें",
@@ -1897,7 +1897,7 @@
  ],
  [
   "लिंक बनाओ",
-  "Link banabo"
+  "Link pairabo"
  ],
  [
   "साझा करो",
@@ -2009,7 +2009,7 @@
  ],
  [
   "एक ही वॉलेज पर वॉलेज बढ़ते ही करेंट घटता है, क्योंकि दोनों का रिश्ता उल्टा है। यह फ़र्क वायर, प्रपुज और ब्रेकर की रेटिंग समझने में सीधे काम आता है।",
-  "Ek-i voltage ta voltage barai current ghatkai, khonokari dono aarot ulta. Ehi fark wire, fuse na breaker ni rating samajha kore seedha kaam lai."
+  "Ek-i voltage ta voltage barai current ghatkai, khonokari dono aarot ulta. Ehi fark wire, fuse na breaker ni rating pakha kore seedha kaam lai."
  ],
  [
   "जोसा है वैसा चलाओ",
@@ -2037,7 +2037,7 @@
  ],
  [
   "फ़ॉर्मूला और अर्थ समझना आसान होगा",
-  "Formula na arth samajhna asaan hoga"
+  "Formula na meaning pakha asaan hoga"
  ],
  [
   "थोड़ा अतिरिक्त कोड लिखना पड़ेगा",
@@ -2053,7 +2053,7 @@
  ],
  [
   "विकल्प A चुन–कोड चलाकर २२०V और २४०V पर करेंट का आउटपुट देखो। यहाँ गणना सही है क्योंकि ६०० की सीधी २२० और २४० से भाग देकर ही करेंट मिलता है, और फ़ॉर्मूला पहले से दो दशमलव तक सेट है। अगर इसी बिना चलाए छोड़ दिया गया, तो २२०V और २४०V पर करेंट का वास्तविक अंतर संख्याओं में साफ़ नहीं दिखेगा।",
-  "Option A chun–code chala kore 220V na 240V ta current ni output dekha. Iya ganit chuham hun khonokari 600 ni seedha 220 na 240 toh divide kore current paa jai, na formula already two decimal tak set. Jodi ehi chara chalai rakhja, ta 220V na 240V ta current ni asol antar number lai saf dikha nai huga."
+  "Option A chun–code chala kore 220V na 240V ta current ni output dekha. Iya ganit chuham hun khonokari 600 ni seedha 220 na 240 toh divide kore current paa jai, na formula already two decimal tak set. Jodi ehi chara chalai rakhja, ta 220V na 240V ta current ni real antar number lai saf dikha nai huga."
  ],
  [
   "चुन–कोड सत्यापित करो",
@@ -2133,7 +2133,7 @@
  ],
  [
   "फ़्लेक्सिबिलिटी बनाए रखो",
-  "Flexibility banai rakhna"
+  "Flexibility paire hui rakhna"
  ],
  [
   "कम जोखिम, ज़्यादा आज़ादी",
@@ -2173,7 +2173,7 @@
  ],
  [
   "EMI को इनकम का हिस्सा मत बनाओ — पहले यह देखो कि कितना बचा असल में।",
-  "EMI lai income ni hissa mat banabo — age ehi dekha ki koto bacha asol lai."
+  "EMI lai income ni hissa mat pairabo — age ehi dekha ki koto bacha real lai."
  ],
  [
   "इस बार सवाल \"क्या करूँ\" नहीं है — यह है \"मैं कितना जानता हूँ\"। जब तक जवाब साफ़ न हो, कोई भी फ़ैसला उतार लेना तुम्हारी जगह ले लेगा।",
@@ -2193,7 +2193,7 @@
  ],
  [
   "किसी को नहीं दोष देना पड़ता",
-  "Koi lai dush dena pangba nai"
+  "Koi lai blame dena pangba nai"
  ],
  [
   "अकेले में सोचना भारी लग सकता है",
@@ -2345,7 +2345,7 @@
  ],
  [
   "जो तुम्हें परेशान कर रहा है, वही असली सवाल है।",
-  "Jise nee pareshan kai raha, orai asol question."
+  "Jise nee chakshit kai raha, orai real question."
  ],
  [
   "विकल्प · अगला कदम तैयार",
@@ -2477,7 +2477,7 @@
  ],
  [
   "पहले लिंक बनाओ",
-  "Age link banabo"
+  "Age link pairabo"
  ],
  [
   "user ID कॉपी हो गया",
@@ -2693,7 +2693,7 @@
  ],
  [
   "वास्तविक output",
-  "Asol output"
+  "Real output"
  ],
  [
   "आपकी key इस्तेमाल हो रही है।",
@@ -2757,7 +2757,7 @@
  ],
  [
   "10 seeds के औसत synthetic-data learning curves: loss और accuracy। दिखाई गई accuracy synthetic परीक्षण का परिणाम है, वास्तविक औद्योगिक प्रमाण नहीं।",
-  "10 seeds ni average synthetic-data learning curves: loss na accuracy. Dikha hui accuracy synthetic test ni result hai, asol industrial proof nai."
+  "10 seeds ni average synthetic-data learning curves: loss na accuracy. Dikha hui accuracy synthetic test ni result hai, real industrial proof nai."
  ],
  [
   "Te'oM v1.0: कम संसाधनों वाले हार्डवेयर के लिए 1-bit मॉडल का शोध प्रोटोटाइप। सत्यापन के परिणाम केवल synthetic data पर हैं।",
@@ -2821,7 +2821,7 @@
  ],
  [
   "AGNi — Accelerated Generative Neural Inference: AI systems को समझने, बनाने, जाँचने और optimize करने की engineering दिशा।",
-  "AGNi — Accelerated Generative Neural Inference: AI systems lai samajhna, banane, check karna na optimize karne ni engineering direction."
+  "AGNi — Accelerated Generative Neural Inference: AI systems lai pakha, pairabo, check kora na optimize karne ni engineering direction."
  ],
  [
   "AGNi पेज पर लौटें",
@@ -2837,7 +2837,7 @@
  ],
  [
   "AGNi Lab का वास्तविक 4 → 16 → 3 neural-network forward-pass playground: editable inputs, weights, biases और activation functions।",
-  "AGNi Lab ni asol 4 → 16 → 3 neural-network forward-pass playground: editable inputs, weights, biases na activation functions."
+  "AGNi Lab ni real 4 → 16 → 3 neural-network forward-pass playground: editable inputs, weights, biases na activation functions."
  ],
  [
   "उदाहरण: “ऊतक”, “tissues”, “अध्याय 3” या “Chapter 6”",
