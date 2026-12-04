@@ -126,6 +126,7 @@ export function languageSwitcher({ currentLabel, currentLang, items, autoTransla
             [item.label, item.en, item.lang].filter(Boolean).join(' ').toLowerCase(),
           ) +
           '"',
+        'title="' + escapeHtml([item.label, item.en].filter(Boolean).join(' · ')) + '"',
       ];
       if (item.current) attrs.push('aria-current="true"');
       if (item.pending) {
