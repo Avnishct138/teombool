@@ -130,8 +130,6 @@ export async function handleAssistantChat(request, env) {
 
     const { context, summary, warnings } = buildContext(payload.context);
     const teachingMode = payload.teachingMode === true;
-    // The page language decides the language of the answer.
-    const replyLang = typeof payload.lang === 'string' ? payload.lang : 'hi';
 
     const history = Array.isArray(payload.history)
       ? payload.history
@@ -141,7 +139,7 @@ export async function handleAssistantChat(request, env) {
       : [];
 
     const messages = [
-      { role: 'system', content: systemPrompt(summary, teachingMode, replyLang) },
+      { role: 'system', content: systemPrompt(summary, teachingMode) },
       ...history,
       { role: 'user', content: message },
     ];
