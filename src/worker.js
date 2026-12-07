@@ -41,6 +41,12 @@ import {
 import { UKB_STUDY_GUIDE_EN } from './i18n/en/ukb-study-guide.mjs';
 import { translateText, availableLanguages } from './i18n/translate.mjs';
 import { ASSISTANT_JS } from './generated/assistant-assets.js';
+import {
+  AGENT_CSS,
+  AGENT_JS,
+  injectAgentTags,
+  relaxCspForAgent,
+} from './jotform/agent.mjs';
 
 const APP_BASE = '/hi/teombool';
 const API_BASE = '/hi/teombool/api';
@@ -680,6 +686,24 @@ async function withLanguageSwitcher(response, path, env) {
   return new Response(addHindiSwitcher(html, target, available), { status: response.status, headers });
 }
 
+/* ── the Jotform agent (NEXI) ───────────────────────────────────────── */
+
+/**
+ * Add the agent (styles + client script) to every HTML page.
+ *
+ * The client script is the only thing that talks to Jotform: it loads the
+ * widget only when the user has not switched it off or removed it, and it
+ * keeps the widget out of the way of the site's own corner controls.
+ */
+async function withAgent(response, lang) {
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('text/html')) return response;
+  const html = await response.text();
+  const headers = new Headers(response.headers);
+  relaxCspForAgent(headers);
+  return new Response(injectAgentTags(html, lang), { status: response.status, headers });
+}
+
 /* ── translated pages (/<code>/...) ───────────────────────────────── */
 
 /**
@@ -707,7 +731,8 @@ async function handleLanguageRequest(request, env, ctx, path, url) {
   const available = await availableLanguages(env);
   if (!available.has(code)) {
     const lang = LANGUAGES.find((l) => l.code === code);
-    return html(
+    return withAgent(
+      html(
       '<!doctype html><html lang="' + code + '"><head><meta charset="utf-8">' +
         '<meta name="viewport" content="width=device-width, initial-scale=1">' +
         '<title>Translation in progress</title>' +
@@ -719,6 +744,8 @@ async function handleLanguageRequest(request, env, ctx, path, url) {
         '</body></html>',
       404,
       { 'cache-control': 'no-store' },
+      ),
+      code,
     );
   }
 
@@ -727,7 +754,7 @@ async function handleLanguageRequest(request, env, ctx, path, url) {
   if (!languageCovers(code, pageKey)) {
     if (code === 'en' && pageKey === 'ukb') {
       const body = injectUkbSwitcher();
-      return html(body, 200, { 'cache-control': 'no-store' });
+      return withAgent(html(body, 200, { 'cache-control': 'no-store' }), 'en');
     }
     return null;
   }
@@ -744,7 +771,7 @@ async function handleLanguageRequest(request, env, ctx, path, url) {
     const appHeaders = relaxCspForAutoTranslate(
       new Headers({ 'x-tmb-app': '1', 'cache-control': 'no-store' }),
     );
-    return new Response(body, { status: 200, headers: appHeaders });
+    return withAgent(new Response(body, { status: 200, headers: appHeaders }), code);
   }
 
   const target = new URL(hiPath, url).toString();
@@ -757,7 +784,7 @@ async function handleLanguageRequest(request, env, ctx, path, url) {
   headers.set('cache-control', 'no-store');
   relaxCspForAutoTranslate(headers);
   const body = await toLanguage(await panel.text(), { langCode: code, pageKey, hiPath, env, available });
-  return new Response(body, { status: panel.status, headers });
+  return withAgent(new Response(body, { status: panel.status, headers }), code);
 }
 
 /** The English Uttarakhand Board guide (already written in English). */
@@ -802,6 +829,24 @@ export default {
       if (path.startsWith(API_BASE)) {
         return await handleApi(request, env, url);
       }
+      if (path === '/teom/agent.css') {
+        return new Response(AGENT_CSS, {
+          headers: {
+            'content-type': 'text/css; charset=utf-8',
+            'cache-control': 'public, max-age=3600',
+            'x-content-type-options': 'nosniff',
+          },
+        });
+      }
+      if (path === '/teom/agent.js') {
+        return new Response(AGENT_JS, {
+          headers: {
+            'content-type': 'application/javascript; charset=utf-8',
+            'cache-control': 'public, max-age=3600',
+            'x-content-type-options': 'nosniff',
+          },
+        });
+      }
       if (path === '/i18n/auto-translate.js') {
         return new Response(AUTO_TRANSLATE_JS, {
           headers: {
@@ -821,9 +866,12 @@ export default {
         const appHeaders = relaxCspForAutoTranslate(
           new Headers({ 'x-tmb-app': '1', 'cache-control': 'no-store' }),
         );
-        return new Response(
-          addHindiSwitcher(APP_HTML, path, await availableLanguages(env)),
-          { status: 200, headers: appHeaders },
+        return withAgent(
+          new Response(
+            addHindiSwitcher(APP_HTML, path, await availableLanguages(env)),
+            { status: 200, headers: appHeaders },
+          ),
+          'hi',
         );
       }
     } catch (err) {
@@ -839,7 +887,7 @@ export default {
     // AGNi pages: keep the original Worker's markup, add the assistant panel.
     if (AGNI_PAGES.has(path) && (request.method === 'GET' || request.method === 'HEAD')) {
       const upstream = await orig.fetch(request, env, ctx);
-      return withLanguageSwitcher(withAssistant(upstream), path, env);
+      return withAgent(await withLanguageSwitcher(withAssistant(upstream), path, env), 'hi');
     }
 
     let response = await orig.fetch(request, env, ctx);
@@ -849,6 +897,6 @@ export default {
       const assetUrl = new URL('/jit.html', url).toString();
       response = await env.ASSETS.fetch(new Request(assetUrl, request));
     }
-    return withLanguageSwitcher(response, path, env);
+    return withAgent(await withLanguageSwitcher(response, path, env), 'hi');
   },
 };
