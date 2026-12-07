@@ -16,6 +16,7 @@
  * Everything else is delegated untouched to the original worker.
  */
 import orig from './original-teom.mjs';
+import { handleVaaniProxy } from './vaani/proxy.mjs';
 import APP_HTML from './generated/app-html.js';
 import GATE_HTML from './generated/gate-html.js';
 import {
@@ -884,6 +885,19 @@ export default {
       if (translated) return translated;
     }
 
+    // vaani (alag app): /vaani/* apne assets, /vaani/api/proxy pass-through.
+    // Ye app apni UI rakhta hai - NEXI agent / language switcher yahan nahi lagte.
+    if (path === '/vaani') return Response.redirect('/vaani/', 302);
+    if (path.startsWith('/vaani/')) {
+      if (path.startsWith('/vaani/api/')) return handleVaaniProxy(request, env);
+      if (env.ASSETS) {
+        const assetPath = path.endsWith('/') ? path + 'index.html' : path;
+        const assetUrl = new URL(assetPath, url).toString();
+        const assetRes = await env.ASSETS.fetch(new Request(assetUrl, request));
+        if (assetRes.ok) return assetRes;
+      }
+      return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
     // AGNi pages: keep the original Worker's markup, add the assistant panel.
     if (AGNI_PAGES.has(path) && (request.method === 'GET' || request.method === 'HEAD')) {
       const upstream = await orig.fetch(request, env, ctx);
