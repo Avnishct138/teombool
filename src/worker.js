@@ -769,7 +769,7 @@ async function handleLanguageRequest(request, env, ctx, path, url) {
     }
     const body = await toLanguage(APP_HTML, { langCode: code, pageKey, hiPath, env, available });
     const appHeaders = relaxCspForAutoTranslate(
-      new Headers({ 'x-tmb-app': '1', 'cache-control': 'no-store' }),
+      new Headers({ 'content-type': 'text/html; charset=utf-8', 'x-tmb-app': '1', 'cache-control': 'no-store' }),
     );
     return withAgent(new Response(body, { status: 200, headers: appHeaders }), code);
   }
@@ -864,7 +864,7 @@ export default {
           return html(GATE_HTML.replace('/*__STATE__*/', JSON.stringify(state)), 403);
         }
         const appHeaders = relaxCspForAutoTranslate(
-          new Headers({ 'x-tmb-app': '1', 'cache-control': 'no-store' }),
+          new Headers({ 'content-type': 'text/html; charset=utf-8', 'x-tmb-app': '1', 'cache-control': 'no-store' }),
         );
         return withAgent(
           new Response(
