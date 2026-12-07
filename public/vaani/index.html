@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>वाणी — बात करो, बनाओ</title>
+<meta name="description" content="वाणी — Google से साइन-इन, टेक्स्ट चैट और चित्र-निर्माण एक ही जगह। आपकी अपनी API कुंजी, आपकी अपनी विंडो में।" />
+<meta name="google" content="notranslate" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Hind:wght@300;400;500;600;700|Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+<button class="rail-line" id="railLine" aria-label="मॉडल रेल — दबाए रखें">
+  <span class="rail-line-label">मॉडल</span>
+</button>
+
+<aside class="rail-drawer" id="railDrawer" hidden aria-label="मॉडल सूची">
+  <header class="rail-head">
+    <div>
+      <h2>मॉडल</h2>
+      <p>एक ही NVIDIA कुंजी — कई मॉडल। लकीर को दबाए रखो, या यहाँ खोजो।</p>
+    </div>
+    <button class="icon-btn" id="railClose" aria-label="बंद करें">✕</button>
+  </header>
+  <input class="rail-search" id="railSearch" placeholder="मॉडल खोजो…" aria-label="मॉडल खोज" />
+  <div class="rail-cats" id="railCats"></div>
+  <div class="rail-list" id="railList"></div>
+</aside>
+
+<div class="app">
+
+  <header class="hero">
+    <div class="ticks" aria-hidden="true"><i class="is-accent"></i><i class="is-lit"></i><i></i><i></i><i></i></div>
+    <h1 class="title" id="title">वाणी</h1>
+    <p class="sub" id="heroSub">बात करो — और बनाओ</p>
+    <div class="notice" id="notice" hidden></div>
+  </header>
+
+  <div class="controls">
+    <button class="pill pill-primary" id="modePill" aria-label="मोड बदलें">
+      <canvas class="scene" id="sceneCanvas" aria-hidden="true"></canvas>
+      <span class="pill-ico" id="modeIco" aria-hidden="true">💬</span>
+      <span class="pill-label" id="modeLabel">मोड</span>
+      <span class="pill-value" id="modeValue">बात</span>
+    </button>
+
+    <div class="orbs">
+      <button class="orb" id="orbArt" title="चित्र मोड" aria-label="चित्र मोड">🎨</button>
+      <button class="orb" id="orbKeys" title="कुंजी की खिड़की" aria-label="कुंजी की खिड़की">🗝️</button>
+      <button class="orb" id="orbCopy" title="पिछला जवाब कॉपी करें" aria-label="पिछला जवाब कॉपी करें">📋</button>
+      <button class="orb" id="orbClear" title="बातचीत साफ़ करें" aria-label="बातचीत साफ़ करें">🧹</button>
+      <button class="orb g" id="orbSign" title="Google से जुड़ें" aria-label="Google से जुड़ें">G</button>
+    </div>
+
+    <button class="pill pill-ghost" id="providerPill">
+      <span id="providerName">जेमिनी</span>
+      <span class="pill-value" id="providerState">बदलें</span>
+    </button>
+  </div>
+
+  <section class="work" id="work">
+    <div class="gal" id="gallery" hidden></div>
+    <div class="hint-empty" id="emptyHint">अभी कोई बात नहीं — नीचे कमेंट करें।</div>
+    <div id="thread"></div>
+  </section>
+
+  <section class="code">
+    <div class="code-head">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="fname"><em>●</em> <span id="codeFile">talk.js</span></span>
+      <span class="fps">60 fps · sdf</span>
+    </div>
+    <pre id="codeBody"></pre>
+  </section>
+
+  <form class="bar-bottom" id="composer" autocomplete="off">
+    <div class="field">
+      <textarea id="input" rows="1" placeholder="कमेंट करें…" aria-label="संदेश"></textarea>
+      <button type="submit" class="send" id="sendBtn" aria-label="भेजें">➤</button>
+    </div>
+  </form>
+</div>
+
+<script src="./assets/sdf.js" defer></script>
+<script src="./assets/catalog.js" defer></script>
+<script src="./assets/rail.js" defer></script>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

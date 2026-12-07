@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>वाणी — कुंजी की खिड़की</title>
+<meta name="google" content="notranslate" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=Hind:wght@300;400;500;600;700|Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body class="keys-body">
+<div class="keys-sheet">
+  <header class="keys-head">
+    <div>
+      <h1>🗝️ कुंजी की खिड़की</h1>
+      <p>यह अलग विंडो है। यहाँ डाली गई कुंजी सिर्फ़ आपके इसी ब्राउज़र में रहती है — कहीं भेजी नहीं जाती, सिवाय उसी मॉडल को कॉल करते समय।</p>
+    </div>
+    <span class="seal" id="seal">—</span>
+  </header>
+
+  <section class="kgroup">
+    <div class="kgroup-head">
+      <h2>प्रोवाइडर</h2>
+      <div class="orbs" role="tablist" aria-label="प्रोवाइडर">
+        <button class="orb is-on" role="tab" aria-selected="true" data-provider="gemini" title="Google जेमिनी">💎</button>
+        <button class="orb" role="tab" aria-selected="false" data-provider="openai" title="OpenAI-कॉम्पैटिबल">🅾️</button>
+        <button class="orb" role="tab" aria-selected="false" data-provider="nvidia" title="NVIDIA — एक कुंजी, कई मॉडल">🟢</button>
+      </div>
+    </div>
+    <p class="kgroup-note">जिस प्रोवाइडर को चुनेंगे, वही मुख्य विंडो में इस्तेमाल होगा। दोनों की कुंजियाँ भर सकते हैं — वे अलग-अलग सहेजती हैं।</p>
+  </section>
+
+  <section class="kgroup" data-for="gemini">
+    <h2><span class="kdot kdot-gemini"></span> Google जेमिनी</h2>
+    <label class="field-l">
+      <span>API कुंजी <small>(Google AI Studio)</small></span>
+      <input type="password" id="geminiKey" placeholder="AIza…" spellcheck="false" autocomplete="off" />
+      <button type="button" class="reveal" data-reveal="geminiKey">दिखाएँ</button>
+    </label>
+    <div class="grid-2">
+      <label class="field-l">
+        <span>चैट मॉडल</span>
+        <input type="text" id="geminiChatModel" placeholder="gemini-2.5-flash" spellcheck="false" />
+      </label>
+      <label class="field-l">
+        <span>चित्र मॉडल</span>
+        <input type="text" id="geminiImageModel" placeholder="gemini-2.5-flash-image" spellcheck="false" />
+      </label>
+    </div>
+    <p class="hint">कुंजी यहाँ से: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+  </section>
+
+  <section class="kgroup" data-for="openai">
+    <h2><span class="kdot kdot-oai"></span> OpenAI-कॉम्पैटिबल</h2>
+    <label class="field-l">
+      <span>बेस URL</span>
+      <input type="text" id="oaiBase" placeholder="https://api.xkiro.com/v1" spellcheck="false" />
+    </label>
+    <label class="field-l">
+      <span>API कुंजी</span>
+      <input type="password" id="oaiKey" placeholder="sk-…" spellcheck="false" autocomplete="off" />
+      <button type="button" class="reveal" data-reveal="oaiKey">दिखाएँ</button>
+    </label>
+    <div class="grid-2">
+      <label class="field-l">
+        <span>चैट मॉडल</span>
+        <input type="text" id="oaiChatModel" placeholder="mistralai/mistral-small-2603" spellcheck="false" />
+      </label>
+      <label class="field-l">
+        <span>चित्र मॉडल</span>
+        <input type="text" id="oaiImageModel" placeholder="gpt-image-1" spellcheck="false" />
+      </label>
+    </div>
+    <p class="hint">इन प्रोवाइडर का CORS बंद होता है, इसलिए वाणी इन कॉल्स को अपने ही सर्वर (proxy) से भेजता है — कुंजी फिर भी सीधे आपके प्रोवाइडर को जाती है, सर्वर पर सहेजी नहीं जाती।</p>
+  </section>
+
+  <section class="kgroup" data-for="nvidia">
+    <h2><span class="kdot kdot-nv"></span> NVIDIA — एक कुंजी, कई मॉडल</h2>
+    <p class="kgroup-note">NVIDIA की एक ही कुंजी से करीब-तीस मॉडल चलते हैं — टेक्स्ट, वीडियो समझना, एम्बेडिंग, सुरक्षा। होम पेज पर लकीर को दबाए रखो, पूरी सूची खुल जाएगी।</p>
+    <label class="field-l">
+      <span>बेस URL</span>
+      <input type="text" id="nvBase" placeholder="https://integrate.api.nvidia.com/v1" spellcheck="false" />
+    </label>
+    <label class="field-l">
+      <span>API कुंजी <small>(nvapi-…)</small></span>
+      <input type="password" id="nvKey" placeholder="nvapi-…" spellcheck="false" autocomplete="off" />
+      <button type="button" class="reveal" data-reveal="nvKey">दिखाएँ</button>
+    </label>
+    <label class="field-l">
+      <span>चैट मॉडल</span>
+      <input type="text" id="nvChatModel" placeholder="nvidia/nemotron-3.5-bolt-e4b" spellcheck="false" list="nvModels" />
+      <datalist id="nvModels"></datalist>
+    </label>
+    <p class="hint">कुंजी यहाँ से: <a href="https://build.nvidia.com/" target="_blank" rel="noopener">build.nvidia.com</a> — “Get API Key”। मॉडल-सूची खाते से लाई जाती है, इसलिए सूची में जो है वही चलेगा।</p>
+  </section>
+
+  <section class="kgroup">
+    <h2><span class="kdot kdot-fb"></span> Google साइन-इन (Firebase Auth)</h2>
+    <p class="kgroup-note">Google से जुड़ने के लिए Firebase कॉन्फ़िग चाहिए। यह सारा कॉन्फ़िग Firebase console से एक साथ copy हो जाता है।</p>
+    <div class="grid-2">
+      <label class="field-l">
+        <span>apiKey</span>
+        <input type="text" id="fbApiKey" placeholder="AIza…" spellcheck="false" />
+      </label>
+      <label class="field-l">
+        <span>authDomain</span>
+        <input type="text" id="fbAuthDomain" placeholder="my-project.firebaseapp.com" spellcheck="false" />
+      </label>
+      <label class="field-l">
+        <span>projectId</span>
+        <input type="text" id="fbProjectId" placeholder="my-project" spellcheck="false" />
+      </label>
+      <label class="field-l">
+        <span>appId</span>
+        <input type="text" id="fbAppId" placeholder="1:1234567890:web:abc" spellcheck="false" />
+      </label>
+    </div>
+    <p class="hint">Firebase console → Project settings → Your apps → Web app → “SDK setup and configuration” में यह config मिलेगा। फिर Authentication → Sign-in method → Google को चालू करें।</p>
+  </section>
+
+  <label class="remember">
+    <input type="checkbox" id="remember" checked />
+    <span>इस ब्राउज़र में याद रखें</span>
+  </label>
+  <p class="hint">बंद करने पर कुंजी सिर्फ़ इस विंडो के बंद होने तक रहेगी।</p>
+
+  <div class="keys-actions">
+    <button class="btn-primary" id="saveBtn">कुंजी सहेजें</button>
+    <button class="btn-quiet" id="clearBtn">सब मिटाएँ</button>
+    <span class="saved-note" id="savedNote"></span>
+  </div>
+
+  <footer class="keys-foot">
+    <span id="statusLine">कुंजी लोड कर रहे हैं…</span>
+  </footer>
+</div>
+<script src="./assets/keys.js" defer></script>
+</body>
+</html>
